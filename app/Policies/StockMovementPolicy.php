@@ -36,39 +36,4 @@ class StockMovementPolicy
     {
         return $authUser->can('Delete:StockMovement');
     }
-
-    public function deleteAny(AuthUser $authUser): bool
-    {
-        return $authUser->can('DeleteAny:StockMovement');
-    }
-
-    public function restore(AuthUser $authUser, StockMovement $stockMovement): bool
-    {
-        return $authUser->can('Restore:StockMovement');
-    }
-
-    public function forceDelete(AuthUser $authUser, StockMovement $stockMovement): bool
-    {
-        return $authUser->can('ForceDelete:StockMovement');
-    }
-
-    public function forceDeleteAny(AuthUser $authUser): bool
-    {
-        return $authUser->can('ForceDeleteAny:StockMovement');
-    }
-
-    public function restoreAny(AuthUser $authUser): bool
-    {
-        return $authUser->can('RestoreAny:StockMovement');
-    }
-
-    public function replicate(AuthUser $authUser, StockMovement $stockMovement): bool
-    {
-        return $authUser->can('Replicate:StockMovement');
-    }
-
-    public function reorder(AuthUser $authUser): bool
-    {
-        return $authUser->can('Reorder:StockMovement');
-    }
 }

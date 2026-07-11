@@ -38,39 +38,4 @@ class ItemRequestPolicy
     {
         return $authUser->can('Delete:ItemRequest');
     }
-
-    public function deleteAny(AuthUser $authUser): bool
-    {
-        return $authUser->can('DeleteAny:ItemRequest');
-    }
-
-    public function restore(AuthUser $authUser, ItemRequest $itemRequest): bool
-    {
-        return $authUser->can('Restore:ItemRequest');
-    }
-
-    public function forceDelete(AuthUser $authUser, ItemRequest $itemRequest): bool
-    {
-        return $authUser->can('ForceDelete:ItemRequest');
-    }
-
-    public function forceDeleteAny(AuthUser $authUser): bool
-    {
-        return $authUser->can('ForceDeleteAny:ItemRequest');
-    }
-
-    public function restoreAny(AuthUser $authUser): bool
-    {
-        return $authUser->can('RestoreAny:ItemRequest');
-    }
-
-    public function replicate(AuthUser $authUser, ItemRequest $itemRequest): bool
-    {
-        return $authUser->can('Replicate:ItemRequest');
-    }
-
-    public function reorder(AuthUser $authUser): bool
-    {
-        return $authUser->can('Reorder:ItemRequest');
-    }
 }

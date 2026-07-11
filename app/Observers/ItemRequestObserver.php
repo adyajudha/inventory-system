@@ -2,11 +2,10 @@
 
 namespace App\Observers;
 
-use App\Filament\Resources\ItemRequests\ItemRequestResource;
 use App\Models\ItemRequest;
 use App\Models\User;
-use Filament\Actions\Action;
-use Filament\Notifications\Notification;
+use App\Notifications\NewItemRequestSubmitted;
+use Illuminate\Support\Facades\Notification;
 use Spatie\Permission\Models\Permission;
 
 class ItemRequestObserver
@@ -26,16 +25,6 @@ class ItemRequestObserver
             return;
         }
 
-        Notification::make()
-            ->title('New item request submitted')
-            ->body("{$itemRequest->user->name} submitted request #{$itemRequest->id}")
-            ->icon('heroicon-o-inbox-arrow-down')
-            ->actions([
-                Action::make('view')
-                    ->button()
-                    ->url(ItemRequestResource::getUrl('view', ['record' => $itemRequest]))
-                    ->markAsRead(),
-            ])
-            ->sendToDatabase($recipients);
+        Notification::send($recipients, new NewItemRequestSubmitted($itemRequest));
     }
 }

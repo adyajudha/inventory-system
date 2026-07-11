@@ -36,39 +36,4 @@ class ContentBlockPolicy
     {
         return $authUser->can('Delete:ContentBlock');
     }
-
-    public function deleteAny(AuthUser $authUser): bool
-    {
-        return $authUser->can('DeleteAny:ContentBlock');
-    }
-
-    public function restore(AuthUser $authUser, ContentBlock $contentBlock): bool
-    {
-        return $authUser->can('Restore:ContentBlock');
-    }
-
-    public function forceDelete(AuthUser $authUser, ContentBlock $contentBlock): bool
-    {
-        return $authUser->can('ForceDelete:ContentBlock');
-    }
-
-    public function forceDeleteAny(AuthUser $authUser): bool
-    {
-        return $authUser->can('ForceDeleteAny:ContentBlock');
-    }
-
-    public function restoreAny(AuthUser $authUser): bool
-    {
-        return $authUser->can('RestoreAny:ContentBlock');
-    }
-
-    public function replicate(AuthUser $authUser, ContentBlock $contentBlock): bool
-    {
-        return $authUser->can('Replicate:ContentBlock');
-    }
-
-    public function reorder(AuthUser $authUser): bool
-    {
-        return $authUser->can('Reorder:ContentBlock');
-    }
 }

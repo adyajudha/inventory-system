@@ -2,7 +2,7 @@
 
 use App\Models\ItemRequest;
 use App\Models\User;
-use Filament\Notifications\DatabaseNotification;
+use App\Notifications\NewItemRequestSubmitted;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Notification;
 use Spatie\Permission\Models\Permission;
@@ -28,7 +28,7 @@ it('notifies users who can approve item requests, and no one else, when a reques
 
     ItemRequest::factory()->create(['user_id' => $requester->id]);
 
-    Notification::assertSentTo($admin, DatabaseNotification::class);
-    Notification::assertNotSentTo($requester, DatabaseNotification::class);
-    Notification::assertNotSentTo($otherEmployee, DatabaseNotification::class);
+    Notification::assertSentTo($admin, NewItemRequestSubmitted::class);
+    Notification::assertNotSentTo($requester, NewItemRequestSubmitted::class);
+    Notification::assertNotSentTo($otherEmployee, NewItemRequestSubmitted::class);
 });
