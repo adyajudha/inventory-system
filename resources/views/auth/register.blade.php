@@ -45,6 +45,6 @@
 
     <p class="mt-6 text-center text-sm text-gray-500">
         Already have an account?
-        <a href="{{ route('login') }}" class="font-medium text-amber-600 hover:text-amber-700">Log in</a>
+        <a href="{{ route('login') }}" class="font-medium text-brand-600 hover:text-brand-700">Log in</a>
     </p>
 </x-layouts.guest>

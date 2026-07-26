@@ -16,7 +16,7 @@
                         <td class="px-4 py-3 font-medium text-gray-900">{{ $role->name }}</td>
                         <td class="px-4 py-3 text-gray-500">{{ $role->permissions_count }}</td>
                         <td class="px-4 py-3 text-right">
-                            <a href="{{ route('admin.roles.edit', $role) }}" class="text-amber-600 hover:text-amber-700">Edit</a>
+                            <a href="{{ route('admin.roles.edit', $role) }}" class="text-brand-600 hover:text-brand-700">Edit</a>
                         </td>
                     </tr>
                 @empty

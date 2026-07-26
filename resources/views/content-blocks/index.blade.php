@@ -32,7 +32,7 @@
                             <div class="flex justify-end gap-3">
                                 <a href="{{ route('admin.content-blocks.show', $contentBlock) }}" class="text-gray-500 hover:text-gray-700">View</a>
                                 @can('update', $contentBlock)
-                                    <a href="{{ route('admin.content-blocks.edit', $contentBlock) }}" class="text-amber-600 hover:text-amber-700">Edit</a>
+                                    <a href="{{ route('admin.content-blocks.edit', $contentBlock) }}" class="text-brand-600 hover:text-brand-700">Edit</a>
                                 @endcan
                             </div>
                         </td>

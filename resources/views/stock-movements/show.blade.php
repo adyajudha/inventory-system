@@ -19,7 +19,7 @@
                 <dt class="text-gray-500">Item request</dt>
                 <dd class="mt-1 text-gray-900">
                     @if ($stockMovement->itemRequest)
-                        <a href="{{ route('admin.item-requests.show', $stockMovement->itemRequest) }}" class="text-amber-600 hover:text-amber-700">#{{ $stockMovement->itemRequest->id }}</a>
+                        <a href="{{ route('admin.item-requests.show', $stockMovement->itemRequest) }}" class="text-brand-600 hover:text-brand-700">#{{ $stockMovement->itemRequest->id }}</a>
                     @else
                         -
                     @endif

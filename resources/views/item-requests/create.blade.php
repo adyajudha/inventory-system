@@ -41,7 +41,7 @@
                 </div>
             </template>
 
-            <button type="button" data-add-line="#request-lines" class="mt-3 text-sm font-medium text-amber-600 hover:text-amber-700">+ Add item</button>
+            <button type="button" data-add-line="#request-lines" class="mt-3 text-sm font-medium text-brand-600 hover:text-brand-700">+ Add item</button>
             <x-input-error for="lines" />
         </div>
 

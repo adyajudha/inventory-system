@@ -19,7 +19,7 @@
             @if ($unreadCount > 0)
                 <form method="POST" action="{{ route('admin.notifications.read-all') }}">
                     @csrf
-                    <button type="submit" class="text-xs font-medium text-amber-600 hover:text-amber-700">Mark all read</button>
+                    <button type="submit" class="text-xs font-medium text-brand-600 hover:text-brand-700">Mark all read</button>
                 </form>
             @endif
         </div>
@@ -27,10 +27,10 @@
         <div class="max-h-80 overflow-y-auto">
             @forelse ($notifications as $notification)
                 @php $data = $notification->data; @endphp
-                <div class="flex items-start gap-2 px-4 py-3 text-sm {{ $notification->read_at ? '' : 'bg-amber-50/60' }}">
+                <div class="flex items-start gap-2 px-4 py-3 text-sm {{ $notification->read_at ? '' : 'bg-brand-50/60' }}">
                     <div class="flex-1">
                         @if (! empty($data['url']))
-                            <a href="{{ $data['url'] }}" class="font-medium text-gray-800 hover:text-amber-700">{{ $data['title'] ?? 'Notification' }}</a>
+                            <a href="{{ $data['url'] }}" class="font-medium text-gray-800 hover:text-brand-700">{{ $data['title'] ?? 'Notification' }}</a>
                         @else
                             <p class="font-medium text-gray-800">{{ $data['title'] ?? 'Notification' }}</p>
                         @endif
@@ -42,7 +42,7 @@
                     @if (! $notification->read_at)
                         <form method="POST" action="{{ route('admin.notifications.read', $notification->id) }}">
                             @csrf
-                            <button type="submit" class="text-xs text-gray-400 hover:text-amber-600" title="Mark as read">&#10003;</button>
+                            <button type="submit" class="text-xs text-gray-400 hover:text-brand-600" title="Mark as read">&#10003;</button>
                         </form>
                     @endif
                 </div>

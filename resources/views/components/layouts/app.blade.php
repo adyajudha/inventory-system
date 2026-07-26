@@ -5,21 +5,22 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>{{ $title ?? 'Dashboard' }} - {{ config('app.name') }}</title>
+    <link rel="icon" type="image/svg+xml" href="{{ asset('favicon.svg') }}">
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
 <body class="h-full font-sans text-gray-900 antialiased">
     <div class="flex h-full min-h-screen">
         <aside class="hidden w-64 shrink-0 flex-col border-r border-gray-200 bg-white lg:flex">
             <div class="flex h-16 items-center border-b border-gray-200 px-6">
-                <a href="{{ route('dashboard') }}" class="text-lg font-semibold text-amber-600">
-                    {{ config('app.name') }}
+                <a href="{{ route('dashboard') }}" class="flex items-center">
+                    <x-brand-logo class="h-8 w-auto" />
                 </a>
             </div>
 
             <nav class="flex-1 space-y-6 overflow-y-auto px-4 py-6">
                 <div>
                     <a href="{{ route('dashboard') }}"
-                        class="block rounded-md px-3 py-2 text-sm font-medium {{ request()->routeIs('dashboard') ? 'bg-amber-50 text-amber-700' : 'text-gray-700 hover:bg-gray-100' }}">
+                        class="block rounded-md px-3 py-2 text-sm font-medium {{ request()->routeIs('dashboard') ? 'bg-brand-50 text-brand-700' : 'text-gray-700 hover:bg-gray-100' }}">
                         Dashboard
                     </a>
                 </div>
@@ -84,8 +85,8 @@
 
         <div class="flex min-h-screen flex-1 flex-col">
             <header class="flex h-16 items-center justify-between border-b border-gray-200 bg-white px-4 sm:px-6">
-                <a href="{{ route('dashboard') }}" class="text-lg font-semibold text-amber-600 lg:hidden">
-                    {{ config('app.name') }}
+                <a href="{{ route('dashboard') }}" class="flex items-center lg:hidden">
+                    <x-brand-logo class="h-7 w-auto" />
                 </a>
 
                 <div class="ml-auto flex items-center gap-4">

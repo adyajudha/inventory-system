@@ -25,7 +25,7 @@
                         <td class="px-4 py-3 text-gray-500">{{ $user->department?->name ?? '-' }}</td>
                         <td class="px-4 py-3 text-right">
                             @can('update', $user)
-                                <a href="{{ route('admin.users.edit', $user) }}" class="text-amber-600 hover:text-amber-700">Edit</a>
+                                <a href="{{ route('admin.users.edit', $user) }}" class="text-brand-600 hover:text-brand-700">Edit</a>
                             @endcan
                         </td>
                     </tr>

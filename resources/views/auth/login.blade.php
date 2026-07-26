@@ -26,6 +26,6 @@
 
     <p class="mt-6 text-center text-sm text-gray-500">
         Don't have an account?
-        <a href="{{ route('register') }}" class="font-medium text-amber-600 hover:text-amber-700">Register</a>
+        <a href="{{ route('register') }}" class="font-medium text-brand-600 hover:text-brand-700">Register</a>
     </p>
 </x-layouts.guest>

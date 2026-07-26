@@ -53,7 +53,7 @@
                         @forelse ($myRequests as $request)
                             <tr>
                                 <td class="py-2 pr-4">
-                                    <a href="{{ route('admin.item-requests.show', $request) }}" class="text-amber-600 hover:text-amber-700">#{{ $request->id }}</a>
+                                    <a href="{{ route('admin.item-requests.show', $request) }}" class="text-brand-600 hover:text-brand-700">#{{ $request->id }}</a>
                                 </td>
                                 <td class="py-2 pr-4">
                                     <x-badge :color="$request->status->color()">{{ $request->status->label() }}</x-badge>
