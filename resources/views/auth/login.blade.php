@@ -1,7 +1,7 @@
 <x-layouts.guest :title="'Log in'">
-    <h1 class="mb-6 text-lg font-semibold text-gray-900">Log in to your account</h1>
+    <h1 class="mb-4 fs-5 fw-semibold">Log in to your account</h1>
 
-    <form method="POST" action="{{ route('login') }}" class="space-y-4">
+    <form method="POST" action="{{ route('login') }}" class="d-flex flex-column gap-3">
         @csrf
 
         <div>
@@ -16,16 +16,16 @@
             <x-input-error for="password" />
         </div>
 
-        <div class="flex items-center">
+        <div class="form-check">
             <x-checkbox id="remember" name="remember" />
-            <label for="remember" class="ml-2 text-sm text-gray-600">Remember me</label>
+            <label for="remember" class="form-check-label small text-secondary">Remember me</label>
         </div>
 
-        <x-button type="submit" class="w-full">Log in</x-button>
+        <x-button type="submit" class="w-100">Log in</x-button>
     </form>
 
-    <p class="mt-6 text-center text-sm text-gray-500">
+    <p class="mt-4 text-center small text-secondary">
         Don't have an account?
-        <a href="{{ route('register') }}" class="font-medium text-brand-600 hover:text-brand-700">Register</a>
+        <a href="{{ route('register') }}" class="fw-medium text-decoration-none">Register</a>
     </p>
 </x-layouts.guest>

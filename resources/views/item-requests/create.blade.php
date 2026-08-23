@@ -1,15 +1,15 @@
 <x-layouts.app :title="'New Item Request'">
     <x-page-header title="New Item Request" />
 
-    <form method="POST" action="{{ route('admin.item-requests.store') }}" class="mt-6 max-w-2xl space-y-6 rounded-lg border border-gray-200 bg-white p-6">
+    <form method="POST" action="{{ route('admin.item-requests.store') }}" class="mt-4 d-flex flex-column gap-4 border rounded-3 bg-white p-4" style="max-width: 42rem;">
         @csrf
 
         <div>
             <x-input-label value="Requested items" required />
 
-            <div id="request-lines" data-request-lines class="mt-2 space-y-2">
-                <div data-request-line class="grid grid-cols-[1fr_120px_auto] items-start gap-2">
-                    <div>
+            <div id="request-lines" data-request-lines class="mt-2 d-flex flex-column gap-2">
+                <div data-request-line class="d-flex align-items-start gap-2">
+                    <div class="flex-grow-1">
                         <x-select name="lines[0][item_id]" required>
                             <option value="">Select an item</option>
                             @foreach ($items as $item)
@@ -17,16 +17,16 @@
                             @endforeach
                         </x-select>
                     </div>
-                    <div>
+                    <div style="width: 7.5rem;">
                         <x-text-input type="number" name="lines[0][quantity]" min="1" placeholder="Qty" required />
                     </div>
-                    <button type="button" data-remove-line class="mt-1 px-2 py-2 text-sm text-red-500 hover:text-red-700">Remove</button>
+                    <button type="button" data-remove-line class="btn btn-link btn-sm text-danger mt-1 text-decoration-none">Remove</button>
                 </div>
             </div>
 
             <template id="request-lines-template">
-                <div data-request-line class="grid grid-cols-[1fr_120px_auto] items-start gap-2 pt-2">
-                    <div>
+                <div data-request-line class="d-flex align-items-start gap-2 pt-2">
+                    <div class="flex-grow-1">
                         <x-select data-line-index name="lines[__INDEX__][item_id]" required>
                             <option value="">Select an item</option>
                             @foreach ($items as $item)
@@ -34,14 +34,14 @@
                             @endforeach
                         </x-select>
                     </div>
-                    <div>
+                    <div style="width: 7.5rem;">
                         <x-text-input data-line-index type="number" name="lines[__INDEX__][quantity]" min="1" placeholder="Qty" required />
                     </div>
-                    <button type="button" data-remove-line class="mt-1 px-2 py-2 text-sm text-red-500 hover:text-red-700">Remove</button>
+                    <button type="button" data-remove-line class="btn btn-link btn-sm text-danger mt-1 text-decoration-none">Remove</button>
                 </div>
             </template>
 
-            <button type="button" data-add-line="#request-lines" class="mt-3 text-sm font-medium text-brand-600 hover:text-brand-700">+ Add item</button>
+            <button type="button" data-add-line="#request-lines" class="btn btn-link btn-sm mt-2 px-0 text-decoration-none">+ Add item</button>
             <x-input-error for="lines" />
         </div>
 
@@ -51,7 +51,7 @@
             <x-input-error for="notes" />
         </div>
 
-        <div class="flex items-center gap-3">
+        <div class="d-flex align-items-center gap-3">
             <x-button type="submit">Submit request</x-button>
             <x-link-button :href="route('admin.item-requests.index')" variant="secondary">Cancel</x-link-button>
         </div>

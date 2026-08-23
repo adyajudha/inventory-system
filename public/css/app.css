@@ -1,0 +1,137 @@
+/*
+ * BIIE Inventory custom stylesheet.
+ * Loaded after Bootstrap 5 (via CDN) — see resources/views/components/layouts/*.blade.php.
+ * No build step required; edit this file directly and refresh the browser.
+ */
+
+:root {
+    --bs-primary: #078c03;
+    --bs-primary-rgb: 7, 140, 3;
+    --bs-link-color: #078c03;
+    --bs-link-hover-color: #066b02;
+    --bs-link-color-rgb: 7, 140, 3;
+    --bs-link-hover-color-rgb: 6, 107, 2;
+
+    --brand-50: #f0f7ec;
+    --brand-100: #dfeed4;
+    --brand-200: #c2deb0;
+    --brand-300: #80a665;
+    --brand-400: #5b9a4c;
+    --brand-500: #2e9424;
+    --brand-600: #078c03;
+    --brand-700: #1b7423;
+    --brand-800: #285942;
+    --brand-900: #1a3d2c;
+}
+
+body {
+    font-family: 'Instrument Sans', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+    background-color: #f8f9fa;
+}
+
+.btn-primary {
+    --bs-btn-bg: var(--brand-600);
+    --bs-btn-border-color: var(--brand-600);
+    --bs-btn-hover-bg: var(--brand-700);
+    --bs-btn-hover-border-color: var(--brand-700);
+    --bs-btn-active-bg: var(--brand-700);
+    --bs-btn-active-border-color: var(--brand-700);
+    --bs-btn-focus-shadow-rgb: 7, 140, 3;
+}
+
+.text-brand {
+    color: var(--brand-600) !important;
+}
+
+.bg-brand-soft {
+    background-color: var(--brand-50) !important;
+}
+
+.text-brand-soft {
+    color: var(--brand-700) !important;
+}
+
+/* App shell */
+.app-sidebar {
+    width: 16rem;
+    flex-shrink: 0;
+}
+
+.app-sidebar .nav-link {
+    color: #495057;
+    border-radius: 0.375rem;
+    padding: 0.5rem 0.75rem;
+    font-size: 0.875rem;
+    font-weight: 500;
+}
+
+.app-sidebar .nav-link:hover {
+    background-color: #f1f3f5;
+}
+
+.app-sidebar .nav-link.active {
+    background-color: var(--brand-50);
+    color: var(--brand-700);
+}
+
+.app-sidebar .nav-group-label {
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: #adb5bd;
+    padding: 0 0.75rem;
+}
+
+.app-topbar {
+    height: 4rem;
+}
+
+/* Notifications / user menu */
+.notif-toggle {
+    color: #6c757d;
+}
+
+.notif-toggle:hover {
+    background-color: #f1f3f5;
+}
+
+.notif-menu,
+.user-menu {
+    max-height: 20rem;
+    overflow-y: auto;
+}
+
+.notif-item.unread {
+    background-color: var(--brand-50);
+}
+
+/* CMS content blocks (rendered raw HTML) */
+.content-block :where(h1, h2, h3, h4, h5, h6) {
+    margin-top: 1rem;
+    margin-bottom: 0.5rem;
+    font-weight: 600;
+}
+
+.content-block p {
+    margin-bottom: 0.75rem;
+}
+
+.content-block ul,
+.content-block ol {
+    margin-bottom: 0.75rem;
+    padding-left: 1.5rem;
+}
+
+.content-block :last-child {
+    margin-bottom: 0;
+}
+
+/* Simple bar charts on the dashboard */
+.bar-list-row .progress {
+    height: 0.5rem;
+}
+
+.dual-bars-col {
+    min-width: 0.5rem;
+}

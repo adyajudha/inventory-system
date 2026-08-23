@@ -1,6 +1,6 @@
 @php($unitOfMeasure = $unitOfMeasure ?? null)
 
-<div class="space-y-4">
+<div class="d-flex flex-column gap-3">
     <div>
         <x-input-label for="name" value="Name" required />
         <x-text-input id="name" name="name" value="{{ old('name', $unitOfMeasure?->name) }}" required autofocus />

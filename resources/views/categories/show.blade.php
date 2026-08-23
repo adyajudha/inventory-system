@@ -14,23 +14,23 @@
         </x-slot:actions>
     </x-page-header>
 
-    <div class="mt-6 max-w-lg rounded-lg border border-gray-200 bg-white p-6">
-        <dl class="space-y-4 text-sm">
+    <div class="mt-4 border rounded-3 bg-white p-4" style="max-width: 32rem;">
+        <dl class="d-flex flex-column gap-3 small mb-0">
             <div>
-                <dt class="text-gray-500">Name</dt>
-                <dd class="mt-1 text-gray-900">{{ $category->name }}</dd>
+                <dt class="text-secondary mb-1">Name</dt>
+                <dd class="mb-0">{{ $category->name }}</dd>
             </div>
             <div>
-                <dt class="text-gray-500">Code</dt>
-                <dd class="mt-1 text-gray-900">{{ $category->code ?? '-' }}</dd>
+                <dt class="text-secondary mb-1">Code</dt>
+                <dd class="mb-0">{{ $category->code ?? '-' }}</dd>
             </div>
             <div>
-                <dt class="text-gray-500">Created</dt>
-                <dd class="mt-1 text-gray-900">{{ $category->created_at->format('Y-m-d H:i') }}</dd>
+                <dt class="text-secondary mb-1">Created</dt>
+                <dd class="mb-0">{{ $category->created_at->format('Y-m-d H:i') }}</dd>
             </div>
             <div>
-                <dt class="text-gray-500">Updated</dt>
-                <dd class="mt-1 text-gray-900">{{ $category->updated_at->format('Y-m-d H:i') }}</dd>
+                <dt class="text-secondary mb-1">Updated</dt>
+                <dd class="mb-0">{{ $category->updated_at->format('Y-m-d H:i') }}</dd>
             </div>
         </dl>
     </div>

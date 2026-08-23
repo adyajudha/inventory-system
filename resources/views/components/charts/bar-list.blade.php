@@ -1,21 +1,21 @@
-@props(['items', 'color' => 'bg-blue-500'])
+@props(['items', 'color' => 'bg-primary'])
 
 @php
     $max = max(1, $items->max('total'));
 @endphp
 
-<div class="space-y-3">
+<div class="d-flex flex-column gap-3">
     @forelse ($items as $item)
-        <div>
-            <div class="mb-1 flex items-center justify-between text-sm">
-                <span class="text-gray-700">{{ $item->department }}</span>
-                <span class="font-medium text-gray-900">{{ $item->total }}</span>
+        <div class="bar-list-row">
+            <div class="mb-1 d-flex align-items-center justify-content-between small">
+                <span class="text-secondary">{{ $item->department }}</span>
+                <span class="fw-medium">{{ $item->total }}</span>
             </div>
-            <div class="h-2 w-full rounded-full bg-gray-100">
-                <div class="h-2 rounded-full {{ $color }}" style="width: {{ max(2, round($item->total / $max * 100)) }}%"></div>
+            <div class="progress">
+                <div class="progress-bar {{ $color }}" style="width: {{ max(2, round($item->total / $max * 100)) }}%"></div>
             </div>
         </div>
     @empty
-        <p class="text-sm text-gray-400">No data yet.</p>
+        <p class="small text-secondary mb-0">No data yet.</p>
     @endforelse
 </div>

@@ -1,18 +1,18 @@
 <x-layouts.app :title="'Edit '.$user->name">
     <x-page-header :title="'Edit '.$user->name" />
 
-    <form method="POST" action="{{ route('admin.users.update', $user) }}" class="mt-6 max-w-lg space-y-6 rounded-lg border border-gray-200 bg-white p-6">
+    <form method="POST" action="{{ route('admin.users.update', $user) }}" class="mt-4 d-flex flex-column gap-3 border rounded-3 bg-white p-4" style="max-width: 32rem;">
         @csrf
         @method('PUT')
 
         <div>
             <x-input-label value="Name" />
-            <p class="mt-1 text-sm text-gray-700">{{ $user->name }}</p>
+            <p class="mt-1 small text-secondary">{{ $user->name }}</p>
         </div>
 
         <div>
             <x-input-label value="Email" />
-            <p class="mt-1 text-sm text-gray-700">{{ $user->email }}</p>
+            <p class="mt-1 small text-secondary">{{ $user->email }}</p>
         </div>
 
         <div>
@@ -40,7 +40,7 @@
             <x-input-error for="department_id" />
         </div>
 
-        <div class="flex items-center gap-3">
+        <div class="d-flex align-items-center gap-3">
             <x-button type="submit">Save</x-button>
             <x-link-button :href="route('admin.users.index')" variant="secondary">Cancel</x-link-button>
         </div>

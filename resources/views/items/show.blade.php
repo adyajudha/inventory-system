@@ -14,47 +14,47 @@
         </x-slot:actions>
     </x-page-header>
 
-    <div class="mt-6 max-w-2xl rounded-lg border border-gray-200 bg-white p-6">
-        <dl class="grid grid-cols-1 gap-4 text-sm sm:grid-cols-2">
-            <div>
-                <dt class="text-gray-500">Category</dt>
-                <dd class="mt-1 text-gray-900">{{ $item->category->name }}</dd>
+    <div class="mt-4 border rounded-3 bg-white p-4" style="max-width: 42rem;">
+        <dl class="row g-3 small mb-0">
+            <div class="col-12 col-sm-6">
+                <dt class="text-secondary mb-1">Category</dt>
+                <dd class="mb-0">{{ $item->category->name }}</dd>
             </div>
-            <div>
-                <dt class="text-gray-500">Unit of measure</dt>
-                <dd class="mt-1 text-gray-900">{{ $item->unitOfMeasure->name }}</dd>
+            <div class="col-12 col-sm-6">
+                <dt class="text-secondary mb-1">Unit of measure</dt>
+                <dd class="mb-0">{{ $item->unitOfMeasure->name }}</dd>
             </div>
-            <div>
-                <dt class="text-gray-500">SKU</dt>
-                <dd class="mt-1 text-gray-900">{{ $item->sku ?? '-' }}</dd>
+            <div class="col-12 col-sm-6">
+                <dt class="text-secondary mb-1">SKU</dt>
+                <dd class="mb-0">{{ $item->sku ?? '-' }}</dd>
             </div>
-            <div>
-                <dt class="text-gray-500">Active</dt>
-                <dd class="mt-1">
+            <div class="col-12 col-sm-6">
+                <dt class="text-secondary mb-1">Active</dt>
+                <dd class="mb-0">
                     <x-badge :color="$item->is_active ? 'success' : 'gray'">{{ $item->is_active ? 'Active' : 'Inactive' }}</x-badge>
                 </dd>
             </div>
-            <div>
-                <dt class="text-gray-500">Quantity</dt>
-                <dd class="mt-1">
+            <div class="col-12 col-sm-6">
+                <dt class="text-secondary mb-1">Quantity</dt>
+                <dd class="mb-0">
                     <x-badge :color="$item->isLowStock() ? 'danger' : 'success'">{{ $item->quantity }}</x-badge>
                 </dd>
             </div>
-            <div>
-                <dt class="text-gray-500">Minimum quantity</dt>
-                <dd class="mt-1 text-gray-900">{{ $item->minimum_quantity }}</dd>
+            <div class="col-12 col-sm-6">
+                <dt class="text-secondary mb-1">Minimum quantity</dt>
+                <dd class="mb-0">{{ $item->minimum_quantity }}</dd>
             </div>
-            <div class="sm:col-span-2">
-                <dt class="text-gray-500">Description</dt>
-                <dd class="mt-1 whitespace-pre-wrap text-gray-900">{{ $item->description ?? '-' }}</dd>
+            <div class="col-12">
+                <dt class="text-secondary mb-1">Description</dt>
+                <dd class="mb-0" style="white-space: pre-wrap;">{{ $item->description ?? '-' }}</dd>
             </div>
-            <div>
-                <dt class="text-gray-500">Created</dt>
-                <dd class="mt-1 text-gray-900">{{ $item->created_at->format('Y-m-d H:i') }}</dd>
+            <div class="col-12 col-sm-6">
+                <dt class="text-secondary mb-1">Created</dt>
+                <dd class="mb-0">{{ $item->created_at->format('Y-m-d H:i') }}</dd>
             </div>
-            <div>
-                <dt class="text-gray-500">Updated</dt>
-                <dd class="mt-1 text-gray-900">{{ $item->updated_at->format('Y-m-d H:i') }}</dd>
+            <div class="col-12 col-sm-6">
+                <dt class="text-secondary mb-1">Updated</dt>
+                <dd class="mb-0">{{ $item->updated_at->format('Y-m-d H:i') }}</dd>
             </div>
         </dl>
     </div>

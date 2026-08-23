@@ -5,38 +5,40 @@
         </x-slot:actions>
     </x-page-header>
 
-    <div class="mt-6 overflow-hidden rounded-lg border border-gray-200 bg-white">
-        <table class="min-w-full divide-y divide-gray-200 text-sm">
-            <thead class="bg-gray-50 text-left text-xs uppercase text-gray-500">
-                <tr>
-                    <th class="px-4 py-3">Name</th>
-                    <th class="px-4 py-3">Email</th>
-                    <th class="px-4 py-3">Role</th>
-                    <th class="px-4 py-3">Department</th>
-                    <th class="px-4 py-3"></th>
-                </tr>
-            </thead>
-            <tbody class="divide-y divide-gray-100">
-                @forelse ($users as $user)
+    <div class="mt-4 border rounded-3 bg-white">
+        <div class="table-responsive">
+            <table class="table table-hover align-middle mb-0 small">
+                <thead class="table-light text-uppercase text-secondary">
                     <tr>
-                        <td class="px-4 py-3 font-medium text-gray-900">{{ $user->name }}</td>
-                        <td class="px-4 py-3 text-gray-500">{{ $user->email }}</td>
-                        <td class="px-4 py-3 text-gray-500">{{ $user->roles->pluck('name')->join(', ') ?: '-' }}</td>
-                        <td class="px-4 py-3 text-gray-500">{{ $user->department?->name ?? '-' }}</td>
-                        <td class="px-4 py-3 text-right">
-                            @can('update', $user)
-                                <a href="{{ route('admin.users.edit', $user) }}" class="text-brand-600 hover:text-brand-700">Edit</a>
-                            @endcan
-                        </td>
+                        <th>Name</th>
+                        <th>Email</th>
+                        <th>Role</th>
+                        <th>Department</th>
+                        <th></th>
                     </tr>
-                @empty
-                    <tr>
-                        <td colspan="5" class="px-4 py-6 text-center text-gray-400">No users found.</td>
-                    </tr>
-                @endforelse
-            </tbody>
-        </table>
+                </thead>
+                <tbody>
+                    @forelse ($users as $user)
+                        <tr>
+                            <td class="fw-medium">{{ $user->name }}</td>
+                            <td class="text-secondary">{{ $user->email }}</td>
+                            <td class="text-secondary">{{ $user->roles->pluck('name')->join(', ') ?: '-' }}</td>
+                            <td class="text-secondary">{{ $user->department?->name ?? '-' }}</td>
+                            <td class="text-end">
+                                @can('update', $user)
+                                    <a href="{{ route('admin.users.edit', $user) }}" class="text-decoration-none">Edit</a>
+                                @endcan
+                            </td>
+                        </tr>
+                    @empty
+                        <tr>
+                            <td colspan="5" class="text-center text-secondary py-4">No users found.</td>
+                        </tr>
+                    @endforelse
+                </tbody>
+            </table>
+        </div>
     </div>
 
-    <div class="mt-4">{{ $users->links() }}</div>
+    <div class="mt-3">{{ $users->links() }}</div>
 </x-layouts.app>

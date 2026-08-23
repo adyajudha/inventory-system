@@ -1,30 +1,32 @@
 <x-layouts.app :title="'Roles'">
     <x-page-header title="Roles" />
 
-    <div class="mt-6 overflow-hidden rounded-lg border border-gray-200 bg-white">
-        <table class="min-w-full divide-y divide-gray-200 text-sm">
-            <thead class="bg-gray-50 text-left text-xs uppercase text-gray-500">
-                <tr>
-                    <th class="px-4 py-3">Name</th>
-                    <th class="px-4 py-3">Permissions</th>
-                    <th class="px-4 py-3"></th>
-                </tr>
-            </thead>
-            <tbody class="divide-y divide-gray-100">
-                @forelse ($roles as $role)
+    <div class="mt-4 border rounded-3 bg-white">
+        <div class="table-responsive">
+            <table class="table table-hover align-middle mb-0 small">
+                <thead class="table-light text-uppercase text-secondary">
                     <tr>
-                        <td class="px-4 py-3 font-medium text-gray-900">{{ $role->name }}</td>
-                        <td class="px-4 py-3 text-gray-500">{{ $role->permissions_count }}</td>
-                        <td class="px-4 py-3 text-right">
-                            <a href="{{ route('admin.roles.edit', $role) }}" class="text-brand-600 hover:text-brand-700">Edit</a>
-                        </td>
+                        <th>Name</th>
+                        <th>Permissions</th>
+                        <th></th>
                     </tr>
-                @empty
-                    <tr>
-                        <td colspan="3" class="px-4 py-6 text-center text-gray-400">No roles found.</td>
-                    </tr>
-                @endforelse
-            </tbody>
-        </table>
+                </thead>
+                <tbody>
+                    @forelse ($roles as $role)
+                        <tr>
+                            <td class="fw-medium">{{ $role->name }}</td>
+                            <td class="text-secondary">{{ $role->permissions_count }}</td>
+                            <td class="text-end">
+                                <a href="{{ route('admin.roles.edit', $role) }}" class="text-decoration-none">Edit</a>
+                            </td>
+                        </tr>
+                    @empty
+                        <tr>
+                            <td colspan="3" class="text-center text-secondary py-4">No roles found.</td>
+                        </tr>
+                    @endforelse
+                </tbody>
+            </table>
+        </div>
     </div>
 </x-layouts.app>

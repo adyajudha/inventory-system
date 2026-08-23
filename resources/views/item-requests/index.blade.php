@@ -9,44 +9,46 @@
         </x-slot:actions>
     </x-page-header>
 
-    <div class="mt-6 overflow-hidden rounded-lg border border-gray-200 bg-white">
-        <table class="min-w-full divide-y divide-gray-200 text-sm">
-            <thead class="bg-gray-50 text-left text-xs uppercase text-gray-500">
-                <tr>
-                    <th class="px-4 py-3"><x-sort-link field="id">#</x-sort-link></th>
-                    <th class="px-4 py-3">Requested by</th>
-                    <th class="px-4 py-3">Department</th>
-                    <th class="px-4 py-3">Items</th>
-                    <th class="px-4 py-3">Status</th>
-                    <th class="px-4 py-3"><x-sort-link field="requested_at">Requested at</x-sort-link></th>
-                    <th class="px-4 py-3">Decided by</th>
-                    <th class="px-4 py-3"></th>
-                </tr>
-            </thead>
-            <tbody class="divide-y divide-gray-100">
-                @forelse ($itemRequests as $itemRequest)
+    <div class="mt-4 border rounded-3 bg-white">
+        <div class="table-responsive">
+            <table class="table table-hover align-middle mb-0 small">
+                <thead class="table-light text-uppercase text-secondary">
                     <tr>
-                        <td class="px-4 py-3 font-medium text-gray-900">#{{ $itemRequest->id }}</td>
-                        <td class="px-4 py-3 text-gray-500">{{ $itemRequest->user->name }}</td>
-                        <td class="px-4 py-3 text-gray-500">{{ $itemRequest->department->name }}</td>
-                        <td class="px-4 py-3 text-gray-500">{{ $itemRequest->lines_count }}</td>
-                        <td class="px-4 py-3">
-                            <x-badge :color="$itemRequest->status->color()">{{ $itemRequest->status->label() }}</x-badge>
-                        </td>
-                        <td class="px-4 py-3 text-gray-500">{{ $itemRequest->requested_at?->format('Y-m-d H:i') ?? '-' }}</td>
-                        <td class="px-4 py-3 text-gray-500">{{ $itemRequest->decidedBy?->name ?? '-' }}</td>
-                        <td class="px-4 py-3 text-right">
-                            <a href="{{ route('admin.item-requests.show', $itemRequest) }}" class="text-gray-500 hover:text-gray-700">View</a>
-                        </td>
+                        <th><x-sort-link field="id">#</x-sort-link></th>
+                        <th>Requested by</th>
+                        <th>Department</th>
+                        <th>Items</th>
+                        <th>Status</th>
+                        <th><x-sort-link field="requested_at">Requested at</x-sort-link></th>
+                        <th>Decided by</th>
+                        <th></th>
                     </tr>
-                @empty
-                    <tr>
-                        <td colspan="8" class="px-4 py-6 text-center text-gray-400">No item requests found.</td>
-                    </tr>
-                @endforelse
-            </tbody>
-        </table>
+                </thead>
+                <tbody>
+                    @forelse ($itemRequests as $itemRequest)
+                        <tr>
+                            <td class="fw-medium">#{{ $itemRequest->id }}</td>
+                            <td class="text-secondary">{{ $itemRequest->user->name }}</td>
+                            <td class="text-secondary">{{ $itemRequest->department->name }}</td>
+                            <td class="text-secondary">{{ $itemRequest->lines_count }}</td>
+                            <td>
+                                <x-badge :color="$itemRequest->status->color()">{{ $itemRequest->status->label() }}</x-badge>
+                            </td>
+                            <td class="text-secondary">{{ $itemRequest->requested_at?->format('Y-m-d H:i') ?? '-' }}</td>
+                            <td class="text-secondary">{{ $itemRequest->decidedBy?->name ?? '-' }}</td>
+                            <td class="text-end">
+                                <a href="{{ route('admin.item-requests.show', $itemRequest) }}" class="link-secondary text-decoration-none">View</a>
+                            </td>
+                        </tr>
+                    @empty
+                        <tr>
+                            <td colspan="8" class="text-center text-secondary py-4">No item requests found.</td>
+                        </tr>
+                    @endforelse
+                </tbody>
+            </table>
+        </div>
     </div>
 
-    <div class="mt-4">{{ $itemRequests->links() }}</div>
+    <div class="mt-3">{{ $itemRequests->links() }}</div>
 </x-layouts.app>

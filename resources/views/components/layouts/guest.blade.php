@@ -1,22 +1,28 @@
 @props(['title' => null])
 <!DOCTYPE html>
-<html lang="en" class="h-full bg-gray-50">
+<html lang="en">
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>{{ $title ?? 'Welcome' }} - {{ config('app.name') }}</title>
     <link rel="icon" type="image/svg+xml" href="{{ asset('favicon.svg') }}">
-    @vite(['resources/css/app.css', 'resources/js/app.js'])
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="{{ asset('css/app.css') }}" rel="stylesheet">
 </head>
-<body class="flex h-full flex-col items-center justify-center bg-gray-50 font-sans text-gray-900 antialiased">
-    <a href="{{ route('dashboard') }}" class="mb-6 flex items-center">
-        <x-brand-logo class="h-10 w-auto" />
+<body class="d-flex flex-column align-items-center justify-content-center min-vh-100">
+    <a href="{{ route('dashboard') }}" class="mb-4 d-flex align-items-center">
+        <x-brand-logo style="height: 2.5rem; width: auto;" />
     </a>
 
-    <div class="w-full max-w-md rounded-lg border border-gray-200 bg-white p-8 shadow-sm">
+    <div class="w-100 border rounded-3 bg-white p-4 p-sm-5 shadow-sm" style="max-width: 28rem;">
         <x-flash-messages />
 
         {{ $slot }}
     </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 </body>
 </html>

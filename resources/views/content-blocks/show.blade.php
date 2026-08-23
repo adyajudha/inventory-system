@@ -14,31 +14,31 @@
         </x-slot:actions>
     </x-page-header>
 
-    <div class="mt-6 max-w-2xl rounded-lg border border-gray-200 bg-white p-6">
-        <dl class="space-y-4 text-sm">
+    <div class="mt-4 border rounded-3 bg-white p-4" style="max-width: 42rem;">
+        <dl class="d-flex flex-column gap-3 small mb-0">
             <div>
-                <dt class="text-gray-500">Title</dt>
-                <dd class="mt-1 text-gray-900">{{ $contentBlock->title ?? '-' }}</dd>
+                <dt class="text-secondary mb-1">Title</dt>
+                <dd class="mb-0">{{ $contentBlock->title ?? '-' }}</dd>
             </div>
             <div>
-                <dt class="text-gray-500">Visible</dt>
-                <dd class="mt-1">
+                <dt class="text-secondary mb-1">Visible</dt>
+                <dd class="mb-0">
                     <x-badge :color="$contentBlock->is_visible ? 'success' : 'gray'">
                         {{ $contentBlock->is_visible ? 'Visible' : 'Hidden' }}
                     </x-badge>
                 </dd>
             </div>
             <div>
-                <dt class="text-gray-500">Body</dt>
-                <dd class="mt-1 whitespace-pre-wrap text-gray-900">{{ $contentBlock->body ?? '-' }}</dd>
+                <dt class="text-secondary mb-1">Body</dt>
+                <dd class="mb-0" style="white-space: pre-wrap;">{{ $contentBlock->body ?? '-' }}</dd>
             </div>
             <div>
-                <dt class="text-gray-500">Created</dt>
-                <dd class="mt-1 text-gray-900">{{ $contentBlock->created_at->format('Y-m-d H:i') }}</dd>
+                <dt class="text-secondary mb-1">Created</dt>
+                <dd class="mb-0">{{ $contentBlock->created_at->format('Y-m-d H:i') }}</dd>
             </div>
             <div>
-                <dt class="text-gray-500">Updated</dt>
-                <dd class="mt-1 text-gray-900">{{ $contentBlock->updated_at->format('Y-m-d H:i') }}</dd>
+                <dt class="text-secondary mb-1">Updated</dt>
+                <dd class="mb-0">{{ $contentBlock->updated_at->format('Y-m-d H:i') }}</dd>
             </div>
         </dl>
     </div>

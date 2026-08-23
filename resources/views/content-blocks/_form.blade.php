@@ -1,10 +1,10 @@
 @php($contentBlock = $contentBlock ?? null)
 
-<div class="space-y-4">
+<div class="d-flex flex-column gap-3">
     <div>
         <x-input-label for="key" value="Key" required />
         <x-text-input id="key" name="key" value="{{ old('key', $contentBlock?->key) }}" required autofocus :disabled="(bool) $contentBlock" />
-        <p class="mt-1 text-xs text-gray-400">Used in code to look up this block. Cannot be changed after creation.</p>
+        <p class="mt-1 small text-secondary">Used in code to look up this block. Cannot be changed after creation.</p>
         <x-input-error for="key" />
     </div>
 
@@ -20,9 +20,9 @@
         <x-input-error for="body" />
     </div>
 
-    <div class="flex items-center gap-2">
-        <x-checkbox id="is_visible" name="is_visible" value="1" @checked(old('is_visible', $contentBlock?->is_visible ?? true)) />
-        <x-input-label for="is_visible" value="Visible" />
+    <div class="form-check">
+        <x-checkbox id="is_visible" name="is_visible" value="1" class="form-check-input" @checked(old('is_visible', $contentBlock?->is_visible ?? true)) />
+        <label for="is_visible" class="form-check-label">Visible</label>
         <x-input-error for="is_visible" />
     </div>
 </div>

@@ -1,7 +1,7 @@
 <x-layouts.guest :title="'Register'">
-    <h1 class="mb-6 text-lg font-semibold text-gray-900">Create an account</h1>
+    <h1 class="mb-4 fs-5 fw-semibold">Create an account</h1>
 
-    <form method="POST" action="{{ route('register') }}" class="space-y-4">
+    <form method="POST" action="{{ route('register') }}" class="d-flex flex-column gap-3">
         @csrf
 
         <div>
@@ -40,11 +40,11 @@
             <x-text-input id="password_confirmation" name="password_confirmation" type="password" required />
         </div>
 
-        <x-button type="submit" class="w-full">Register</x-button>
+        <x-button type="submit" class="w-100">Register</x-button>
     </form>
 
-    <p class="mt-6 text-center text-sm text-gray-500">
+    <p class="mt-4 text-center small text-secondary">
         Already have an account?
-        <a href="{{ route('login') }}" class="font-medium text-brand-600 hover:text-brand-700">Log in</a>
+        <a href="{{ route('login') }}" class="fw-medium text-decoration-none">Log in</a>
     </p>
 </x-layouts.guest>

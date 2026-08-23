@@ -1,7 +1,7 @@
 <x-layouts.app :title="'Record Stock In'">
     <x-page-header title="Record Stock In" subtitle="This always creates an incoming (In) movement performed by you." />
 
-    <form method="POST" action="{{ route('admin.stock-movements.store') }}" class="mt-6 max-w-lg space-y-6 rounded-lg border border-gray-200 bg-white p-6">
+    <form method="POST" action="{{ route('admin.stock-movements.store') }}" class="mt-4 d-flex flex-column gap-3 border rounded-3 bg-white p-4" style="max-width: 32rem;">
         @csrf
 
         <div>
@@ -33,7 +33,7 @@
             <x-input-error for="note" />
         </div>
 
-        <div class="flex items-center gap-3">
+        <div class="d-flex align-items-center gap-3">
             <x-button type="submit">Record</x-button>
             <x-link-button :href="route('admin.stock-movements.index')" variant="secondary">Cancel</x-link-button>
         </div>

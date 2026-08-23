@@ -1,13 +1,13 @@
 @props(['title', 'subtitle' => null])
 
-<div class="flex items-center justify-between">
+<div class="d-flex align-items-center justify-content-between">
     <div>
-        <h1 class="text-xl font-semibold text-gray-900">{{ $title }}</h1>
+        <h1 class="fs-4 fw-semibold mb-0">{{ $title }}</h1>
         @if ($subtitle)
-            <p class="mt-1 text-sm text-gray-500">{{ $subtitle }}</p>
+            <p class="mt-1 mb-0 small text-secondary">{{ $subtitle }}</p>
         @endif
     </div>
     @isset($actions)
-        <div class="flex items-center gap-2">{{ $actions }}</div>
+        <div class="d-flex align-items-center gap-2">{{ $actions }}</div>
     @endisset
 </div>

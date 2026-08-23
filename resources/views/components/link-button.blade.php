@@ -2,11 +2,11 @@
 
 @php
     $variants = [
-        'primary' => 'bg-brand-600 text-white hover:bg-brand-700',
-        'secondary' => 'bg-white text-gray-700 ring-1 ring-inset ring-gray-300 hover:bg-gray-50',
+        'primary' => 'btn-primary',
+        'secondary' => 'btn-outline-secondary',
     ];
 @endphp
 
-<a href="{{ $href }}" {{ $attributes->merge(['class' => 'inline-flex items-center justify-center gap-x-1.5 rounded-md px-3 py-2 text-sm font-semibold shadow-sm '.($variants[$variant] ?? $variants['primary'])]) }}>
+<a href="{{ $href }}" {{ $attributes->merge(['class' => 'btn '.($variants[$variant] ?? $variants['primary'])]) }}>
     {{ $slot }}
 </a>

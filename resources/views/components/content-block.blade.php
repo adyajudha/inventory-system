@@ -1,11 +1,11 @@
 @if ($block)
     <div class="content-block content-block--{{ $blockKey }}">
         @if ($block->title)
-            <h3 class="text-base font-semibold">{{ $block->title }}</h3>
+            <h3 class="fs-6 fw-semibold">{{ $block->title }}</h3>
         @endif
 
         @if ($block->body)
-            <div class="prose prose-sm max-w-none dark:prose-invert">
+            <div>
                 {!! $block->body !!}
             </div>
         @endif

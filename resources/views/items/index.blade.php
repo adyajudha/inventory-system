@@ -1,6 +1,6 @@
 <x-layouts.app :title="'Items'">
     @if ($lowStockCount > 0)
-        <div class="mb-4 rounded-md border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-800">
+        <div class="alert alert-warning small py-2 px-3 mb-3">
             {{ $lowStockCount }} item(s) at or below minimum stock.
         </div>
     @endif
@@ -14,58 +14,60 @@
         </x-slot:actions>
     </x-page-header>
 
-    <div class="mt-4">
+    <div class="mt-3">
         <a href="{{ request()->fullUrlWithQuery(['low_stock' => request()->boolean('low_stock') ? null : 1]) }}"
-            class="inline-flex items-center gap-2 rounded-md border px-3 py-1.5 text-sm font-medium {{ request()->boolean('low_stock') ? 'border-amber-300 bg-amber-50 text-amber-700' : 'border-gray-300 bg-white text-gray-600 hover:bg-gray-50' }}">
+            class="btn btn-sm {{ request()->boolean('low_stock') ? 'btn-warning' : 'btn-outline-secondary' }}">
             Low stock only
         </a>
     </div>
 
-    <div class="mt-4 overflow-hidden rounded-lg border border-gray-200 bg-white">
-        <table class="min-w-full divide-y divide-gray-200 text-sm">
-            <thead class="bg-gray-50 text-left text-xs uppercase text-gray-500">
-                <tr>
-                    <th class="px-4 py-3">Category</th>
-                    <th class="px-4 py-3">Unit</th>
-                    <th class="px-4 py-3"><x-sort-link field="name">Name</x-sort-link></th>
-                    <th class="px-4 py-3">SKU</th>
-                    <th class="px-4 py-3"><x-sort-link field="quantity">Quantity</x-sort-link></th>
-                    <th class="px-4 py-3"><x-sort-link field="minimum_quantity">Minimum</x-sort-link></th>
-                    <th class="px-4 py-3">Active</th>
-                    <th class="px-4 py-3"></th>
-                </tr>
-            </thead>
-            <tbody class="divide-y divide-gray-100">
-                @forelse ($items as $item)
-                    <tr @class(['[&>td]:bg-red-50' => $item->isLowStock()])>
-                        <td class="px-4 py-3 text-gray-500">{{ $item->category->name }}</td>
-                        <td class="px-4 py-3 text-gray-500">{{ $item->unitOfMeasure->name }}</td>
-                        <td class="px-4 py-3 font-medium text-gray-900">{{ $item->name }}</td>
-                        <td class="px-4 py-3 text-gray-500">{{ $item->sku ?? '-' }}</td>
-                        <td class="px-4 py-3">
-                            <x-badge :color="$item->isLowStock() ? 'danger' : 'success'">{{ $item->quantity }}</x-badge>
-                        </td>
-                        <td class="px-4 py-3 text-gray-500">{{ $item->minimum_quantity }}</td>
-                        <td class="px-4 py-3">
-                            <x-badge :color="$item->is_active ? 'success' : 'gray'">{{ $item->is_active ? 'Active' : 'Inactive' }}</x-badge>
-                        </td>
-                        <td class="px-4 py-3 text-right">
-                            <div class="flex justify-end gap-3">
-                                <a href="{{ route('admin.items.show', $item) }}" class="text-gray-500 hover:text-gray-700">View</a>
-                                @can('update', $item)
-                                    <a href="{{ route('admin.items.edit', $item) }}" class="text-brand-600 hover:text-brand-700">Edit</a>
-                                @endcan
-                            </div>
-                        </td>
-                    </tr>
-                @empty
+    <div class="mt-3 border rounded-3 bg-white">
+        <div class="table-responsive">
+            <table class="table table-hover align-middle mb-0 small">
+                <thead class="table-light text-uppercase text-secondary">
                     <tr>
-                        <td colspan="8" class="px-4 py-6 text-center text-gray-400">No items found.</td>
+                        <th>Category</th>
+                        <th>Unit</th>
+                        <th><x-sort-link field="name">Name</x-sort-link></th>
+                        <th>SKU</th>
+                        <th><x-sort-link field="quantity">Quantity</x-sort-link></th>
+                        <th><x-sort-link field="minimum_quantity">Minimum</x-sort-link></th>
+                        <th>Active</th>
+                        <th></th>
                     </tr>
-                @endforelse
-            </tbody>
-        </table>
+                </thead>
+                <tbody>
+                    @forelse ($items as $item)
+                        <tr @class(['table-danger' => $item->isLowStock()])>
+                            <td class="text-secondary">{{ $item->category->name }}</td>
+                            <td class="text-secondary">{{ $item->unitOfMeasure->name }}</td>
+                            <td class="fw-medium">{{ $item->name }}</td>
+                            <td class="text-secondary">{{ $item->sku ?? '-' }}</td>
+                            <td>
+                                <x-badge :color="$item->isLowStock() ? 'danger' : 'success'">{{ $item->quantity }}</x-badge>
+                            </td>
+                            <td class="text-secondary">{{ $item->minimum_quantity }}</td>
+                            <td>
+                                <x-badge :color="$item->is_active ? 'success' : 'gray'">{{ $item->is_active ? 'Active' : 'Inactive' }}</x-badge>
+                            </td>
+                            <td class="text-end">
+                                <div class="d-flex justify-content-end gap-3">
+                                    <a href="{{ route('admin.items.show', $item) }}" class="link-secondary text-decoration-none">View</a>
+                                    @can('update', $item)
+                                        <a href="{{ route('admin.items.edit', $item) }}" class="text-decoration-none">Edit</a>
+                                    @endcan
+                                </div>
+                            </td>
+                        </tr>
+                    @empty
+                        <tr>
+                            <td colspan="8" class="text-center text-secondary py-4">No items found.</td>
+                        </tr>
+                    @endforelse
+                </tbody>
+            </table>
+        </div>
     </div>
 
-    <div class="mt-4">{{ $items->links() }}</div>
+    <div class="mt-3">{{ $items->links() }}</div>
 </x-layouts.app>

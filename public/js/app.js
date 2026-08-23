@@ -1,19 +1,4 @@
 document.addEventListener('click', (event) => {
-    const toggle = event.target.closest('[data-dropdown-toggle]');
-
-    document.querySelectorAll('[data-dropdown-panel]').forEach((panel) => {
-        const wrapper = panel.closest('[data-dropdown]');
-        const isToggleForThisPanel = toggle && wrapper && wrapper.contains(toggle);
-
-        if (isToggleForThisPanel) {
-            panel.classList.toggle('hidden');
-        } else {
-            panel.classList.add('hidden');
-        }
-    });
-});
-
-document.addEventListener('click', (event) => {
     const addButton = event.target.closest('[data-add-line]');
 
     if (addButton) {

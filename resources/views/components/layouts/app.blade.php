@@ -1,26 +1,29 @@
 @props(['title' => null])
 <!DOCTYPE html>
-<html lang="en" class="h-full bg-gray-50">
+<html lang="en">
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>{{ $title ?? 'Dashboard' }} - {{ config('app.name') }}</title>
     <link rel="icon" type="image/svg+xml" href="{{ asset('favicon.svg') }}">
-    @vite(['resources/css/app.css', 'resources/js/app.js'])
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="{{ asset('css/app.css') }}" rel="stylesheet">
 </head>
-<body class="h-full font-sans text-gray-900 antialiased">
-    <div class="flex h-full min-h-screen">
-        <aside class="hidden w-64 shrink-0 flex-col border-r border-gray-200 bg-white lg:flex">
-            <div class="flex h-16 items-center border-b border-gray-200 px-6">
-                <a href="{{ route('dashboard') }}" class="flex items-center">
-                    <x-brand-logo class="h-8 w-auto" />
+<body>
+    <div class="d-flex min-vh-100">
+        <aside class="app-sidebar d-none d-lg-flex flex-column border-end bg-white">
+            <div class="d-flex align-items-center border-bottom px-4" style="height: 4rem;">
+                <a href="{{ route('dashboard') }}" class="d-flex align-items-center">
+                    <x-brand-logo style="height: 2rem; width: auto;" />
                 </a>
             </div>
 
-            <nav class="flex-1 space-y-6 overflow-y-auto px-4 py-6">
+            <nav class="flex-grow-1 overflow-y-auto px-3 py-4 d-flex flex-column gap-4">
                 <div>
-                    <a href="{{ route('dashboard') }}"
-                        class="block rounded-md px-3 py-2 text-sm font-medium {{ request()->routeIs('dashboard') ? 'bg-brand-50 text-brand-700' : 'text-gray-700 hover:bg-gray-100' }}">
+                    <a href="{{ route('dashboard') }}" class="nav-link {{ request()->routeIs('dashboard') ? 'active' : '' }}">
                         Dashboard
                     </a>
                 </div>
@@ -83,39 +86,36 @@
             </nav>
         </aside>
 
-        <div class="flex min-h-screen flex-1 flex-col">
-            <header class="flex h-16 items-center justify-between border-b border-gray-200 bg-white px-4 sm:px-6">
-                <a href="{{ route('dashboard') }}" class="flex items-center lg:hidden">
-                    <x-brand-logo class="h-7 w-auto" />
+        <div class="d-flex flex-column flex-grow-1 min-vh-100">
+            <header class="app-topbar d-flex align-items-center justify-content-between border-bottom bg-white px-3 px-sm-4">
+                <a href="{{ route('dashboard') }}" class="d-flex align-items-center d-lg-none">
+                    <x-brand-logo style="height: 1.75rem; width: auto;" />
                 </a>
 
-                <div class="ml-auto flex items-center gap-4">
+                <div class="ms-auto d-flex align-items-center gap-3">
                     <x-notifications-dropdown />
 
-                    <div class="relative" data-dropdown>
-                        <button type="button" data-dropdown-toggle
-                            class="flex items-center gap-2 rounded-md px-2 py-1.5 text-sm font-medium text-gray-700 hover:bg-gray-100">
+                    <div class="dropdown">
+                        <button type="button" class="btn btn-light d-flex align-items-center gap-2" data-bs-toggle="dropdown" aria-expanded="false">
                             <span>{{ auth()->user()->name }}</span>
-                            <svg class="h-4 w-4 text-gray-400" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd" /></svg>
+                            <svg class="text-secondary" width="16" height="16" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd" /></svg>
                         </button>
-                        <div data-dropdown-panel class="absolute right-0 z-20 mt-2 hidden w-44 rounded-md border border-gray-200 bg-white py-1 shadow-lg">
+                        <div class="dropdown-menu dropdown-menu-end user-menu">
                             <form method="POST" action="{{ route('logout') }}">
                                 @csrf
-                                <button type="submit" class="block w-full px-4 py-2 text-left text-sm text-gray-700 hover:bg-gray-100">
-                                    Log out
-                                </button>
+                                <button type="submit" class="dropdown-item">Log out</button>
                             </form>
                         </div>
                     </div>
                 </div>
             </header>
 
-            <main class="flex-1 px-4 py-6 sm:px-6 lg:px-8">
-                <div class="mx-auto max-w-6xl">
+            <main class="flex-grow-1 px-3 px-sm-4 px-lg-5 py-4">
+                <div class="mx-auto" style="max-width: 72rem;">
                     <x-flash-messages />
 
                     @isset($header)
-                        <div class="mb-6">{{ $header }}</div>
+                        <div class="mb-4">{{ $header }}</div>
                     @endisset
 
                     {{ $slot }}
@@ -123,5 +123,8 @@
             </main>
         </div>
     </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="{{ asset('js/app.js') }}"></script>
 </body>
 </html>

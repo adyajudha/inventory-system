@@ -8,9 +8,9 @@
 @endphp
 
 <a href="{{ request()->fullUrlWithQuery(['sort' => $field, 'direction' => $nextDirection]) }}"
-    class="inline-flex items-center gap-1 hover:text-gray-700">
+    class="d-inline-flex align-items-center gap-1 text-decoration-none">
     {{ $slot }}
     @if ($isActive)
-        <span class="text-gray-400">{{ $currentDirection === 'asc' ? '▲' : '▼' }}</span>
+        <span class="text-secondary">{{ $currentDirection === 'asc' ? '▲' : '▼' }}</span>
     @endif
 </a>

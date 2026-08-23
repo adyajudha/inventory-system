@@ -1,72 +1,84 @@
 <x-layouts.app :title="'Dashboard'">
-    <div class="space-y-6">
+    <div class="d-flex flex-column gap-4">
         @if ($bannerBlock)
             <x-content-block block-key="dashboard-banner" />
         @endif
 
-        <div class="grid grid-cols-1 gap-4 sm:grid-cols-3">
+        <div class="row g-3">
             @if (! $isEmployee)
-                <div class="rounded-lg border border-gray-200 bg-white p-5">
-                    <p class="text-sm text-gray-500">Total items</p>
-                    <p class="mt-1 text-2xl font-semibold text-gray-900">{{ $stats['totalItems'] }}</p>
+                <div class="col-12 col-sm-4">
+                    <div class="border rounded-3 bg-white p-4 h-100">
+                        <p class="small text-secondary mb-0">Total items</p>
+                        <p class="mt-1 mb-0 fs-3 fw-semibold">{{ $stats['totalItems'] }}</p>
+                    </div>
                 </div>
-                <div class="rounded-lg border border-gray-200 bg-white p-5">
-                    <p class="text-sm text-gray-500">Low stock items</p>
-                    <p class="mt-1 text-2xl font-semibold {{ $stats['lowStockItems'] > 0 ? 'text-red-600' : 'text-green-600' }}">
-                        {{ $stats['lowStockItems'] }}
-                    </p>
+                <div class="col-12 col-sm-4">
+                    <div class="border rounded-3 bg-white p-4 h-100">
+                        <p class="small text-secondary mb-0">Low stock items</p>
+                        <p class="mt-1 mb-0 fs-3 fw-semibold {{ $stats['lowStockItems'] > 0 ? 'text-danger' : 'text-success' }}">
+                            {{ $stats['lowStockItems'] }}
+                        </p>
+                    </div>
                 </div>
             @endif
-            <div class="rounded-lg border border-gray-200 bg-white p-5">
-                <p class="text-sm text-gray-500">{{ $stats['pendingRequestsLabel'] }}</p>
-                <p class="mt-1 text-2xl font-semibold {{ $stats['pendingRequestsCount'] > 0 ? 'text-amber-600' : 'text-green-600' }}">
-                    {{ $stats['pendingRequestsCount'] }}
-                </p>
+            <div class="col-12 col-sm-4">
+                <div class="border rounded-3 bg-white p-4 h-100">
+                    <p class="small text-secondary mb-0">{{ $stats['pendingRequestsLabel'] }}</p>
+                    <p class="mt-1 mb-0 fs-3 fw-semibold {{ $stats['pendingRequestsCount'] > 0 ? 'text-warning' : 'text-success' }}">
+                        {{ $stats['pendingRequestsCount'] }}
+                    </p>
+                </div>
             </div>
         </div>
 
         @if ($canViewStockMovements)
-            <div class="grid grid-cols-1 gap-4 lg:grid-cols-2">
-                <div class="rounded-lg border border-gray-200 bg-white p-5">
-                    <h2 class="mb-4 text-sm font-semibold text-gray-900">Stock In/Out (last 30 days)</h2>
-                    <x-charts.dual-bars :labels="$stockMovementSeries['labels']" :in="$stockMovementSeries['in']" :out="$stockMovementSeries['out']" />
+            <div class="row g-3">
+                <div class="col-12 col-lg-6">
+                    <div class="border rounded-3 bg-white p-4 h-100">
+                        <h2 class="mb-4 small fw-semibold">Stock In/Out (last 30 days)</h2>
+                        <x-charts.dual-bars :labels="$stockMovementSeries['labels']" :in="$stockMovementSeries['in']" :out="$stockMovementSeries['out']" />
+                    </div>
                 </div>
-                <div class="rounded-lg border border-gray-200 bg-white p-5">
-                    <h2 class="mb-4 text-sm font-semibold text-gray-900">Quantity Issued by Department</h2>
-                    <x-charts.bar-list :items="$requestsByDepartment" />
+                <div class="col-12 col-lg-6">
+                    <div class="border rounded-3 bg-white p-4 h-100">
+                        <h2 class="mb-4 small fw-semibold">Quantity Issued by Department</h2>
+                        <x-charts.bar-list :items="$requestsByDepartment" />
+                    </div>
                 </div>
             </div>
         @endif
 
         @if ($isEmployee)
-            <div class="rounded-lg border border-gray-200 bg-white p-5">
-                <h2 class="mb-4 text-sm font-semibold text-gray-900">My Recent Requests</h2>
-                <table class="min-w-full divide-y divide-gray-200 text-sm">
-                    <thead>
-                        <tr class="text-left text-xs uppercase text-gray-500">
-                            <th class="pb-2 pr-4">#</th>
-                            <th class="pb-2 pr-4">Status</th>
-                            <th class="pb-2">Requested at</th>
-                        </tr>
-                    </thead>
-                    <tbody class="divide-y divide-gray-100">
-                        @forelse ($myRequests as $request)
+            <div class="border rounded-3 bg-white p-4">
+                <h2 class="mb-4 small fw-semibold">My Recent Requests</h2>
+                <div class="table-responsive">
+                    <table class="table table-hover align-middle mb-0 small">
+                        <thead class="table-light text-uppercase text-secondary">
                             <tr>
-                                <td class="py-2 pr-4">
-                                    <a href="{{ route('admin.item-requests.show', $request) }}" class="text-brand-600 hover:text-brand-700">#{{ $request->id }}</a>
-                                </td>
-                                <td class="py-2 pr-4">
-                                    <x-badge :color="$request->status->color()">{{ $request->status->label() }}</x-badge>
-                                </td>
-                                <td class="py-2 text-gray-500">{{ $request->requested_at?->format('Y-m-d H:i') ?? '-' }}</td>
+                                <th>#</th>
+                                <th>Status</th>
+                                <th>Requested at</th>
                             </tr>
-                        @empty
-                            <tr>
-                                <td colspan="3" class="py-4 text-center text-gray-400">No requests yet.</td>
-                            </tr>
-                        @endforelse
-                    </tbody>
-                </table>
+                        </thead>
+                        <tbody>
+                            @forelse ($myRequests as $request)
+                                <tr>
+                                    <td>
+                                        <a href="{{ route('admin.item-requests.show', $request) }}" class="text-decoration-none">#{{ $request->id }}</a>
+                                    </td>
+                                    <td>
+                                        <x-badge :color="$request->status->color()">{{ $request->status->label() }}</x-badge>
+                                    </td>
+                                    <td class="text-secondary">{{ $request->requested_at?->format('Y-m-d H:i') ?? '-' }}</td>
+                                </tr>
+                            @empty
+                                <tr>
+                                    <td colspan="3" class="text-center text-secondary py-4">No requests yet.</td>
+                                </tr>
+                            @endforelse
+                        </tbody>
+                    </table>
+                </div>
             </div>
         @endif
     </div>

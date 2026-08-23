@@ -1,8 +1,8 @@
 @php($item = $item ?? null)
 
-<div class="space-y-4">
-    <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
-        <div>
+<div class="d-flex flex-column gap-3">
+    <div class="row g-3">
+        <div class="col-12 col-sm-6">
             <x-input-label for="category_id" value="Category" required />
             <x-select id="category_id" name="category_id" required>
                 <option value="">Select a category</option>
@@ -15,7 +15,7 @@
             <x-input-error for="category_id" />
         </div>
 
-        <div>
+        <div class="col-12 col-sm-6">
             <x-input-label for="unit_of_measure_id" value="Unit of measure" required />
             <x-select id="unit_of_measure_id" name="unit_of_measure_id" required>
                 <option value="">Select a unit</option>
@@ -41,14 +41,14 @@
         <x-input-error for="sku" />
     </div>
 
-    <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
-        <div>
+    <div class="row g-3">
+        <div class="col-12 col-sm-6">
             <x-input-label for="quantity" value="Quantity" required />
             <x-text-input id="quantity" name="quantity" type="number" min="0" value="{{ old('quantity', $item?->quantity ?? 0) }}" required />
             <x-input-error for="quantity" />
         </div>
 
-        <div>
+        <div class="col-12 col-sm-6">
             <x-input-label for="minimum_quantity" value="Minimum quantity" required />
             <x-text-input id="minimum_quantity" name="minimum_quantity" type="number" min="0" value="{{ old('minimum_quantity', $item?->minimum_quantity ?? 0) }}" required />
             <x-input-error for="minimum_quantity" />
@@ -61,9 +61,9 @@
         <x-input-error for="description" />
     </div>
 
-    <div class="flex items-center gap-2">
-        <x-checkbox id="is_active" name="is_active" value="1" @checked(old('is_active', $item?->is_active ?? true)) />
-        <x-input-label for="is_active" value="Active" />
+    <div class="form-check">
+        <x-checkbox id="is_active" name="is_active" value="1" class="form-check-input" @checked(old('is_active', $item?->is_active ?? true)) />
+        <label for="is_active" class="form-check-label">Active</label>
         <x-input-error for="is_active" />
     </div>
 </div>
