@@ -25,7 +25,7 @@ class ItemRequestController extends Controller
             ->withCount('lines')
             ->with(['user', 'department', 'decidedBy'])
             ->when($user->hasRole('employee'), fn ($query) => $query->where('user_id', $user->id))
-            ->orderBy(request('sort', 'id'), request('direction', 'desc'))
+            ->orderBy(...$this->resolveSort(['id', 'requested_at'], 'id', 'desc'))
             ->paginate(15)
             ->withQueryString();
 

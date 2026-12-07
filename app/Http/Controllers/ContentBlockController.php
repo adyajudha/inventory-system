@@ -21,7 +21,7 @@ class ContentBlockController extends Controller
             ->when(request('search'), fn ($query, $search) => $query->where(fn ($q) => $q
                 ->where('key', 'like', "%{$search}%")
                 ->orWhere('title', 'like', "%{$search}%")))
-            ->orderBy(request('sort', 'key'), request('direction', 'asc'))
+            ->orderBy(...$this->resolveSort(['key', 'title'], 'key', 'asc'))
             ->paginate(15)
             ->withQueryString();
 

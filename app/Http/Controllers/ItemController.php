@@ -26,7 +26,7 @@ class ItemController extends Controller
                 ->where('name', 'like', "%{$search}%")
                 ->orWhere('sku', 'like', "%{$search}%")))
             ->when(request()->boolean('low_stock'), fn ($query) => $query->lowStock())
-            ->orderBy(request('sort', 'name'), request('direction', 'asc'))
+            ->orderBy(...$this->resolveSort(['name', 'quantity', 'minimum_quantity'], 'name', 'asc'))
             ->paginate(15)
             ->withQueryString();
 

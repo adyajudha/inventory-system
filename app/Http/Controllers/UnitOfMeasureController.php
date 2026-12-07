@@ -21,7 +21,7 @@ class UnitOfMeasureController extends Controller
             ->when(request('search'), fn ($query, $search) => $query->where(fn ($q) => $q
                 ->where('name', 'like', "%{$search}%")
                 ->orWhere('symbol', 'like', "%{$search}%")))
-            ->orderBy(request('sort', 'name'), request('direction', 'asc'))
+            ->orderBy(...$this->resolveSort(['name', 'symbol'], 'name', 'asc'))
             ->paginate(15)
             ->withQueryString();
 

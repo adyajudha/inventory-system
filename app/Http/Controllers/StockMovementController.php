@@ -22,7 +22,7 @@ class StockMovementController extends Controller
         $stockMovements = StockMovement::query()
             ->with(['item', 'department', 'performedBy'])
             ->when(request('type'), fn ($query, $type) => $query->where('type', $type))
-            ->orderBy(request('sort', 'moved_at'), request('direction', 'desc'))
+            ->orderBy(...$this->resolveSort(['quantity', 'moved_at'], 'moved_at', 'desc'))
             ->paginate(15)
             ->withQueryString();
 

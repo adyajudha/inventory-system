@@ -21,7 +21,7 @@ class CategoryController extends Controller
             ->when(request('search'), fn ($query, $search) => $query->where(fn ($q) => $q
                 ->where('name', 'like', "%{$search}%")
                 ->orWhere('code', 'like', "%{$search}%")))
-            ->orderBy(request('sort', 'name'), request('direction', 'asc'))
+            ->orderBy(...$this->resolveSort(['name', 'code'], 'name', 'asc'))
             ->paginate(15)
             ->withQueryString();
 
