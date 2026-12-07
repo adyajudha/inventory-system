@@ -1,4 +1,4 @@
-# BIIE Inventory
+# Inventory
 
 Internal inventory app: master data (items, categories, departments, units of measure), employee item requests with approval, and stock movements.
 

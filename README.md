@@ -1,6 +1,6 @@
-# Inventory BIIE
+# Inventory
 
-Aplikasi inventaris internal BIIE untuk mengelola stok barang, permintaan barang dari karyawan beserta persetujuannya, dan riwayat pergerakan stok.
+Aplikasi inventaris internal untuk mengelola stok barang, permintaan barang dari karyawan beserta persetujuannya, dan riwayat pergerakan stok.
 
 ## Fitur
 
@@ -32,8 +32,8 @@ Permission memakai format `{Ability}:{Entity}`, misalnya `Update:Item` atau `App
 ## Instalasi
 
 ```bash
-git clone https://github.com/adyajudha/inventory-biie.git
-cd inventory-biie
+git clone <url-repository> inventory
+cd inventory
 composer setup
 ```
 
@@ -45,7 +45,7 @@ composer setup
 DB_CONNECTION=mysql
 DB_HOST=127.0.0.1
 DB_PORT=3306
-DB_DATABASE=biie_inventory
+DB_DATABASE=inventory
 DB_USERNAME=root
 DB_PASSWORD=
 ```

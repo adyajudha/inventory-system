@@ -6,6 +6,5 @@
         <rect x="29" y="16" width="6" height="34" fill="#078c03" />
         <rect x="39" y="37" width="9" height="7" rx="1.5" fill="#80a665" />
     </g>
-    <text x="58" y="20" font-family="'Instrument Sans', ui-sans-serif, system-ui, sans-serif" font-size="11" font-weight="700" letter-spacing="1.5" fill="#4b5563">INVENTORY</text>
-    <text x="58" y="41" font-family="'Instrument Sans', ui-sans-serif, system-ui, sans-serif" font-size="22" font-weight="800" fill="#078c03">BIIE</text>
+    <text x="58" y="32" font-family="'Instrument Sans', ui-sans-serif, system-ui, sans-serif" font-size="22" font-weight="800" fill="#285942">Inventory</text>
 </svg>
