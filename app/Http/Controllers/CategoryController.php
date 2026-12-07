@@ -59,6 +59,12 @@ class CategoryController extends Controller
 
     public function destroy(Category $category): RedirectResponse
     {
+        $itemsCount = $category->items()->count();
+
+        if ($itemsCount > 0) {
+            return back()->with('error', "Category is still used by {$itemsCount} item(s) and cannot be deleted.");
+        }
+
         $category->delete();
 
         return redirect()->route('admin.categories.index')->with('success', 'Category deleted.');

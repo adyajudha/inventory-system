@@ -18,4 +18,9 @@ class Department extends Model
     {
         return $this->hasMany(User::class);
     }
+
+    public function itemRequests(): HasMany
+    {
+        return $this->hasMany(ItemRequest::class);
+    }
 }

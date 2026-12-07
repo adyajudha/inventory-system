@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Actions\ApproveItemRequestAction;
 use App\Enums\ItemRequestStatus;
 use App\Exceptions\InsufficientStockException;
+use App\Exceptions\ItemRequestAlreadyDecidedException;
 use App\Http\Requests\RejectItemRequestRequest;
 use App\Http\Requests\StoreItemRequestRequest;
 use App\Models\Item;
@@ -94,6 +95,8 @@ class ItemRequestController extends Controller
             $action->handle($item_request, auth()->user());
         } catch (InsufficientStockException $e) {
             return back()->with('error', 'Insufficient stock: '.$e->getMessage());
+        } catch (ItemRequestAlreadyDecidedException) {
+            return back()->with('error', 'This request has already been decided.');
         }
 
         return back()->with('success', 'Request approved.');
@@ -103,16 +106,20 @@ class ItemRequestController extends Controller
     {
         abort_unless(auth()->user()->can('Approve:ItemRequest'), 403);
 
-        if ($item_request->status !== ItemRequestStatus::Pending) {
+        $rejectedCount = ItemRequest::query()
+            ->whereKey($item_request->id)
+            ->where('status', ItemRequestStatus::Pending)
+            ->update([
+                'status' => ItemRequestStatus::Rejected,
+                'decided_by' => auth()->id(),
+                'decided_at' => now(),
+                'decision_notes' => $request->validated('decision_notes'),
+                'updated_at' => now(),
+            ]);
+
+        if ($rejectedCount === 0) {
             return back()->with('error', 'This request has already been decided.');
         }
-
-        $item_request->update([
-            'status' => ItemRequestStatus::Rejected,
-            'decided_by' => auth()->id(),
-            'decided_at' => now(),
-            'decision_notes' => $request->validated('decision_notes'),
-        ]);
 
         return back()->with('warning', 'Request rejected.');
     }

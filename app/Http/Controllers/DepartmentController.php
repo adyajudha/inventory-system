@@ -59,6 +59,12 @@ class DepartmentController extends Controller
 
     public function destroy(Department $department): RedirectResponse
     {
+        $itemRequestsCount = $department->itemRequests()->count();
+
+        if ($itemRequestsCount > 0) {
+            return back()->with('error', "Department has {$itemRequestsCount} item request(s) and cannot be deleted.");
+        }
+
         $department->delete();
 
         return redirect()->route('admin.departments.index')->with('success', 'Department deleted.');

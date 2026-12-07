@@ -17,8 +17,12 @@ class UserPolicy
         return $authUser->can('ViewAny:User');
     }
 
+    /**
+     * Super admins pass every check via Gate::before, so reaching this method
+     * means the acting user is not a super admin and must not touch one.
+     */
     public function update(AuthUser $authUser, User $user): bool
     {
-        return $authUser->can('Update:User');
+        return $authUser->can('Update:User') && ! $user->hasRole('super_admin');
     }
 }

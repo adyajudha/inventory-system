@@ -59,6 +59,12 @@ class UnitOfMeasureController extends Controller
 
     public function destroy(UnitOfMeasure $unit_of_measure): RedirectResponse
     {
+        $itemsCount = $unit_of_measure->items()->count();
+
+        if ($itemsCount > 0) {
+            return back()->with('error', "Unit of measure is still used by {$itemsCount} item(s) and cannot be deleted.");
+        }
+
         $unit_of_measure->delete();
 
         return redirect()->route('admin.unit-of-measures.index')->with('success', 'Unit of measure deleted.');

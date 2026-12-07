@@ -69,6 +69,10 @@ class ItemController extends Controller
 
     public function destroy(Item $item): RedirectResponse
     {
+        if ($item->stockMovements()->exists() || $item->requestLines()->exists()) {
+            return back()->with('error', 'Item has stock history or item requests and cannot be deleted. Deactivate it instead.');
+        }
+
         $item->delete();
 
         return redirect()->route('admin.items.index')->with('success', 'Item deleted.');
