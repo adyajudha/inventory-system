@@ -1,3 +1,19 @@
+# BIIE Inventory
+
+Internal inventory app: master data (items, categories, departments, units of measure), employee item requests with approval, and stock movements.
+
+## Frontend
+
+- Plain Blade views under `/admin`. No Filament, Livewire, Vite, Tailwind, or npm.
+- Styling is Bootstrap 5 (CDN, in `resources/views/components/layouts/app.blade.php`) plus `public/css/app.css` and `public/js/app.js`. No build step.
+- Reuse the Blade components in `resources/views/components/`. Resource views follow `index/create/edit/show/_form`.
+
+## Conventions
+
+- Authorization: spatie/laravel-permission with `{Ability}:{Entity}` permissions (e.g. `Update:Item`), seeded in `RoleAndPermissionSeeder`, checked by policies in `app/Policies`. Roles: `super_admin` (bypasses all via `Gate::before`), `admin`, `employee` (own item requests only).
+- Stock changes go through `StockMovement`: manual entries are `In` only; `Out` is created only by `ApproveItemRequestAction` inside a transaction.
+- Index sorting must use `$this->resolveSort([...allowed columns], default, direction)` from the base `Controller`. When adding an `<x-sort-link field="...">`, add that column to the controller's allow-list.
+
 <laravel-boost-guidelines>
 === foundation rules ===
 
@@ -9,18 +25,15 @@ The Laravel Boost guidelines are specifically curated by Laravel maintainers for
 
 This application is a Laravel application and its main Laravel ecosystems package & versions are below. You are an expert with them all. Ensure you abide by these specific packages & versions.
 
-- php - 8.3
-- filament/filament (FILAMENT) - v4
+- php - 8.4
 - laravel/framework (LARAVEL) - v13
 - laravel/prompts (PROMPTS) - v0
-- livewire/livewire (LIVEWIRE) - v3
 - laravel/boost (BOOST) - v2
 - laravel/mcp (MCP) - v0
 - laravel/pail (PAIL) - v1
 - laravel/pint (PINT) - v1
 - pestphp/pest (PEST) - v4
 - phpunit/phpunit (PHPUNIT) - v12
-- tailwindcss (TAILWINDCSS) - v4
 
 ## Skills Activation
 
@@ -107,6 +120,13 @@ This project has domain-specific skills available in `**/skills/**`. You MUST ac
 # Deployment
 
 - Laravel can be deployed using [Laravel Cloud](https://cloud.laravel.com/), which is the fastest way to deploy and scale production Laravel applications.
+
+=== tests rules ===
+
+# Test Enforcement
+
+- Every change must be programmatically tested. Write a new test or update an existing test, then run the affected tests to make sure they pass.
+- Run the minimum number of tests needed to ensure code quality and speed. Use `php artisan test --compact` with a specific filename or filter.
 
 === laravel/core rules ===
 
