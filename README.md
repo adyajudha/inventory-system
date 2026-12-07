@@ -1,58 +1,99 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# Inventory BIIE
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+Aplikasi inventaris internal BIIE untuk mengelola stok barang, permintaan barang dari karyawan beserta persetujuannya, dan riwayat pergerakan stok.
 
-## About Laravel
+## Fitur
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+- **Master data**: barang (SKU, stok, stok minimum), kategori, departemen, dan satuan.
+- **Permintaan barang**: karyawan mengajukan permintaan berisi beberapa barang. Approver mendapat notifikasi, lalu menyetujui atau menolak. Saat disetujui, stok berkurang otomatis dan tercatat sebagai pergerakan stok keluar. Permintaan ditolak bila stok tidak cukup.
+- **Pergerakan stok**: barang masuk dicatat manual dan menambah stok. Barang keluar hanya tercatat lewat persetujuan permintaan.
+- **Peringatan stok rendah**: barang dengan stok ≤ stok minimum ditandai dan bisa difilter.
+- **Konten**: blok teks yang tampil di aplikasi dan bisa diubah dari menu admin.
+- **Pengguna & role**: atur role dan departemen pengguna, serta permission tiap role.
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+## Role
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+| Role | Akses |
+|---|---|
+| `super_admin` | Semua fitur |
+| `admin` | Semua fitur kecuali pengaturan role |
+| `employee` | Membuat dan melihat permintaan barangnya sendiri |
 
-## Learning Laravel
+Permission memakai format `{Ability}:{Entity}`, misalnya `Update:Item` atau `Approve:ItemRequest`, dan dibuat oleh `RoleAndPermissionSeeder`.
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+## Teknologi
 
-In addition, [Laracasts](https://laracasts.com) contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+- PHP 8.3+, Laravel 13
+- Blade dengan Bootstrap 5 (via CDN), tanpa build step: tidak perlu Node.js atau npm
+- [spatie/laravel-permission](https://spatie.be/docs/laravel-permission) untuk role dan permission
+- Pest 4 untuk testing
+- MySQL, atau SQLite untuk pengembangan lokal
 
-You can also watch bite-sized lessons with real-world projects on [Laravel Learn](https://laravel.com/learn), where you will be guided through building a Laravel application from scratch while learning PHP fundamentals.
-
-## Agentic Development
-
-Laravel's predictable structure and conventions make it ideal for AI coding agents like Claude Code, Cursor, and GitHub Copilot. Install [Laravel Boost](https://laravel.com/docs/ai) to supercharge your AI workflow:
+## Instalasi
 
 ```bash
-composer require laravel/boost --dev
-
-php artisan boost:install
+git clone https://github.com/adyajudha/inventory-biie.git
+cd inventory-biie
+composer setup
 ```
 
-Boost provides your agent 15+ tools and skills that help agents build Laravel applications while following best practices.
+`composer setup` memasang dependensi, membuat `.env` dari `.env.example`, membuat app key, dan menjalankan migrasi.
 
-## Contributing
+`.env.example` memakai SQLite. Untuk MySQL, buat database lalu ubah `.env` sebelum menjalankan migrasi:
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+```dotenv
+DB_CONNECTION=mysql
+DB_HOST=127.0.0.1
+DB_PORT=3306
+DB_DATABASE=biie_inventory
+DB_USERNAME=root
+DB_PASSWORD=
+```
 
-## Code of Conduct
+Isi data awal:
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+```bash
+php artisan db:seed
+```
 
-## Security Vulnerabilities
+Seeder selalu membuat departemen, role, permission, dan blok konten. Jika `APP_ENV=local`, seeder juga membuat akun demo, contoh barang (termasuk yang stoknya rendah), dan contoh permintaan.
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+## Menjalankan
 
-## License
+```bash
+composer dev
+```
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+Buka `http://localhost:8000`. Aplikasi ada di `/admin`.
+
+Akun demo (hanya di lingkungan `local`), semuanya dengan password `password`:
+
+| Email | Role |
+|---|---|
+| `superadmin@example.com` | super_admin |
+| `admin@example.com` | admin |
+| `employee@example.com` | employee |
+
+## Testing
+
+```bash
+php artisan test --compact
+```
+
+Format kode PHP dengan Laravel Pint sebelum commit:
+
+```bash
+vendor/bin/pint --dirty
+```
+
+## Struktur singkat
+
+| Lokasi | Isi |
+|---|---|
+| `routes/web.php` | Semua route; halaman aplikasi di bawah `/admin` (nama route `admin.*`) |
+| `app/Http/Controllers` | Controller per entitas |
+| `app/Actions/ApproveItemRequestAction.php` | Logika persetujuan permintaan dan pengurangan stok |
+| `app/Policies` | Otorisasi per entitas |
+| `resources/views` | View Blade per entitas (`index`, `create`, `edit`, `show`, `_form`) |
+| `resources/views/components` | Komponen Blade yang dipakai ulang |
+| `public/css/app.css`, `public/js/app.js` | CSS dan JavaScript kustom |
