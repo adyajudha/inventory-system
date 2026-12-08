@@ -1,11 +1,12 @@
 # Dokumen Desain — Aplikasi Inventaris (Inventory)
 
-Versi 1.1 · 8 Desember 2026 · (nama penyusun) · Dokumen terkait: `docs/urs.md`, `docs/uiux.md`
+Versi 1.2 · 8 Desember 2026 · (nama penyusun) · Dokumen terkait: `docs/urs.md`, `docs/uiux.md`
 
 | Versi | Tanggal | Perubahan |
 | --- | --- | --- |
 | 1.0 | 7 Desember 2026 | Versi pertama |
 | 1.1 | 8 Desember 2026 | Menyesuaikan desain dengan perbaikan temuan UI/UX F-01 sampai F-19 (`docs/uiux.md` Bagian 13): tab status dan stok saat ini untuk approver, notifikasi keputusan ke pemohon, modal konfirmasi, validasi dengan nama field yang mudah dipahami, breadcrumb, dan menu `Stock Movements`. Bagian 2, 3, 5, 6, 7, 9, 11, dan 12 diperbarui; Bagian 13 ditambahkan. |
+| 1.2 | 8 Desember 2026 | Menambahkan temuan UI/UX F-20 sampai F-23 (aksesibilitas form, label ikon, kontras teks sekunder, pemulihan baris permintaan) ke Bagian 12 dan 13. |
 
 ## 1. Tujuan Proyek
 
@@ -733,12 +734,12 @@ flowchart TB
 | Validasi | Form Request | Validasi input; `attributes()` dan `messages()` untuk pesan yang mudah dipahami |
 | Logika Stok | Action class + transaksi database | Persetujuan, pengurangan stok, pencatatan pergerakan |
 | Notifikasi | Model Observer, controller, Laravel Notification (channel database) | `NewItemRequestSubmitted` ke approver (observer); `ItemRequestDecided` ke pemohon setelah approve atau reject (controller) |
-| Blade Components | Komponen di `resources/views/components` | Elemen UI yang dipakai ulang, termasuk `page-header` dengan breadcrumb dan `confirm-modal` |
+| Blade Components | Komponen di `resources/views/components` | Elemen UI yang dipakai ulang, termasuk `page-header` dengan breadcrumb dan `confirm-modal`. Komponen `text-input`, `select`, dan `textarea` membaca error dari nama field (`lines[0][item_id]` menjadi `lines.0.item_id`) lalu menambahkan `is-invalid`, `aria-invalid`, dan `aria-describedby` yang menunjuk ke `x-input-error` |
 | MySQL | MySQL 8 | Semua data aplikasi |
 
 ## 13. Penyesuaian dari Temuan UI/UX
 
-Evaluasi di `docs/uiux.md` menghasilkan 19 temuan; semuanya sudah diperbaiki dan diuji otomatis. Tabel ini memetakan perubahan desain ke URS.
+Evaluasi di `docs/uiux.md` menghasilkan 23 temuan; semuanya sudah diperbaiki dan diuji otomatis. Tabel ini memetakan perubahan desain ke URS.
 
 | Temuan | Perubahan | URS |
 | --- | --- | --- |
@@ -756,5 +757,8 @@ Evaluasi di `docs/uiux.md` menghasilkan 19 temuan; semuanya sudah diperbaiki dan
 | F-17 | Breadcrumb di halaman detail, create, dan edit | FR-12 |
 | F-18 | `My Recent Requests` diurutkan `requested_at`, lalu `id` menurun | FR-24 |
 | F-19 | Notifikasi keputusan ke pemohon | Tambahan di luar FR-25 (yang hanya mewajibkan notifikasi ke approver); mendukung US-02 |
+| F-20, F-21 | Field yang error terhubung ke pesannya (`aria-invalid`, `aria-describedby`); label untuk ikon dan penanda wajib | Tidak ada FR khusus; kualitas antarmuka |
+| F-22 | Teks sekunder `#565e64` (kontras minimal 4,94) | Tidak ada FR khusus; kualitas antarmuka |
+| F-23 | Baris permintaan dipulihkan dari input lama setelah error validasi, dengan error per baris | FR-13 |
 
-Bahasa antarmuka tetap Inggris (NFR-14). Pengujian ada di `tests/Feature/ItemRequestQueueTest.php`, `tests/Feature/UiUsabilityFixesTest.php`, dan `tests/Feature/UiBacklogFixesTest.php`.
+Bahasa antarmuka tetap Inggris (NFR-14). Pengujian ada di `tests/Feature/ItemRequestQueueTest.php`, `tests/Feature/UiUsabilityFixesTest.php`, `tests/Feature/UiBacklogFixesTest.php`, dan `tests/Feature/UiAccessibilityFollowUpTest.php`.
