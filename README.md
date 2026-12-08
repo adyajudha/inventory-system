@@ -1,45 +1,45 @@
 # Inventory
 
-Aplikasi inventaris internal untuk mengelola stok barang, permintaan barang dari karyawan beserta persetujuannya, dan riwayat pergerakan stok.
+An internal inventory app for managing stock, employee item requests with approval, and the history of stock movements.
 
-## Fitur
+## Features
 
-- **Master data**: barang (SKU, stok, stok minimum), kategori, departemen, dan satuan.
-- **Permintaan barang**: karyawan mengajukan permintaan berisi beberapa barang. Approver mendapat notifikasi, lalu menyetujui atau menolak. Saat disetujui, stok berkurang otomatis dan tercatat sebagai pergerakan stok keluar. Permintaan ditolak bila stok tidak cukup.
-- **Pergerakan stok**: barang masuk dicatat manual dan menambah stok. Barang keluar hanya tercatat lewat persetujuan permintaan.
-- **Peringatan stok rendah**: barang dengan stok ≤ stok minimum ditandai dan bisa difilter.
-- **Konten**: blok teks yang tampil di aplikasi dan bisa diubah dari menu admin.
-- **Pengguna & role**: atur role dan departemen pengguna, serta permission tiap role.
+- **Master data**: items (SKU, stock, minimum stock), categories, departments, and units of measure.
+- **Item requests**: employees submit a request for one or more items and see the stock on hand while choosing. Approvers are notified, work from a list filtered by status (Pending by default), see current stock on the request, and approve or reject it. Approving reduces stock automatically and records an outgoing stock movement; it fails if any item is short. The requester is notified of the decision, including the reason for a rejection.
+- **Stock movements**: incoming stock is recorded manually and increases stock. Outgoing stock is recorded only by approving a request.
+- **Low stock alerts**: items at or below their minimum stock are flagged and can be filtered.
+- **Content**: text blocks shown in the app that admins can edit.
+- **Users & roles**: manage each user's role and department, and each role's permissions.
 
-## Role
+## Roles
 
-| Role | Akses |
+| Role | Access |
 |---|---|
-| `super_admin` | Semua fitur |
-| `admin` | Semua fitur kecuali pengaturan role |
-| `employee` | Membuat dan melihat permintaan barangnya sendiri |
+| `super_admin` | Everything |
+| `admin` | Everything except role settings |
+| `employee` | Create and view their own item requests |
 
-Permission memakai format `{Ability}:{Entity}`, misalnya `Update:Item` atau `Approve:ItemRequest`, dan dibuat oleh `RoleAndPermissionSeeder`.
+Permissions use the `{Ability}:{Entity}` format, for example `Update:Item` or `Approve:ItemRequest`, and are created by `RoleAndPermissionSeeder`.
 
-## Teknologi
+## Tech stack
 
 - PHP 8.3+, Laravel 13
-- Blade dengan Bootstrap 5 (via CDN), tanpa build step: tidak perlu Node.js atau npm
-- [spatie/laravel-permission](https://spatie.be/docs/laravel-permission) untuk role dan permission
-- Pest 4 untuk testing
-- MySQL, atau SQLite untuk pengembangan lokal
+- Blade with Bootstrap 5 (via CDN) and no build step: Node.js and npm are not needed
+- [spatie/laravel-permission](https://spatie.be/docs/laravel-permission) for roles and permissions
+- Pest 4 for testing
+- MySQL, or SQLite for local development
 
-## Instalasi
+## Installation
 
 ```bash
-git clone <url-repository> inventory
+git clone <repository-url> inventory
 cd inventory
 composer setup
 ```
 
-`composer setup` memasang dependensi, membuat `.env` dari `.env.example`, membuat app key, dan menjalankan migrasi.
+`composer setup` installs dependencies, creates `.env` from `.env.example`, generates the app key, and runs the migrations.
 
-`.env.example` memakai SQLite. Untuk MySQL, buat database lalu ubah `.env` sebelum menjalankan migrasi:
+`.env.example` uses SQLite. To use MySQL, create the database and update `.env` before running the migrations:
 
 ```dotenv
 DB_CONNECTION=mysql
@@ -50,23 +50,23 @@ DB_USERNAME=root
 DB_PASSWORD=
 ```
 
-Isi data awal:
+Seed the initial data:
 
 ```bash
 php artisan db:seed
 ```
 
-Seeder selalu membuat departemen, role, permission, dan blok konten. Jika `APP_ENV=local`, seeder juga membuat akun demo, contoh barang (termasuk yang stoknya rendah), dan contoh permintaan.
+The seeder always creates departments, roles, permissions, and content blocks. When `APP_ENV=local`, it also creates demo accounts, sample items (including some with low stock), and sample requests.
 
-## Menjalankan
+## Running the app
 
 ```bash
 composer dev
 ```
 
-Buka `http://localhost:8000`. Aplikasi ada di `/admin`.
+Open `http://localhost:8000`. The app is under `/admin`.
 
-Akun demo (hanya di lingkungan `local`), semuanya dengan password `password`:
+Demo accounts (only in the `local` environment), all with the password `password`:
 
 | Email | Role |
 |---|---|
@@ -80,20 +80,31 @@ Akun demo (hanya di lingkungan `local`), semuanya dengan password `password`:
 php artisan test --compact
 ```
 
-Format kode PHP dengan Laravel Pint sebelum commit:
+Format PHP code with Laravel Pint before committing:
 
 ```bash
 vendor/bin/pint --dirty
 ```
 
-## Struktur singkat
+## Project layout
 
-| Lokasi | Isi |
+| Location | Contents |
 |---|---|
-| `routes/web.php` | Semua route; halaman aplikasi di bawah `/admin` (nama route `admin.*`) |
-| `app/Http/Controllers` | Controller per entitas |
-| `app/Actions/ApproveItemRequestAction.php` | Logika persetujuan permintaan dan pengurangan stok |
-| `app/Policies` | Otorisasi per entitas |
-| `resources/views` | View Blade per entitas (`index`, `create`, `edit`, `show`, `_form`) |
-| `resources/views/components` | Komponen Blade yang dipakai ulang |
-| `public/css/app.css`, `public/js/app.js` | CSS dan JavaScript kustom |
+| `routes/web.php` | All routes; app pages are under `/admin` (route names `admin.*`) |
+| `app/Http/Controllers` | One controller per entity |
+| `app/Actions/ApproveItemRequestAction.php` | Request approval and stock deduction |
+| `app/Notifications` | In-app notifications for new requests and for decisions |
+| `app/Policies` | Authorization per entity |
+| `resources/views` | Blade views per entity (`index`, `create`, `edit`, `show`, `_form`) |
+| `resources/views/components` | Reusable Blade components |
+| `public/css/app.css`, `public/js/app.js` | Custom CSS and JavaScript |
+
+## Documentation
+
+The project documents in `docs/` are written in Indonesian, each as Markdown with PDF and Word versions:
+
+| File | Contents |
+|---|---|
+| `docs/urs.md` | User requirements specification (URS) |
+| `docs/design.md` | Technical design: diagrams, ERD, class and component design |
+| `docs/uiux.md` | UI/UX design, accessibility audit, and findings |
