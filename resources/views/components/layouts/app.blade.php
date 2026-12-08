@@ -14,11 +14,13 @@
 </head>
 <body>
     <div class="d-flex min-vh-100">
-        <aside class="app-sidebar d-none d-lg-flex flex-column border-end bg-white">
-            <div class="d-flex align-items-center border-bottom px-4" style="height: 4rem;">
+        {{-- Fixed sidebar from lg up; below lg the same markup becomes a slide-in offcanvas menu. --}}
+        <aside id="app-sidebar" class="app-sidebar offcanvas-lg offcanvas-start d-flex flex-column border-end bg-white" tabindex="-1" aria-label="Main navigation">
+            <div class="app-sidebar-brand d-flex align-items-center justify-content-between border-bottom px-4">
                 <a href="{{ route('dashboard') }}" class="d-flex align-items-center">
                     <x-brand-logo style="height: 2rem; width: auto;" />
                 </a>
+                <button type="button" class="btn-close d-lg-none" data-bs-dismiss="offcanvas" data-bs-target="#app-sidebar" aria-label="Close menu"></button>
             </div>
 
             <nav class="flex-grow-1 overflow-y-auto px-3 py-4 d-flex flex-column gap-4">
@@ -86,18 +88,22 @@
             </nav>
         </aside>
 
-        <div class="d-flex flex-column flex-grow-1 min-vh-100">
-            <header class="app-topbar d-flex align-items-center justify-content-between border-bottom bg-white px-3 px-sm-4">
+        <div class="app-main d-flex flex-column flex-grow-1 min-vh-100">
+            <header class="app-topbar d-flex align-items-center gap-2 border-bottom bg-white px-3 px-sm-4">
+                <button type="button" class="btn btn-light app-menu-toggle d-lg-none" data-bs-toggle="offcanvas" data-bs-target="#app-sidebar" aria-controls="app-sidebar" aria-label="Open menu">
+                    <svg width="20" height="20" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M2 4.75A.75.75 0 012.75 4h14.5a.75.75 0 010 1.5H2.75A.75.75 0 012 4.75zm0 5.25a.75.75 0 01.75-.75h14.5a.75.75 0 010 1.5H2.75A.75.75 0 012 10zm0 5.25a.75.75 0 01.75-.75h14.5a.75.75 0 010 1.5H2.75a.75.75 0 01-.75-.75z" clip-rule="evenodd" /></svg>
+                </button>
+
                 <a href="{{ route('dashboard') }}" class="d-flex align-items-center d-lg-none">
                     <x-brand-logo style="height: 1.75rem; width: auto;" />
                 </a>
 
-                <div class="ms-auto d-flex align-items-center gap-3">
+                <div class="ms-auto d-flex align-items-center gap-2 gap-sm-3">
                     <x-notifications-dropdown />
 
                     <div class="dropdown">
-                        <button type="button" class="btn btn-light d-flex align-items-center gap-2" data-bs-toggle="dropdown" aria-expanded="false">
-                            <span>{{ auth()->user()->name }}</span>
+                        <button type="button" class="btn btn-light d-flex align-items-center gap-2" data-bs-toggle="dropdown" aria-expanded="false" aria-label="User menu">
+                            <span class="app-user-name text-truncate">{{ auth()->user()->name }}</span>
                             <svg class="text-secondary" width="16" height="16" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd" /></svg>
                         </button>
                         <div class="dropdown-menu dropdown-menu-end user-menu">
@@ -111,7 +117,7 @@
             </header>
 
             <main class="flex-grow-1 px-3 px-sm-4 px-lg-5 py-4">
-                <div class="mx-auto" style="max-width: 72rem;">
+                <div class="app-content mx-auto">
                     <x-flash-messages />
 
                     @isset($header)

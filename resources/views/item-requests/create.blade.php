@@ -8,8 +8,8 @@
             <x-input-label value="Requested items" required />
 
             <div id="request-lines" data-request-lines class="mt-2 d-flex flex-column gap-2">
-                <div data-request-line class="d-flex align-items-start gap-2">
-                    <div class="flex-grow-1">
+                <div data-request-line class="request-line d-flex flex-wrap flex-sm-nowrap align-items-start gap-2">
+                    <div class="request-line-item flex-grow-1">
                         <x-select name="lines[0][item_id]" required>
                             <option value="">Select an item</option>
                             @foreach ($items as $item)
@@ -17,7 +17,7 @@
                             @endforeach
                         </x-select>
                     </div>
-                    <div style="width: 7.5rem;">
+                    <div class="request-line-qty">
                         <x-text-input type="number" name="lines[0][quantity]" min="1" placeholder="Qty" required />
                     </div>
                     <button type="button" data-remove-line class="btn btn-link btn-sm text-danger mt-1 text-decoration-none">Remove</button>
@@ -25,8 +25,8 @@
             </div>
 
             <template id="request-lines-template">
-                <div data-request-line class="d-flex align-items-start gap-2 pt-2">
-                    <div class="flex-grow-1">
+                <div data-request-line class="request-line d-flex flex-wrap flex-sm-nowrap align-items-start gap-2 pt-2">
+                    <div class="request-line-item flex-grow-1">
                         <x-select data-line-index name="lines[__INDEX__][item_id]" required>
                             <option value="">Select an item</option>
                             @foreach ($items as $item)
@@ -34,7 +34,7 @@
                             @endforeach
                         </x-select>
                     </div>
-                    <div style="width: 7.5rem;">
+                    <div class="request-line-qty">
                         <x-text-input data-line-index type="number" name="lines[__INDEX__][quantity]" min="1" placeholder="Qty" required />
                     </div>
                     <button type="button" data-remove-line class="btn btn-link btn-sm text-danger mt-1 text-decoration-none">Remove</button>

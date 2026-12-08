@@ -53,8 +53,41 @@ body {
 
 /* App shell */
 .app-sidebar {
+    --bs-offcanvas-width: 16rem;
     width: 16rem;
     flex-shrink: 0;
+}
+
+.app-sidebar-brand {
+    height: 4rem;
+    flex-shrink: 0;
+}
+
+/* From lg up the sidebar stays in view while the page scrolls. */
+@media (min-width: 992px) {
+    .app-sidebar {
+        position: sticky;
+        top: 0;
+        height: 100vh;
+    }
+
+    /* Bootstrap's offcanvas-lg makes the background transparent at this width. */
+    .app-sidebar.offcanvas-lg {
+        background-color: #fff !important;
+    }
+}
+
+/* Lets wide tables scroll inside their card instead of stretching the page. */
+.app-main {
+    min-width: 0;
+}
+
+.app-content {
+    max-width: 72rem;
+}
+
+.app-user-name {
+    max-width: 12rem;
 }
 
 .app-sidebar .nav-link {
@@ -134,4 +167,113 @@ body {
 
 .dual-bars-col {
     min-width: 0.5rem;
+}
+
+/* Search */
+.search-input {
+    width: 16rem;
+}
+
+/* Item request lines */
+.request-line-qty {
+    width: 7.5rem;
+}
+
+/* ---------------------------------------------------------------
+ * Responsive
+ * Mobile < 576px, tablet 576-991px (sidebar becomes an offcanvas
+ * menu below 992px), desktop 992-1919px, TV / large screen 1920px+.
+ * --------------------------------------------------------------- */
+
+/* Mobile */
+@media (max-width: 575.98px) {
+    .page-header-title {
+        flex: 1 1 100%;
+    }
+
+    .page-header-actions {
+        width: 100%;
+    }
+
+    .page-header-actions .search-form {
+        flex: 1 1 100%;
+    }
+
+    .page-header-actions .search-input {
+        width: auto;
+        flex: 1 1 auto;
+        min-width: 0;
+    }
+
+    .page-header-actions > .btn,
+    .page-header-actions > form:not(.search-form) {
+        flex: 1 1 auto;
+    }
+
+    .page-header-actions > form:not(.search-form) .btn {
+        width: 100%;
+    }
+
+    .request-line-item {
+        flex: 1 1 100%;
+    }
+
+    .request-line-qty {
+        flex: 1 1 auto;
+    }
+
+    .app-user-name {
+        max-width: 6rem;
+    }
+
+    .notif-menu {
+        max-width: calc(100vw - 1.5rem);
+    }
+}
+
+/* Mobile and tablet: keep table cells on one line and scroll the table sideways. */
+@media (max-width: 991.98px) {
+    .table-responsive .table th,
+    .table-responsive .table td {
+        white-space: nowrap;
+    }
+}
+
+/* TV and large screens: scale the whole UI (Bootstrap sizes are in rem) and use more of the width. */
+@media (min-width: 1920px) {
+    html {
+        font-size: 17px;
+    }
+
+    .app-content {
+        max-width: 96rem;
+    }
+}
+
+@media (min-width: 2560px) {
+    html {
+        font-size: 20px;
+    }
+}
+
+@media (min-width: 3840px) {
+    html {
+        font-size: 28px;
+    }
+}
+
+/* Pagination in brand colours (Bootstrap defaults to blue). */
+.pagination {
+    --bs-pagination-color: var(--brand-600);
+    --bs-pagination-hover-color: var(--brand-700);
+    --bs-pagination-focus-color: var(--brand-700);
+    --bs-pagination-active-bg: var(--brand-600);
+    --bs-pagination-active-border-color: var(--brand-600);
+    --bs-pagination-focus-box-shadow: 0 0 0 0.25rem rgba(7, 140, 3, 0.25);
+}
+
+/* Topbar icons follow the root font size, so they grow with the UI on large screens. */
+.app-topbar svg {
+    width: 1.125rem;
+    height: 1.125rem;
 }

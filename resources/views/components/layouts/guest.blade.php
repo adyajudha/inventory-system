@@ -12,7 +12,7 @@
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
     <link href="{{ asset('css/app.css') }}" rel="stylesheet">
 </head>
-<body class="d-flex flex-column align-items-center justify-content-center min-vh-100">
+<body class="d-flex flex-column align-items-center justify-content-center min-vh-100 px-3 py-4">
     <a href="{{ route('dashboard') }}" class="mb-4 d-flex align-items-center">
         <x-brand-logo style="height: 2.5rem; width: auto;" />
     </a>

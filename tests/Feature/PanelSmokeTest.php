@@ -104,3 +104,15 @@ it('renders list pagination with Bootstrap markup', function () {
         ->assertSee('page-link', false)
         ->assertDontSee('relative inline-flex', false);
 });
+
+it('renders the sidebar as an offcanvas menu with a toggle for small screens', function () {
+    $admin = User::factory()->create(['department_id' => Department::query()->firstOrFail()->id]);
+    $admin->assignRole('admin');
+
+    $this->actingAs($admin)
+        ->get(route('dashboard'))
+        ->assertSuccessful()
+        ->assertSee('id="app-sidebar" class="app-sidebar offcanvas-lg offcanvas-start', false)
+        ->assertSee('data-bs-toggle="offcanvas" data-bs-target="#app-sidebar"', false)
+        ->assertSee('aria-label="Open menu"', false);
+});
