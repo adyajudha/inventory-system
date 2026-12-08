@@ -277,3 +277,11 @@ body {
     width: 1.125rem;
     height: 1.125rem;
 }
+
+/* Status filter tabs on the item request list (F-15). */
+.status-tabs {
+    --bs-nav-link-color: var(--brand-800);
+    --bs-nav-link-hover-color: var(--brand-900);
+    --bs-nav-pills-link-active-bg: var(--brand-700);
+    --bs-nav-pills-link-active-color: #fff;
+}

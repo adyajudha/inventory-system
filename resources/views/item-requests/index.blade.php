@@ -9,7 +9,25 @@
         </x-slot:actions>
     </x-page-header>
 
-    <div class="mt-4 border rounded-3 bg-white">
+    <nav class="mt-3" aria-label="Filter by status">
+        <ul class="nav nav-pills status-tabs gap-1">
+            @foreach ($statusFilters as $filter)
+                @php
+                    $filterLabel = $filter === 'all' ? 'All' : App\Enums\ItemRequestStatus::from($filter)->label();
+                    $filterCount = $filter === 'all' ? $statusCounts->sum() : ($statusCounts[$filter] ?? 0);
+                @endphp
+                <li class="nav-item">
+                    <a href="{{ request()->fullUrlWithQuery(['status' => $filter, 'page' => null]) }}"
+                       class="nav-link py-1 px-3 small {{ $status === $filter ? 'active' : '' }}"
+                       @if ($status === $filter) aria-current="page" @endif>
+                        {{ $filterLabel }} <span class="badge rounded-pill {{ $status === $filter ? 'text-bg-light' : 'text-bg-secondary' }}">{{ $filterCount }}</span>
+                    </a>
+                </li>
+            @endforeach
+        </ul>
+    </nav>
+
+    <div class="mt-3 border rounded-3 bg-white">
         <div class="table-responsive">
             <table class="table table-hover align-middle mb-0 small">
                 <thead class="table-light text-uppercase text-secondary">

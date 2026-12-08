@@ -68,12 +68,20 @@
 
         <div class="border rounded-3 bg-white p-4">
             <h2 class="mb-4 small fw-semibold">Requested items</h2>
+            @if ($shortLinesCount > 0)
+                <div class="alert alert-warning small py-2" role="alert">
+                    {{ $shortLinesCount }} {{ Str::plural('item', $shortLinesCount) }} {{ $shortLinesCount === 1 ? 'has' : 'have' }} less stock than requested. Approving will fail until stock is added.
+                </div>
+            @endif
             <div class="table-responsive">
                 <table class="table table-hover align-middle mb-0 small">
                     <thead class="text-uppercase text-secondary">
                         <tr>
                             <th>Item</th>
                             <th>Quantity</th>
+                            @if ($canDecide)
+                                <th>In stock</th>
+                            @endif
                         </tr>
                     </thead>
                     <tbody>
@@ -81,6 +89,15 @@
                             <tr>
                                 <td>{{ $line->item->name }}</td>
                                 <td class="text-secondary">{{ $line->quantity }}</td>
+                                @if ($canDecide)
+                                    <td>
+                                        @if ($line->item->quantity < $line->quantity)
+                                            <x-badge color="danger">{{ $line->item->quantity }} {{ $line->item->unitOfMeasure->name }}</x-badge>
+                                        @else
+                                            <span class="text-secondary">{{ $line->item->quantity }} {{ $line->item->unitOfMeasure->name }}</span>
+                                        @endif
+                                    </td>
+                                @endif
                             </tr>
                         @endforeach
                     </tbody>

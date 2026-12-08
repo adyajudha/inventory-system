@@ -10,6 +10,7 @@ use App\Http\Requests\RejectItemRequestRequest;
 use App\Http\Requests\StoreItemRequestRequest;
 use App\Models\Item;
 use App\Models\ItemRequest;
+use App\Notifications\ItemRequestDecided;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Support\Facades\DB;
 use Illuminate\View\View;
@@ -22,15 +23,33 @@ class ItemRequestController extends Controller
 
         $this->authorize('viewAny', ItemRequest::class);
 
-        $itemRequests = ItemRequest::query()
+        $visibleRequests = fn () => ItemRequest::query()
+            ->when($user->hasRole('employee'), fn ($query) => $query->where('user_id', $user->id));
+
+        // Approvers land on the pending queue; everyone else sees all their requests.
+        $defaultStatus = $user->can('Approve:ItemRequest') ? ItemRequestStatus::Pending->value : 'all';
+        $statusFilters = ['all', ...array_column(ItemRequestStatus::cases(), 'value')];
+        $status = in_array(request('status'), $statusFilters, true) ? request('status') : $defaultStatus;
+
+        $itemRequests = $visibleRequests()
             ->withCount('lines')
             ->with(['user', 'department', 'decidedBy'])
-            ->when($user->hasRole('employee'), fn ($query) => $query->where('user_id', $user->id))
+            ->when($status !== 'all', fn ($query) => $query->where('status', $status))
             ->orderBy(...$this->resolveSort(['id', 'requested_at'], 'id', 'desc'))
             ->paginate(15)
             ->withQueryString();
 
-        return view('item-requests.index', compact('itemRequests'));
+        $statusCounts = $visibleRequests()
+            ->selectRaw('status, count(*) as total')
+            ->groupBy('status')
+            ->pluck('total', 'status');
+
+        return view('item-requests.index', [
+            'itemRequests' => $itemRequests,
+            'status' => $status,
+            'statusFilters' => $statusFilters,
+            'statusCounts' => $statusCounts,
+        ]);
     }
 
     public function create(): View
@@ -75,11 +94,16 @@ class ItemRequestController extends Controller
 
         $this->authorize('view', $item_request);
 
-        $item_request->load(['user', 'department', 'decidedBy', 'lines.item']);
+        $item_request->load(['user', 'department', 'decidedBy', 'lines.item.unitOfMeasure']);
+
+        $canDecide = $item_request->status === ItemRequestStatus::Pending && $user->can('Approve:ItemRequest');
 
         return view('item-requests.show', [
             'itemRequest' => $item_request,
-            'canDecide' => $item_request->status === ItemRequestStatus::Pending && $user->can('Approve:ItemRequest'),
+            'canDecide' => $canDecide,
+            'shortLinesCount' => $canDecide
+                ? $item_request->lines->filter(fn ($line) => $line->item->quantity < $line->quantity)->count()
+                : 0,
         ]);
     }
 
@@ -98,6 +122,8 @@ class ItemRequestController extends Controller
         } catch (ItemRequestAlreadyDecidedException) {
             return back()->with('error', 'This request has already been decided.');
         }
+
+        $this->notifyRequester($item_request);
 
         return back()->with('success', 'Request approved.');
     }
@@ -121,6 +147,22 @@ class ItemRequestController extends Controller
             return back()->with('error', 'This request has already been decided.');
         }
 
+        $this->notifyRequester($item_request);
+
         return back()->with('warning', 'Request rejected.');
+    }
+
+    /**
+     * Tell the requester about the decision, unless they decided their own request.
+     */
+    private function notifyRequester(ItemRequest $itemRequest): void
+    {
+        $itemRequest->refresh()->load(['user', 'decidedBy']);
+
+        if ($itemRequest->decided_by === $itemRequest->user_id) {
+            return;
+        }
+
+        $itemRequest->user->notify(new ItemRequestDecided($itemRequest));
     }
 }
