@@ -37,4 +37,31 @@ class UpdateItemRequest extends FormRequest
     {
         $this->merge(['is_active' => $this->boolean('is_active')]);
     }
+
+    /**
+     * Field names used in validation messages (F-09).
+     *
+     * @return array<string, string>
+     */
+    public function attributes(): array
+    {
+        return [
+            'category_id' => 'category',
+            'unit_of_measure_id' => 'unit of measure',
+            'sku' => 'SKU',
+            'minimum_quantity' => 'minimum quantity',
+            'is_active' => 'active',
+        ];
+    }
+
+    /**
+     * @return array<string, string>
+     */
+    public function messages(): array
+    {
+        return [
+            'category_id.required' => 'Please select a category.',
+            'unit_of_measure_id.required' => 'Please select a unit of measure.',
+        ];
+    }
 }

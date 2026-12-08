@@ -1,5 +1,5 @@
 <x-layouts.app :title="'Edit Content Block'">
-    <x-page-header title="Edit Content Block" />
+    <x-page-header title="Edit Content Block" :breadcrumbs="['Content Blocks' => route('admin.content-blocks.index'), $contentBlock->key => route('admin.content-blocks.show', $contentBlock)]" current="Edit" />
 
     <form method="POST" action="{{ route('admin.content-blocks.update', $contentBlock) }}" class="mt-4 d-flex flex-column gap-4 border rounded-3 bg-white p-4" style="max-width: 42rem;">
         @csrf

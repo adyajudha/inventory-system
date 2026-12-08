@@ -1,5 +1,5 @@
-<x-layouts.app :title="'Stock Adjustments'">
-    <x-page-header title="Stock Adjustments">
+<x-layouts.app :title="'Stock Movements'">
+    <x-page-header title="Stock Movements">
         <x-slot:actions>
             @can('create', App\Models\StockMovement::class)
                 <x-link-button :href="route('admin.stock-movements.create')">+ Record Stock In</x-link-button>

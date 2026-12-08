@@ -2,8 +2,12 @@
 
 @php
     $max = max(1, ...$in, ...$out);
+    $hasMovements = array_sum($in) + array_sum($out) > 0;
 @endphp
 
+@if (! $hasMovements)
+    <p class="small text-secondary mb-0 py-4 text-center">No stock movements in the last 30 days.</p>
+@else
 <div>
     <div class="mb-2 d-flex align-items-center gap-3 small text-secondary">
         <span class="d-flex align-items-center gap-1"><span class="rounded-circle bg-success" style="width: 0.5rem; height: 0.5rem;"></span> In</span>
@@ -24,3 +28,4 @@
         <span>{{ $labels[count($labels) - 1] ?? '' }}</span>
     </div>
 </div>
+@endif

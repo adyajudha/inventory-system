@@ -1,11 +1,11 @@
 <x-layouts.app :title="$contentBlock->key">
-    <x-page-header :title="$contentBlock->key">
+    <x-page-header :title="$contentBlock->key" :breadcrumbs="['Content Blocks' => route('admin.content-blocks.index')]">
         <x-slot:actions>
             @can('update', $contentBlock)
                 <x-link-button :href="route('admin.content-blocks.edit', $contentBlock)" variant="secondary">Edit</x-link-button>
             @endcan
             @can('delete', $contentBlock)
-                <form method="POST" action="{{ route('admin.content-blocks.destroy', $contentBlock) }}" onsubmit="return confirm('Delete this content block?')">
+                <form method="POST" action="{{ route('admin.content-blocks.destroy', $contentBlock) }}" data-confirm="Delete this content block? This cannot be undone." data-confirm-title="Delete content block" data-confirm-button="Delete" data-confirm-variant="danger">
                     @csrf
                     @method('DELETE')
                     <x-button type="submit" variant="danger">Delete</x-button>

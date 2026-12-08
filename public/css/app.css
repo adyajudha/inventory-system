@@ -5,12 +5,16 @@
  */
 
 :root {
-    --bs-primary: #078c03;
-    --bs-primary-rgb: 7, 140, 3;
-    --bs-link-color: #078c03;
-    --bs-link-hover-color: #066b02;
-    --bs-link-color-rgb: 7, 140, 3;
-    --bs-link-hover-color-rgb: 6, 107, 2;
+    /* brand-700 is the base for text, links and buttons: 4.5:1 or more against white (F-07). */
+    --bs-primary: #1b7423;
+    --bs-primary-rgb: 27, 116, 35;
+    --bs-link-color: #1b7423;
+    --bs-link-hover-color: #285942;
+    --bs-link-color-rgb: 27, 116, 35;
+    --bs-link-hover-color-rgb: 40, 89, 66;
+
+    /* Focus ring in brand green instead of Bootstrap blue (F-11). */
+    --bs-focus-ring-color: rgba(27, 116, 35, 0.25);
 
     --brand-50: #f0f7ec;
     --brand-100: #dfeed4;
@@ -30,17 +34,51 @@ body {
 }
 
 .btn-primary {
-    --bs-btn-bg: var(--brand-600);
-    --bs-btn-border-color: var(--brand-600);
-    --bs-btn-hover-bg: var(--brand-700);
-    --bs-btn-hover-border-color: var(--brand-700);
-    --bs-btn-active-bg: var(--brand-700);
-    --bs-btn-active-border-color: var(--brand-700);
-    --bs-btn-focus-shadow-rgb: 7, 140, 3;
+    --bs-btn-bg: var(--brand-700);
+    --bs-btn-border-color: var(--brand-700);
+    --bs-btn-hover-bg: var(--brand-800);
+    --bs-btn-hover-border-color: var(--brand-800);
+    --bs-btn-active-bg: var(--brand-800);
+    --bs-btn-active-border-color: var(--brand-800);
+    --bs-btn-disabled-bg: var(--brand-700);
+    --bs-btn-disabled-border-color: var(--brand-700);
+    --bs-btn-focus-shadow-rgb: 27, 116, 35;
+}
+
+.btn-link {
+    --bs-btn-color: var(--brand-700);
+    --bs-btn-hover-color: var(--brand-800);
+    --bs-btn-active-color: var(--brand-800);
 }
 
 .text-brand {
-    color: var(--brand-600) !important;
+    color: var(--brand-700) !important;
+}
+
+/* Form controls in brand colours (F-11). */
+.form-control:focus,
+.form-select:focus,
+.form-check-input:focus {
+    border-color: var(--brand-300);
+    box-shadow: 0 0 0 0.25rem rgba(27, 116, 35, 0.25);
+}
+
+.form-check-input:checked {
+    background-color: var(--brand-700);
+    border-color: var(--brand-700);
+}
+
+.btn:focus-visible,
+.nav-link:focus-visible,
+.page-link:focus {
+    box-shadow: 0 0 0 0.25rem rgba(27, 116, 35, 0.25);
+}
+
+/* Breadcrumb above the page title (F-17). */
+.page-breadcrumb {
+    --bs-breadcrumb-divider-color: #6c757d;
+    --bs-breadcrumb-item-active-color: #6c757d;
+    font-size: 0.8125rem;
 }
 
 .bg-brand-soft {
@@ -264,12 +302,12 @@ body {
 
 /* Pagination in brand colours (Bootstrap defaults to blue). */
 .pagination {
-    --bs-pagination-color: var(--brand-600);
-    --bs-pagination-hover-color: var(--brand-700);
-    --bs-pagination-focus-color: var(--brand-700);
-    --bs-pagination-active-bg: var(--brand-600);
-    --bs-pagination-active-border-color: var(--brand-600);
-    --bs-pagination-focus-box-shadow: 0 0 0 0.25rem rgba(7, 140, 3, 0.25);
+    --bs-pagination-color: var(--brand-700);
+    --bs-pagination-hover-color: var(--brand-800);
+    --bs-pagination-focus-color: var(--brand-800);
+    --bs-pagination-active-bg: var(--brand-700);
+    --bs-pagination-active-border-color: var(--brand-700);
+    --bs-pagination-focus-box-shadow: 0 0 0 0.25rem rgba(27, 116, 35, 0.25);
 }
 
 /* Topbar icons follow the root font size, so they grow with the UI on large screens. */

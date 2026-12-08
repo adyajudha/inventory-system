@@ -1,5 +1,5 @@
 <x-layouts.app :title="'Record Stock In'">
-    <x-page-header title="Record Stock In" subtitle="This always creates an incoming (In) movement performed by you." />
+    <x-page-header title="Record Stock In" :breadcrumbs="['Stock Movements' => route('admin.stock-movements.index')]" subtitle="This always creates an incoming (In) movement performed by you." />
 
     <form method="POST" action="{{ route('admin.stock-movements.store') }}" class="mt-4 d-flex flex-column gap-3 border rounded-3 bg-white p-4" style="max-width: 32rem;">
         @csrf

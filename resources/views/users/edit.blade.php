@@ -1,5 +1,5 @@
 <x-layouts.app :title="'Edit '.$user->name">
-    <x-page-header :title="'Edit '.$user->name" />
+    <x-page-header :title="'Edit '.$user->name" :breadcrumbs="['Users' => route('admin.users.index')]" :current="$user->name" />
 
     <form method="POST" action="{{ route('admin.users.update', $user) }}" class="mt-4 d-flex flex-column gap-3 border rounded-3 bg-white p-4" style="max-width: 32rem;">
         @csrf

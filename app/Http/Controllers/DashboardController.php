@@ -41,7 +41,7 @@ class DashboardController extends Controller
             'canViewStockMovements' => $canViewStockMovements,
             'stats' => $stats,
             'myRequests' => $isEmployee
-                ? ItemRequest::query()->where('user_id', $user->id)->latest('requested_at')->limit(5)->get()
+                ? ItemRequest::query()->where('user_id', $user->id)->latest('requested_at')->latest('id')->limit(5)->get()
                 : collect(),
             'requestsByDepartment' => $canViewStockMovements ? $this->requestsByDepartment() : collect(),
             'stockMovementSeries' => $canViewStockMovements ? $this->stockMovementSeries() : null,

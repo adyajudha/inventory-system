@@ -1,5 +1,5 @@
 <x-layouts.app :title="'New Item Request'">
-    <x-page-header title="New Item Request" />
+    <x-page-header title="New Item Request" :breadcrumbs="['Item Requests' => route('admin.item-requests.index')]" />
 
     <form method="POST" action="{{ route('admin.item-requests.store') }}" class="mt-4 d-flex flex-column gap-4 border rounded-3 bg-white p-4" style="max-width: 42rem;">
         @csrf
@@ -18,7 +18,7 @@
                     <div class="request-line-qty">
                         <x-text-input data-line-quantity type="number" name="lines[0][quantity]" min="1" placeholder="Qty" required />
                     </div>
-                    <button type="button" data-remove-line class="btn btn-link btn-sm text-danger mt-1 text-decoration-none">Remove</button>
+                    <button type="button" data-remove-line class="btn btn-link btn-sm text-danger mt-1 text-decoration-none" hidden>Remove</button>
                 </div>
             </div>
 
@@ -39,6 +39,9 @@
 
             <button type="button" data-add-line="#request-lines" class="btn btn-link btn-sm mt-2 px-0 text-decoration-none">+ Add item</button>
             <x-input-error for="lines" />
+            @foreach (collect($errors->get('lines.*'))->flatten()->unique() as $lineError)
+                <p class="mt-1 mb-0 small text-danger">{{ $lineError }}</p>
+            @endforeach
         </div>
 
         <div>

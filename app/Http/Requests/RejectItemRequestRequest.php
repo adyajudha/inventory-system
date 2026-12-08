@@ -20,4 +20,26 @@ class RejectItemRequestRequest extends FormRequest
             'decision_notes' => ['required', 'string'],
         ];
     }
+
+    /**
+     * Field names used in validation messages (F-09).
+     *
+     * @return array<string, string>
+     */
+    public function attributes(): array
+    {
+        return [
+            'decision_notes' => 'reason',
+        ];
+    }
+
+    /**
+     * @return array<string, string>
+     */
+    public function messages(): array
+    {
+        return [
+            'decision_notes.required' => 'Please give a reason for the rejection.',
+        ];
+    }
 }

@@ -1,5 +1,5 @@
 <x-layouts.app :title="'Stock Movement #'.$stockMovement->id">
-    <x-page-header :title="'Stock Movement #'.$stockMovement->id" />
+    <x-page-header :title="'Stock Movement #'.$stockMovement->id" :breadcrumbs="['Stock Movements' => route('admin.stock-movements.index')]" />
 
     <div class="mt-4 border rounded-3 bg-white p-4" style="max-width: 32rem;">
         <dl class="d-flex flex-column gap-3 small mb-0">

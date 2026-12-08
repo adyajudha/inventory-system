@@ -104,6 +104,7 @@ class ItemRequestController extends Controller
             'shortLinesCount' => $canDecide
                 ? $item_request->lines->filter(fn ($line) => $line->item->quantity < $line->quantity)->count()
                 : 0,
+            'approvalSummary' => $canDecide ? $this->approvalSummary($item_request) : '',
         ]);
     }
 
@@ -150,6 +151,18 @@ class ItemRequestController extends Controller
         $this->notifyRequester($item_request);
 
         return back()->with('warning', 'Request rejected.');
+    }
+
+    /**
+     * One-line summary shown in the approval dialog, e.g. "Employee (Warehouse) asked for 3 box Copy paper. ...".
+     */
+    private function approvalSummary(ItemRequest $itemRequest): string
+    {
+        $lines = $itemRequest->lines
+            ->map(fn ($line) => "{$line->quantity} {$line->item->unitOfMeasure->name} {$line->item->name}")
+            ->implode(', ');
+
+        return "{$itemRequest->user->name} ({$itemRequest->department->name}) asked for {$lines}. These quantities will be taken from stock.";
     }
 
     /**

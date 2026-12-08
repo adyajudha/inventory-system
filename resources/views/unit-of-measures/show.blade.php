@@ -1,11 +1,11 @@
 <x-layouts.app :title="$unitOfMeasure->name">
-    <x-page-header :title="$unitOfMeasure->name">
+    <x-page-header :title="$unitOfMeasure->name" :breadcrumbs="['Units of Measure' => route('admin.unit-of-measures.index')]">
         <x-slot:actions>
             @can('update', $unitOfMeasure)
                 <x-link-button :href="route('admin.unit-of-measures.edit', $unitOfMeasure)" variant="secondary">Edit</x-link-button>
             @endcan
             @can('delete', $unitOfMeasure)
-                <form method="POST" action="{{ route('admin.unit-of-measures.destroy', $unitOfMeasure) }}" onsubmit="return confirm('Delete this unit of measure?')">
+                <form method="POST" action="{{ route('admin.unit-of-measures.destroy', $unitOfMeasure) }}" data-confirm="Delete this unit of measure? This cannot be undone." data-confirm-title="Delete unit of measure" data-confirm-button="Delete" data-confirm-variant="danger">
                     @csrf
                     @method('DELETE')
                     <x-button type="submit" variant="danger">Delete</x-button>

@@ -19,14 +19,11 @@
     </div>
 @endif
 
+{{-- Each message is shown next to its field; the summary only says how many need fixing (F-10). --}}
 @if ($errors->any())
+    @php $invalidFieldCount = count($errors->keys()); @endphp
     <div class="alert alert-danger alert-dismissible fade show" role="alert">
-        <p class="fw-medium mb-1">Please fix the following:</p>
-        <ul class="mb-0 ps-3">
-            @foreach ($errors->all() as $error)
-                <li>{{ $error }}</li>
-            @endforeach
-        </ul>
+        Please fix {{ $invalidFieldCount }} {{ Str::plural('field', $invalidFieldCount) }} below.
         <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
     </div>
 @endif

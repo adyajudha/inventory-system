@@ -1,5 +1,5 @@
 <x-layouts.app :title="'New Item'">
-    <x-page-header title="New Item" />
+    <x-page-header title="New Item" :breadcrumbs="['Items' => route('admin.items.index')]" />
 
     <form method="POST" action="{{ route('admin.items.store') }}" class="mt-4 d-flex flex-column gap-4 border rounded-3 bg-white p-4" style="max-width: 42rem;">
         @csrf

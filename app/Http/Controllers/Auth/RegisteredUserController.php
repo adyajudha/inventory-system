@@ -29,6 +29,10 @@ class RegisteredUserController extends Controller
             'email' => ['required', 'string', 'email', 'max:255', 'unique:users,email'],
             'department_id' => ['required', 'exists:departments,id'],
             'password' => ['required', 'confirmed', Password::defaults()],
+        ], [
+            'department_id.required' => 'Please select a department.',
+        ], [
+            'department_id' => 'department',
         ]);
 
         $user = User::create([

@@ -1,11 +1,11 @@
 <x-layouts.app :title="$category->name">
-    <x-page-header :title="$category->name">
+    <x-page-header :title="$category->name" :breadcrumbs="['Categories' => route('admin.categories.index')]">
         <x-slot:actions>
             @can('update', $category)
                 <x-link-button :href="route('admin.categories.edit', $category)" variant="secondary">Edit</x-link-button>
             @endcan
             @can('delete', $category)
-                <form method="POST" action="{{ route('admin.categories.destroy', $category) }}" onsubmit="return confirm('Delete this category?')">
+                <form method="POST" action="{{ route('admin.categories.destroy', $category) }}" data-confirm="Delete this category? This cannot be undone." data-confirm-title="Delete category" data-confirm-button="Delete" data-confirm-variant="danger">
                     @csrf
                     @method('DELETE')
                     <x-button type="submit" variant="danger">Delete</x-button>

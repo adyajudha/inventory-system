@@ -1,8 +1,8 @@
 <x-layouts.app :title="'Item Request #'.$itemRequest->id">
-    <x-page-header :title="'Item Request #'.$itemRequest->id">
+    <x-page-header :title="'Item Request #'.$itemRequest->id" :breadcrumbs="['Item Requests' => route('admin.item-requests.index')]">
         <x-slot:actions>
             @if ($canDecide)
-                <form method="POST" action="{{ route('admin.item-requests.approve', $itemRequest) }}" onsubmit="return confirm('Approve this request?')">
+                <form method="POST" action="{{ route('admin.item-requests.approve', $itemRequest) }}" data-confirm="{{ $approvalSummary }}" data-confirm-title="Approve request #{{ $itemRequest->id }}" data-confirm-button="Approve">
                     @csrf
                     <x-button type="submit" variant="primary">Approve</x-button>
                 </form>
@@ -16,7 +16,7 @@
 
     @if ($canDecide)
         <div id="reject-panel" class="mt-3 d-none border border-danger-subtle rounded-3 bg-danger-subtle p-3" style="max-width: 42rem;">
-            <form method="POST" action="{{ route('admin.item-requests.reject', $itemRequest) }}" onsubmit="return confirm('Reject this request?')">
+            <form method="POST" action="{{ route('admin.item-requests.reject', $itemRequest) }}">
                 @csrf
                 <x-input-label for="decision_notes" value="Reason" required />
                 <x-textarea id="decision_notes" name="decision_notes" rows="3">{{ old('decision_notes') }}</x-textarea>

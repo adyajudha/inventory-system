@@ -1,5 +1,5 @@
 <x-layouts.app :title="'Edit Role: '.$role->name">
-    <x-page-header :title="'Edit Role: '.$role->name" />
+    <x-page-header :title="'Edit Role: '.$role->name" :breadcrumbs="['Roles' => route('admin.roles.index')]" :current="$role->name" />
 
     <form method="POST" action="{{ route('admin.roles.update', $role) }}" class="mt-4 d-flex flex-column gap-4 border rounded-3 bg-white p-4">
         @csrf
@@ -20,6 +20,15 @@
                 </div>
             @endforeach
         </div>
+
+        @if ($errors->has('permissions') || $errors->has('permissions.*'))
+            <div>
+                <x-input-error for="permissions" />
+                @foreach (collect($errors->get('permissions.*'))->flatten()->unique() as $permissionError)
+                    <p class="mt-1 mb-0 small text-danger">{{ $permissionError }}</p>
+                @endforeach
+            </div>
+        @endif
 
         <div class="d-flex align-items-center gap-3">
             <x-button type="submit">Save</x-button>

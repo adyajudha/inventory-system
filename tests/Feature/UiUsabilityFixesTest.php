@@ -14,30 +14,6 @@ beforeEach(function () {
     $this->seed(RoleAndPermissionSeeder::class);
 });
 
-/**
- * WCAG 2.1 contrast ratio between two hex colours.
- */
-function contrastRatio(string $foreground, string $background): float
-{
-    $luminance = function (string $hex): float {
-        $channels = array_map(
-            fn (string $pair): float => hexdec($pair) / 255,
-            str_split(ltrim($hex, '#'), 2),
-        );
-        $linear = array_map(
-            fn (float $channel): float => $channel <= 0.03928 ? $channel / 12.92 : (($channel + 0.055) / 1.055) ** 2.4,
-            $channels,
-        );
-
-        return 0.2126 * $linear[0] + 0.7152 * $linear[1] + 0.0722 * $linear[2];
-    };
-
-    $lighter = max($luminance($foreground), $luminance($background));
-    $darker = min($luminance($foreground), $luminance($background));
-
-    return ($lighter + 0.05) / ($darker + 0.05);
-}
-
 it('shows the stock on hand and unit for each item on the request form (F-04)', function () {
     $employee = User::factory()->create(['department_id' => Department::factory()->create()->id]);
     $employee->assignRole('employee');

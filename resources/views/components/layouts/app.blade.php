@@ -61,7 +61,7 @@
                 @can('viewAny', App\Models\StockMovement::class)
                     <x-nav-group label="Stock">
                         <x-nav-link :href="route('admin.stock-movements.index')" :active="request()->routeIs('admin.stock-movements.*')">
-                            Stock Adjustments
+                            Stock Movements
                         </x-nav-link>
                     </x-nav-group>
                 @endcan
@@ -129,6 +129,8 @@
             </main>
         </div>
     </div>
+
+    <x-confirm-modal />
 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
     <script src="{{ asset('js/app.js') }}"></script>

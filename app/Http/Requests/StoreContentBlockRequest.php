@@ -28,4 +28,16 @@ class StoreContentBlockRequest extends FormRequest
     {
         $this->merge(['is_visible' => $this->boolean('is_visible')]);
     }
+
+    /**
+     * Field names used in validation messages (F-09).
+     *
+     * @return array<string, string>
+     */
+    public function attributes(): array
+    {
+        return [
+            'is_visible' => 'visible',
+        ];
+    }
 }

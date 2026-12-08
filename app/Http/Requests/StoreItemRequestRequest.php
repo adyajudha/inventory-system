@@ -31,7 +31,24 @@ class StoreItemRequestRequest extends FormRequest
     public function messages(): array
     {
         return [
+            'lines.required' => 'Add at least one item.',
+            'lines.*.item_id.required' => 'Please select an item on every line.',
+            'lines.*.item_id.exists' => 'One of the selected items is no longer available.',
             'lines.*.item_id.distinct' => 'Each item can only appear once per request. Combine the quantities into one line.',
+        ];
+    }
+
+    /**
+     * Field names used in validation messages (F-09).
+     *
+     * @return array<string, string>
+     */
+    public function attributes(): array
+    {
+        return [
+            'lines' => 'requested items',
+            'lines.*.quantity' => 'quantity',
+            'notes' => 'justification',
         ];
     }
 }

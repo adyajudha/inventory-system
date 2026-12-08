@@ -23,4 +23,27 @@ class StoreStockMovementRequest extends FormRequest
             'moved_at' => ['required', 'date'],
         ];
     }
+
+    /**
+     * Field names used in validation messages (F-09).
+     *
+     * @return array<string, string>
+     */
+    public function attributes(): array
+    {
+        return [
+            'item_id' => 'item',
+            'moved_at' => 'date received',
+        ];
+    }
+
+    /**
+     * @return array<string, string>
+     */
+    public function messages(): array
+    {
+        return [
+            'item_id.required' => 'Please select an item.',
+        ];
+    }
 }

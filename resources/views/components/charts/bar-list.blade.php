@@ -16,6 +16,6 @@
             </div>
         </div>
     @empty
-        <p class="small text-secondary mb-0">No data yet.</p>
+        <p class="small text-secondary mb-0 py-4 text-center">No items issued yet.</p>
     @endforelse
 </div>
