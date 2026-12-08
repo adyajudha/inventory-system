@@ -5,7 +5,7 @@
 | Atribut | Keterangan |
 |---|---|
 | Nomor dokumen | UIUX-INV-001 |
-| Versi | 1.0 |
+| Versi | 1.1 |
 | Tanggal | 8 Desember 2026 |
 | Penyusun | (nama penyusun) |
 | Status | Draft untuk review |
@@ -17,6 +17,7 @@
 | Versi | Tanggal | Perubahan | Oleh |
 |---|---|---|---|
 | 1.0 | 8 Desember 2026 | Versi pertama: riset pengguna, arsitektur informasi, user flow, design system, spesifikasi layar, audit aksesibilitas, evaluasi heuristik, dan rekomendasi | (nama penyusun) |
+| 1.1 | 8 Desember 2026 | Perbaikan F-01 (pagination), F-02 dan F-03 (layout responsif untuk mobile, tablet, dan TV). Screenshot diambil ulang dari versi terbaru dan screenshot yang tidak lagi sesuai dihapus; screenshot mobile versi 1.0 diganti karena dirender pada lebar sekitar 500px lalu terpotong menjadi 390px. Bagian 6.3, 10, 12, dan 13 diperbarui. | (nama penyusun) |
 
 ## 1. Pendahuluan
 
@@ -41,7 +42,7 @@ URS menjawab *apa* yang dibutuhkan, Dokumen Desain teknis menjawab *bagaimana si
 ### 1.3 Metode
 
 1. **Audit antarmuka** versi 1.0 yang sudah berjalan, dari kode Blade, CSS, dan komponen.
-2. **Screenshot dari aplikasi nyata** dengan data demo (akun `superadmin`, `admin`, `employee`). Data barang memakai teks acak dari seeder, jadi nama barang tidak bermakna. Satu screenshot (dropdown notifikasi) memakai contoh isi notifikasi dengan markup komponen yang sama, karena data demo belum memiliki notifikasi.
+2. **Screenshot dari aplikasi nyata** dengan data demo (akun `superadmin`, `admin`, `employee`). Data barang memakai teks acak dari seeder, jadi nama barang tidak bermakna. Satu screenshot (dropdown notifikasi) memakai contoh isi notifikasi dengan markup komponen yang sama, karena data demo belum memiliki notifikasi. Screenshot mobile dan tablet diambil di dalam iframe selebar 390px dan 768px agar lebarnya sama persis dengan perangkat.
 3. **Evaluasi heuristik** berdasarkan 10 heuristik kegunaan Nielsen.
 4. **Pengukuran kontras warna** berdasarkan WCAG 2.1 level AA.
 
@@ -316,9 +317,10 @@ Aturan pemakaian:
 
 | Elemen | Ukuran | Keterangan |
 |---|---|---|
-| Sidebar | Lebar 16rem (256px) | Tampil mulai lebar layar 992px (`lg`); latar putih, garis kanan |
+| Sidebar | Lebar 16rem (256px) | Mulai 992px (`lg`) tampil tetap di kiri dan tidak ikut ter-scroll; di bawah 992px menjadi menu geser (offcanvas) yang dibuka dengan tombol ☰ di topbar |
 | Topbar | Tinggi 4rem (64px) | Notifikasi dan menu user di kanan |
-| Area konten | Lebar maksimum 72rem (1152px), rata tengah | Padding horizontal 16, 24, dan 48px sesuai lebar layar |
+| Area konten | Lebar maksimum 72rem, rata tengah; 96rem mulai 1920px | Padding horizontal 16, 24, dan 48px sesuai lebar layar |
+| Skala TV | Ukuran huruf dasar 16px; 17px mulai 1920px, 20px mulai 2560px, 28px mulai 3840px | Semua ukuran Bootstrap memakai rem, jadi seluruh UI ikut membesar |
 | Form standar | Lebar maksimum 42rem (672px) | Form barang, permintaan, detail |
 | Form pendek | Lebar maksimum 32rem (512px) | Record Stock In |
 | Kartu | Border 1px, radius 0.5rem (`rounded-3`), padding 24px (`p-4`) | Semua kartu, tabel, dan form |
@@ -341,7 +343,8 @@ Aturan pemakaian:
 | Search form | `components/search-form.blade.php` | — | Mempertahankan filter dan urutan yang sedang aktif. Link `Clear` muncul saat ada kata kunci. |
 | Sort link | `components/sort-link.blade.php` | aktif (dengan ▲ atau ▼), tidak aktif | Kolom yang dipakai harus ada di allow-list `resolveSort()` di controller. |
 | Form controls | `text-input`, `select`, `textarea`, `checkbox`, `input-label`, `input-error` | wajib (tanda `*` merah), opsional | Label selalu di atas field. Error tampil tepat di bawah field. |
-| Navigasi | `nav-group`, `nav-link` | aktif, normal, hover | Label grup huruf kapital kecil; item aktif berlatar `brand-50`. |
+| Navigasi | `nav-group`, `nav-link`, sidebar `offcanvas-lg` | aktif, normal, hover; tetap (desktop) atau geser (mobile/tablet) | Label grup huruf kapital kecil; item aktif berlatar `brand-50`. Tombol ☰ memiliki `aria-label="Open menu"`. |
+| Pagination | Bootstrap 5 (`Paginator::useBootstrapFive()`) | halaman aktif, normal, nonaktif | Warna hijau brand; teks "Showing x to y of z results" di kiri. |
 | Notifikasi | `components/notifications-dropdown.blade.php` | belum dibaca, sudah dibaca, kosong | Maksimal 10 item; badge merah menunjukkan jumlah belum dibaca (maks. `9+`). |
 | Grafik | `charts/bar-list`, `charts/dual-bars` | — | Grafik CSS sederhana tanpa library JavaScript. |
 | Logo | `brand-logo`, `brand-mark` | lengkap, ikon saja | Logo lengkap di sidebar, topbar mobile, dan halaman login. |
@@ -420,7 +423,7 @@ Employee hanya melihat kartu `My pending requests` dan tabel `My Recent Requests
 | Urutan | Name, Quantity, dan Minimum bisa diurutkan (header berwarna hijau); kolom aktif diberi ▲ atau ▼ |
 | Stok rendah | Baris berlatar merah muda (`table-danger`) dan badge jumlah berwarna merah |
 | Kosong | `No items found.` di tengah tabel |
-| Pagination | 15 baris per halaman (lihat temuan F-01) |
+| Pagination | 15 baris per halaman, gaya Bootstrap dengan halaman aktif berwarna hijau brand |
 
 ![Filter stok rendah](uiux/screenshots/07-items-filter-stok-rendah.png)
 
@@ -600,27 +603,61 @@ Delete meminta konfirmasi. Bila barang masih dipakai di permintaan atau pergerak
 
 ## 10. Responsif
 
-| Breakpoint | Lebar | Perilaku saat ini |
+Sejak versi 1.1 layout menyesuaikan empat kelompok layar. Aturannya ada di bagian "Responsive" pada `public/css/app.css`.
+
+| Kelompok | Lebar | Perilaku |
 |---|---|---|
-| xs | < 576px | Sidebar tersembunyi, tidak ada menu pengganti; tabel dan header melebar melewati layar |
-| sm | ≥ 576px | Kartu statistik 3 kolom, form 2 kolom |
-| md | ≥ 768px | Sama dengan sm |
-| lg | ≥ 992px | Sidebar tampil; grafik dashboard 2 kolom |
-| xl | ≥ 1200px | Lebar konten maksimum 72rem |
+| Mobile | < 576px | Menu lewat tombol ☰ (offcanvas). Judul halaman di baris sendiri; pencarian dan tombol aksi selebar layar. Baris barang di form permintaan bertumpuk. Kartu statistik satu kolom. |
+| Tablet | 576–991px | Menu lewat tombol ☰. Header halaman satu baris bila muat. Kartu statistik 3 kolom, form 2 kolom. |
+| Mobile dan tablet | < 992px | Sel tabel tidak dipatah; tabel digeser ke samping di dalam kartunya sehingga halaman tidak melebar. |
+| Desktop | 992–1919px | Sidebar tetap di kiri; grafik dashboard 2 kolom; konten maksimum 72rem. |
+| TV dan layar besar | ≥ 1920px | Ukuran huruf dasar naik (17px, lalu 20px di 2560px dan 28px di 3840px) dan konten maksimum 96rem, agar terbaca dari jarak jauh. Ikon topbar ikut membesar. |
 
-![Login mobile](uiux/screenshots/02-login-mobile.png)
-
-*Gambar 26. Halaman login di layar 390px: tampil baik.*
+### 10.1 Mobile (390px)
 
 ![Items mobile](uiux/screenshots/24-items-index-mobile.png)
 
-*Gambar 27. Daftar barang di layar 390px: tidak ada menu navigasi, tombol `Search` dan `+ New Item` terpotong, tabel melebar ke kanan.*
+*Gambar 26. Daftar barang di layar 390px: tombol ☰ di kiri topbar, pencarian dan `+ New Item` selebar layar, tabel bisa digeser ke samping.*
+
+![Menu mobile](uiux/screenshots/27-menu-mobile.png)
+
+*Gambar 27. Menu navigasi terbuka setelah tombol ☰ diketuk.*
 
 ![Request mobile](uiux/screenshots/25-requests-create-mobile.png)
 
-*Gambar 28. Form permintaan di layar 390px: tombol `Remove` dan menu user terpotong.*
+*Gambar 28. Form permintaan: pilihan barang selebar layar, Qty dan `Remove` di baris berikutnya.*
 
-Layar kecil berada di luar target utama (NFR-13). Namun sidebar juga hilang saat lebar jendela di bawah 992px. Ini dapat terjadi di laptop 1366px yang memakai zoom browser 150% atau jendela yang dibagi dua. Karena itu menu pengganti tetap diperlukan (F-02).
+![Detail mobile](uiux/screenshots/29-requests-detail-mobile.png)
+
+*Gambar 29. Detail permintaan: tombol `Approve` dan `Reject` berbagi lebar layar.*
+
+![Dashboard mobile](uiux/screenshots/28-dashboard-mobile.png)
+
+*Gambar 30. Dashboard: kartu statistik bertumpuk satu kolom.*
+
+![Login mobile](uiux/screenshots/02-login-mobile.png)
+
+*Gambar 31. Halaman login dengan jarak di sisi kiri dan kanan.*
+
+### 10.2 Tablet (768px)
+
+![Items tablet](uiux/screenshots/30-items-index-tablet.png)
+
+*Gambar 32. Daftar barang di tablet: header satu baris, tabel digeser ke samping, pagination di bawah.*
+
+![Dashboard tablet](uiux/screenshots/31-dashboard-tablet.png)
+
+*Gambar 33. Dashboard di tablet.*
+
+### 10.3 TV (1920px)
+
+![Dashboard TV](uiux/screenshots/32-dashboard-tv.png)
+
+*Gambar 34. Dashboard di layar 1920px: huruf dan elemen lebih besar, konten lebih lebar.*
+
+![Items TV](uiux/screenshots/33-items-index-tv.png)
+
+*Gambar 35. Daftar barang di layar 1920px.*
 
 ## 11. Aksesibilitas
 
@@ -668,7 +705,7 @@ Skor 1 (buruk) sampai 5 (sangat baik).
 | H1 | Visibilitas status sistem | 4 | Badge status, banner stok rendah, notifikasi, dan menu aktif jelas. Belum ada indikator proses saat submit. |
 | H2 | Kesesuaian dengan dunia nyata | 4 | Istilah sesuai proses gudang. Penamaan stok belum seragam. |
 | H3 | Kendali dan kebebasan pengguna | 3 | Ada tombol Cancel dan flash yang bisa ditutup. Tidak ada link kembali di halaman detail. |
-| H4 | Konsistensi dan standar | 4 | Pola index/create/show/edit konsisten. Pagination dan warna checkbox keluar dari standar visual. |
+| H4 | Konsistensi dan standar | 4 | Pola index/create/show/edit konsisten. Pagination sudah mengikuti Bootstrap dan warna brand (v1.1); checkbox dan ring fokus masih biru. |
 | H5 | Pencegahan error | 4 | Konfirmasi aksi destruktif, data yang dipakai tidak bisa dihapus, barang duplikat ditolak. Stok tidak terlihat saat meminta barang. |
 | H6 | Mengenali, bukan mengingat | 3 | Form permintaan tidak menampilkan stok atau satuan. Admin harus mengingat stok saat menyetujui. |
 | H7 | Fleksibilitas dan efisiensi | 3 | Ada pencarian dan urutan. Daftar permintaan belum bisa difilter per status. |
@@ -689,39 +726,35 @@ Skor 1 (buruk) sampai 5 (sangat baik).
 
 ### 13.2 Daftar temuan
 
-| ID | Temuan | Severity | Rekomendasi |
-|---|---|---|---|
-| F-01 | Pagination memakai view bawaan Laravel (Tailwind) sehingga tampil rusak di Bootstrap: link tanpa gaya dan ikon panah raksasa. Terjadi di semua daftar dengan lebih dari 15 data. | Kritis | Panggil `Paginator::useBootstrapFive()` di `AppServiceProvider::boot()`. |
-| F-02 | Di bawah lebar 992px sidebar hilang tanpa menu pengganti, sehingga pengguna tidak bisa berpindah halaman. | Tinggi | Tambahkan tombol menu di topbar yang membuka sidebar sebagai Bootstrap offcanvas. |
-| F-03 | Di layar kecil, header halaman dan tabel melebar melewati layar; tombol aksi terpotong. | Sedang | Buat header bertumpuk (`flex-wrap`), pastikan tabel memakai scroll horizontal di dalam kartu. |
-| F-04 | Employee tidak melihat stok tersedia saat memilih barang, sehingga baru tahu stok kurang setelah ditolak. | Sedang | Tampilkan stok dan satuan di opsi (`Pulpen — 42 pcs`) atau di samping field Qty; beri peringatan bila Qty melebihi stok. |
-| F-05 | Angka `Pending requests` berwarna kuning `#ffc107` di atas putih (kontras 1,63). | Sedang | Gunakan `text-warning-emphasis` (`#664d03`) atau badge kuning dengan teks gelap. |
-| F-06 | Label grup menu `#adb5bd` kontrasnya 2,07. | Sedang | Gunakan `#6c757d`. |
-| F-07 | Teks putih di tombol primary dan link hijau kontrasnya 4,41, sedikit di bawah 4,5. | Rendah | Jadikan `--brand-700` (`#1b7423`) warna dasar tombol dan link, atau tebalkan teks tombol. |
-| F-08 | Approve, Reject, dan Delete memakai dialog `confirm()` bawaan browser. Reject meminta konfirmasi dua kali (panel dan dialog). | Rendah | Ganti dengan modal Bootstrap yang menampilkan ringkasan permintaan. Untuk Reject, panel alasan sudah cukup sebagai konfirmasi. |
-| F-09 | Pesan validasi memakai nama kolom teknis (`category id`, `unit of measure id`). | Rendah | Definisikan `attributes()` atau `messages()` di Form Request. |
-| F-10 | Error validasi tampil dua kali: ringkasan di atas dan di bawah setiap field. | Rendah | Pertahankan pesan per field; ringkasan cukup satu kalimat, misalnya "Please fix 5 fields below.". |
-| F-11 | Checkbox tercentang dan ring fokus berwarna biru Bootstrap, bukan hijau brand. | Rendah | Setel `--bs-focus-ring-color` dan warna `.form-check-input:checked` di `app.css`. |
-| F-12 | Grafik `Stock In/Out` tidak menampilkan pesan apa pun bila tidak ada data 30 hari terakhir; area grafik kosong. | Rendah | Tampilkan `No stock movements in the last 30 days.` |
-| F-13 | Penamaan stok tidak seragam: menu `Stock Adjustments`, data Stock Movements, tombol `Record Stock In`. | Rendah | Seragamkan menjadi `Stock Movements`. |
-| F-14 | Tombol `Remove` pada satu-satunya baris permintaan tidak melakukan apa pun dan tanpa penjelasan. | Rendah | Sembunyikan atau nonaktifkan `Remove` bila hanya ada satu baris. |
-| F-15 | Daftar permintaan belum bisa difilter per status, dan detail permintaan tidak menampilkan stok saat ini. Admin harus mencari permintaan Pending dan mengecek stok di halaman lain. | Sedang | Tambahkan tab filter `Pending / Approved / Rejected / All` (default Pending) dan kolom stok tersedia di tabel barang pada detail permintaan. |
-| F-16 | Tombol submit tidak berubah saat form dikirim, sehingga pengguna bisa mengklik dua kali. | Rendah | Nonaktifkan tombol dan ubah teksnya (`Saving…`) saat submit. |
-| F-17 | Halaman detail tidak punya breadcrumb atau link kembali ke daftar. | Rendah | Tambahkan breadcrumb kecil di atas judul (`Items / eligendi fugit ullam`). |
-| F-18 | `My Recent Requests` diurutkan hanya berdasarkan `requested_at`, sehingga permintaan dengan waktu sama bisa tampil acak. | Rendah | Tambahkan urutan kedua berdasarkan `id` menurun. |
-| F-19 | Employee tidak mendapat notifikasi saat permintaannya disetujui atau ditolak; status hanya diketahui dengan membuka aplikasi. | Sedang | Kirim notifikasi ke pemohon saat status berubah, berisi status dan alasan penolakan. |
-
-![Temuan pagination](uiux/screenshots/26-temuan-pagination.png)
-
-*Gambar 29. Temuan F-01: pagination tampil rusak di bawah tabel barang.*
+| ID | Temuan | Severity | Rekomendasi | Status |
+|---|---|---|---|---|
+| F-01 | Pagination memakai view bawaan Laravel (Tailwind) sehingga tampil rusak di Bootstrap: link tanpa gaya dan ikon panah raksasa. Terjadi di semua daftar dengan lebih dari 15 data. | Kritis | Panggil `Paginator::useBootstrapFive()` di `AppServiceProvider::boot()`. Sudah diterapkan, dengan warna brand. | Selesai (v1.1) |
+| F-02 | Di bawah lebar 992px sidebar hilang tanpa menu pengganti, sehingga pengguna tidak bisa berpindah halaman. | Tinggi | Tambahkan tombol menu di topbar yang membuka sidebar sebagai Bootstrap offcanvas. Sudah diterapkan dengan `offcanvas-lg` (Bagian 10). | Selesai (v1.1) |
+| F-03 | Di layar kecil, header halaman dan tabel melebar melewati layar; tombol aksi terpotong. | Sedang | Buat header bertumpuk (`flex-wrap`), pastikan tabel memakai scroll horizontal di dalam kartu. | Selesai (v1.1) |
+| F-04 | Employee tidak melihat stok tersedia saat memilih barang, sehingga baru tahu stok kurang setelah ditolak. | Sedang | Tampilkan stok dan satuan di opsi (`Pulpen — 42 pcs`) atau di samping field Qty; beri peringatan bila Qty melebihi stok. | Terbuka |
+| F-05 | Angka `Pending requests` berwarna kuning `#ffc107` di atas putih (kontras 1,63). | Sedang | Gunakan `text-warning-emphasis` (`#664d03`) atau badge kuning dengan teks gelap. | Terbuka |
+| F-06 | Label grup menu `#adb5bd` kontrasnya 2,07. | Sedang | Gunakan `#6c757d`. | Terbuka |
+| F-07 | Teks putih di tombol primary dan link hijau kontrasnya 4,41, sedikit di bawah 4,5. | Rendah | Jadikan `--brand-700` (`#1b7423`) warna dasar tombol dan link, atau tebalkan teks tombol. | Terbuka |
+| F-08 | Approve, Reject, dan Delete memakai dialog `confirm()` bawaan browser. Reject meminta konfirmasi dua kali (panel dan dialog). | Rendah | Ganti dengan modal Bootstrap yang menampilkan ringkasan permintaan. Untuk Reject, panel alasan sudah cukup sebagai konfirmasi. | Terbuka |
+| F-09 | Pesan validasi memakai nama kolom teknis (`category id`, `unit of measure id`). | Rendah | Definisikan `attributes()` atau `messages()` di Form Request. | Terbuka |
+| F-10 | Error validasi tampil dua kali: ringkasan di atas dan di bawah setiap field. | Rendah | Pertahankan pesan per field; ringkasan cukup satu kalimat, misalnya "Please fix 5 fields below.". | Terbuka |
+| F-11 | Checkbox tercentang dan ring fokus berwarna biru Bootstrap, bukan hijau brand. | Rendah | Setel `--bs-focus-ring-color` dan warna `.form-check-input:checked` di `app.css`. | Terbuka |
+| F-12 | Grafik `Stock In/Out` tidak menampilkan pesan apa pun bila tidak ada data 30 hari terakhir; area grafik kosong. | Rendah | Tampilkan `No stock movements in the last 30 days.` | Terbuka |
+| F-13 | Penamaan stok tidak seragam: menu `Stock Adjustments`, data Stock Movements, tombol `Record Stock In`. | Rendah | Seragamkan menjadi `Stock Movements`. | Terbuka |
+| F-14 | Tombol `Remove` pada satu-satunya baris permintaan tidak melakukan apa pun dan tanpa penjelasan. | Rendah | Sembunyikan atau nonaktifkan `Remove` bila hanya ada satu baris. | Terbuka |
+| F-15 | Daftar permintaan belum bisa difilter per status, dan detail permintaan tidak menampilkan stok saat ini. Admin harus mencari permintaan Pending dan mengecek stok di halaman lain. | Sedang | Tambahkan tab filter `Pending / Approved / Rejected / All` (default Pending) dan kolom stok tersedia di tabel barang pada detail permintaan. | Terbuka |
+| F-16 | Tombol submit tidak berubah saat form dikirim, sehingga pengguna bisa mengklik dua kali. | Rendah | Nonaktifkan tombol dan ubah teksnya (`Saving…`) saat submit. | Terbuka |
+| F-17 | Halaman detail tidak punya breadcrumb atau link kembali ke daftar. | Rendah | Tambahkan breadcrumb kecil di atas judul (`Items / eligendi fugit ullam`). | Terbuka |
+| F-18 | `My Recent Requests` diurutkan hanya berdasarkan `requested_at`, sehingga permintaan dengan waktu sama bisa tampil acak. | Rendah | Tambahkan urutan kedua berdasarkan `id` menurun. | Terbuka |
+| F-19 | Employee tidak mendapat notifikasi saat permintaannya disetujui atau ditolak; status hanya diketahui dengan membuka aplikasi. | Sedang | Kirim notifikasi ke pemohon saat status berubah, berisi status dan alasan penolakan. | Terbuka |
 
 ### 13.3 Prioritas perbaikan
 
 | Tahap | Temuan | Alasan |
 |---|---|---|
-| Segera | F-01 | Merusak tampilan semua halaman daftar; perbaikan hanya satu baris kode |
-| Rilis berikutnya | F-02, F-04, F-05, F-06, F-15, F-19 | Berdampak langsung pada tugas harian dan aksesibilitas |
-| Backlog | F-03, F-07 sampai F-14, F-16 sampai F-18 | Penyempurnaan konsistensi dan kenyamanan |
+| Selesai di v1.1 | F-01, F-02, F-03 | Pagination diperbaiki; layout responsif untuk mobile, tablet, dan TV |
+| Rilis berikutnya | F-04, F-05, F-06, F-15, F-19 | Berdampak langsung pada tugas harian dan aksesibilitas |
+| Backlog | F-07 sampai F-14, F-16 sampai F-18 | Penyempurnaan konsistensi dan kenyamanan |
 
 ## 14. Rencana Uji Kegunaan
 
@@ -777,11 +810,11 @@ Checklist sebelum layar dianggap selesai:
 3. Warna status mengikuti pemetaan di Bagian 6.5.
 4. Kontras teks lulus WCAG AA (Bagian 11.1).
 5. Dapat dipakai dengan keyboard saja (Tab, Enter, Esc).
-6. Tampil baik di 1366×768 dan dengan zoom browser 125%.
+6. Tampil baik di 390px (mobile), 768px (tablet), 1366×768 (laptop), dan 1920px (TV).
 
 ## 16. Lampiran: Daftar Aset Gambar
 
-Screenshot asli tersimpan di `docs/uiux/screenshots/` (desktop 1440px, mobile 390px dengan kepadatan 2x). Gambar design system tersimpan di `docs/uiux/design-system/`.
+Screenshot asli tersimpan di `docs/uiux/screenshots/` (desktop 1440px, mobile 390px dengan kepadatan 2x, tablet 768px, TV 1920px). Semua diambil dari versi 1.1. Gambar design system tersimpan di `docs/uiux/design-system/`.
 
 | File | Isi |
 |---|---|
@@ -792,7 +825,7 @@ Screenshot asli tersimpan di `docs/uiux/screenshots/` (desktop 1440px, mobile 39
 | `17-stock-index.png`, `18-stock-create.png` | Pergerakan stok |
 | `19-categories-index.png`, `20-content-blocks-index.png` | Master data dan CMS |
 | `21-users-index.png` sampai `23-roles-edit.png` | Pengguna dan role |
-| `24-items-index-mobile.png`, `25-requests-create-mobile.png` | Tampilan mobile |
-| `26-temuan-pagination.png` | Bukti temuan F-01 |
-| `27-items-index-halaman-penuh.png` | Daftar barang satu halaman penuh tanpa dipotong |
+| `24-items-index-mobile.png`, `25-requests-create-mobile.png`, `27-menu-mobile.png` sampai `29-requests-detail-mobile.png` | Tampilan mobile |
+| `30-items-index-tablet.png`, `31-dashboard-tablet.png` | Tampilan tablet |
+| `32-dashboard-tv.png`, `33-items-index-tv.png` | Tampilan TV |
 | `palette.png`, `typography.png`, `components.png` | Design system |
