@@ -91,3 +91,16 @@ it('shows the Inventory brand without BIIE on the guest pages', function () {
     $this->get(route('login'))->assertSuccessful()->assertSee('Inventory')->assertDontSee('BIIE');
     $this->get(route('register'))->assertSuccessful()->assertSee('Inventory')->assertDontSee('BIIE');
 });
+
+it('renders list pagination with Bootstrap markup', function () {
+    $admin = User::factory()->create(['department_id' => Department::query()->firstOrFail()->id]);
+    $admin->assignRole('admin');
+    Item::factory(16)->create();
+
+    $this->actingAs($admin)
+        ->get(route('admin.items.index'))
+        ->assertSuccessful()
+        ->assertSee('class="pagination', false)
+        ->assertSee('page-link', false)
+        ->assertDontSee('relative inline-flex', false);
+});

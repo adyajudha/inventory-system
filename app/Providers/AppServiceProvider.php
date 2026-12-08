@@ -4,6 +4,7 @@ namespace App\Providers;
 
 use App\Models\ItemRequest;
 use App\Observers\ItemRequestObserver;
+use Illuminate\Pagination\Paginator;
 use Illuminate\Support\Facades\Gate;
 use Illuminate\Support\ServiceProvider;
 
@@ -23,6 +24,8 @@ class AppServiceProvider extends ServiceProvider
     public function boot(): void
     {
         ItemRequest::observe(ItemRequestObserver::class);
+
+        Paginator::useBootstrapFive();
 
         Gate::before(fn ($user) => $user->hasRole('super_admin') ? true : null);
     }
