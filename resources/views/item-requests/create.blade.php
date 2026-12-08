@@ -10,15 +10,13 @@
             <div id="request-lines" data-request-lines class="mt-2 d-flex flex-column gap-2">
                 <div data-request-line class="request-line d-flex flex-wrap flex-sm-nowrap align-items-start gap-2">
                     <div class="request-line-item flex-grow-1">
-                        <x-select name="lines[0][item_id]" required>
-                            <option value="">Select an item</option>
-                            @foreach ($items as $item)
-                                <option value="{{ $item->id }}">{{ $item->name }}</option>
-                            @endforeach
+                        <x-select data-line-item name="lines[0][item_id]" required>
+                            @include('item-requests._item-options')
                         </x-select>
+                        <p data-stock-warning class="mt-1 mb-0 small text-warning-emphasis d-none" role="status"></p>
                     </div>
                     <div class="request-line-qty">
-                        <x-text-input type="number" name="lines[0][quantity]" min="1" placeholder="Qty" required />
+                        <x-text-input data-line-quantity type="number" name="lines[0][quantity]" min="1" placeholder="Qty" required />
                     </div>
                     <button type="button" data-remove-line class="btn btn-link btn-sm text-danger mt-1 text-decoration-none">Remove</button>
                 </div>
@@ -27,15 +25,13 @@
             <template id="request-lines-template">
                 <div data-request-line class="request-line d-flex flex-wrap flex-sm-nowrap align-items-start gap-2 pt-2">
                     <div class="request-line-item flex-grow-1">
-                        <x-select data-line-index name="lines[__INDEX__][item_id]" required>
-                            <option value="">Select an item</option>
-                            @foreach ($items as $item)
-                                <option value="{{ $item->id }}">{{ $item->name }}</option>
-                            @endforeach
+                        <x-select data-line-index data-line-item name="lines[__INDEX__][item_id]" required>
+                            @include('item-requests._item-options')
                         </x-select>
+                        <p data-stock-warning class="mt-1 mb-0 small text-warning-emphasis d-none" role="status"></p>
                     </div>
                     <div class="request-line-qty">
-                        <x-text-input data-line-index type="number" name="lines[__INDEX__][quantity]" min="1" placeholder="Qty" required />
+                        <x-text-input data-line-index data-line-quantity type="number" name="lines[__INDEX__][quantity]" min="1" placeholder="Qty" required />
                     </div>
                     <button type="button" data-remove-line class="btn btn-link btn-sm text-danger mt-1 text-decoration-none">Remove</button>
                 </div>

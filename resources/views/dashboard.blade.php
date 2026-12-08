@@ -24,7 +24,7 @@
             <div class="col-12 col-sm-4">
                 <div class="border rounded-3 bg-white p-4 h-100">
                     <p class="small text-secondary mb-0">{{ $stats['pendingRequestsLabel'] }}</p>
-                    <p class="mt-1 mb-0 fs-3 fw-semibold {{ $stats['pendingRequestsCount'] > 0 ? 'text-warning' : 'text-success' }}">
+                    <p class="mt-1 mb-0 fs-3 fw-semibold {{ $stats['pendingRequestsCount'] > 0 ? 'text-warning-emphasis' : 'text-success' }}">
                         {{ $stats['pendingRequestsCount'] }}
                     </p>
                 </div>

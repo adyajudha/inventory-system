@@ -38,7 +38,7 @@ class ItemRequestController extends Controller
         $this->authorize('create', ItemRequest::class);
 
         return view('item-requests.create', [
-            'items' => Item::query()->where('is_active', true)->orderBy('name')->get(),
+            'items' => Item::query()->with('unitOfMeasure')->where('is_active', true)->orderBy('name')->get(),
         ]);
     }
 
