@@ -1,6 +1,11 @@
 # Dokumen Desain — Aplikasi Inventaris (Inventory)
 
-7 Desember 2026 · (nama penyusun) · Dokumen terkait: `docs/urs.md`
+Versi 1.1 · 8 Desember 2026 · (nama penyusun) · Dokumen terkait: `docs/urs.md`, `docs/uiux.md`
+
+| Versi | Tanggal | Perubahan |
+| --- | --- | --- |
+| 1.0 | 7 Desember 2026 | Versi pertama |
+| 1.1 | 8 Desember 2026 | Menyesuaikan desain dengan perbaikan temuan UI/UX F-01 sampai F-19 (`docs/uiux.md` Bagian 13): tab status dan stok saat ini untuk approver, notifikasi keputusan ke pemohon, modal konfirmasi, validasi dengan nama field yang mudah dipahami, breadcrumb, dan menu `Stock Movements`. Bagian 2, 3, 5, 6, 7, 9, 11, dan 12 diperbarui; Bagian 13 ditambahkan. |
 
 ## 1. Tujuan Proyek
 
@@ -53,13 +58,13 @@ Prioritas: **P1** wajib ada di v1.0, **P2** penting di v1.0, **P3** pengembangan
 | 6 | Master Data | Cegah hapus data yang masih dipakai | P1 | FR-11 |
 | 7 | Master Data | Cari, urutkan, dan paginasi daftar | P2 | FR-12 |
 | 8 | Permintaan | Ajukan permintaan multi-barang | P1 | FR-13, FR-14, FR-15 |
-| 9 | Persetujuan | Setujui (kurangi stok) atau tolak dengan catatan | P1 | FR-16 s.d. FR-19 |
+| 9 | Persetujuan | Antrean per status (default Pending), stok saat ini di detail, setujui (kurangi stok) dengan modal ringkasan atau tolak dengan catatan | P1 | FR-16 s.d. FR-19 |
 | 10 | Pergerakan Stok | Catat barang masuk, riwayat, filter In/Out | P1 | FR-20, FR-21 |
 | 11 | Stok Rendah | Penanda, jumlah, dan filter stok rendah | P1 | FR-22 |
 | 12 | Dashboard | Statistik, grafik 30 hari, pemakaian per departemen | P2 | FR-23, FR-24 |
-| 13 | Notifikasi | Notifikasi permintaan baru ke approver, tandai dibaca | P2 | FR-25, FR-26 |
+| 13 | Notifikasi | Notifikasi permintaan baru ke approver, notifikasi keputusan ke pemohon, tandai dibaca | P2 | FR-25, FR-26; notifikasi ke pemohon mendukung US-02 (tambahan, lihat Bagian 13) |
 | 14 | Konten | Blok teks pengumuman di dashboard dan halaman permintaan | P2 | FR-27 |
-| 15 | Notifikasi | Notifikasi email ke approver dan pemohon | P3 | Di luar URS v1.0 |
+| 15 | Notifikasi | Notifikasi lewat email (saat ini hanya di aplikasi) | P3 | Di luar URS v1.0 |
 | 16 | Autentikasi | Reset password dan penguncian login | P3 | Di luar URS v1.0 |
 | 17 | Stok | Stock opname dan penyesuaian stok | P3 | Di luar URS v1.0 |
 | 18 | Laporan | Unduh laporan stok dan pemakaian (Excel/PDF) | P3 | Di luar URS v1.0 |
@@ -86,7 +91,7 @@ flowchart TD
     K --> Z([Selesai])
 
     E -- Admin --> L{Aksi?}
-    L -- Proses permintaan --> M[Buka permintaan Pending]
+    L -- Proses permintaan --> M[Buka tab Pending, lihat stok saat ini]
     M --> N{Disetujui?}
     N -- Tolak --> O[/Isi catatan penolakan/]
     O --> P[(Status Rejected)]
@@ -97,8 +102,9 @@ flowchart TD
     L -- Barang masuk --> T[/Input barang, jumlah, tanggal/]
     T --> U[(Tambah stok, catat pergerakan In)]
     L -- Master data --> V[Kelola barang, kategori, satuan, departemen]
-    P --> Z
-    S --> Z
+    P --> W[Kirim notifikasi keputusan ke pemohon]
+    S --> W
+    W --> Z
     U --> Z
     V --> Z
 ```
@@ -183,8 +189,8 @@ Format: *Sebagai [peran], saya ingin [tindakan], agar [manfaat].*
 | Tahap | Yang dilakukan user | Touchpoint di aplikasi | Perasaan / kendala | Peluang perbaikan |
 | --- | --- | --- | --- | --- |
 | 1. Mulai | Login, melihat dashboard | Dashboard: permintaan terakhir saya | Ingin tahu permintaan sebelumnya | Tampilkan status terakhir di paling atas |
-| 2. Mengajukan | Membuka form, memilih barang dan jumlah | Halaman Item Requests → Create | Tidak tahu stok tersedia | Tampilkan sisa stok di pilihan barang |
-| 3. Menunggu | Menunggu keputusan | Daftar permintaan saya | Tidak ada kabar | Notifikasi ke pemohon saat diputuskan |
+| 2. Mengajukan | Membuka form, memilih barang dan jumlah | Halaman Item Requests → Create | Tidak tahu stok tersedia | Diterapkan: sisa stok dan satuan di pilihan barang, peringatan bila jumlah melebihi stok |
+| 3. Menunggu | Menunggu keputusan | Daftar permintaan saya | Tidak ada kabar | Diterapkan: notifikasi ke pemohon saat diputuskan, termasuk alasan penolakan |
 | 4. Diputuskan | Admin menyetujui atau menolak | Detail permintaan | Lega jika disetujui; bingung jika ditolak | Catatan penolakan yang jelas (sudah wajib) |
 | 5. Mengambil | Mengambil barang di gudang | Di luar aplikasi | Perlu bukti persetujuan | Cetak bukti permintaan |
 
@@ -222,8 +228,10 @@ Validasi: minimal satu baris, barang harus aktif, jumlah minimal 1, dan barang t
 ```mermaid
 flowchart TD
     subgraph AD["Admin"]
-        C1((●)) --> C2[Buka notifikasi atau daftar permintaan]
+        C1((●)) --> C2[Buka notifikasi atau tab Pending]
+        C2b[Periksa kolom In stock di detail]
         C3{Setujui?}
+        C3b[Konfirmasi di modal ringkasan]
         C4[Isi catatan penolakan]
         C9((◉))
     end
@@ -235,14 +243,15 @@ flowchart TD
         D5[Status Approved]
         D6[Status Rejected dengan catatan]
         D7[Tampilkan pesan error, tidak ada perubahan]
+        D8[Kirim notifikasi keputusan ke pemohon]
     end
-    C2 --> C3
-    C3 -- Ya --> D1 --> D2
+    C2 --> C2b --> C3
+    C3 -- Ya --> C3b --> D1 --> D2
     D2 -- Tidak --> D7
     D2 -- Ya --> D3
     D3 -- Tidak --> D7
-    D3 -- Ya --> D4 --> D5 --> C9
-    C3 -- Tidak --> C4 --> D6 --> C9
+    D3 -- Ya --> D4 --> D5 --> D8 --> C9
+    C3 -- Tidak --> C4 --> D6 --> D8
     D7 --> C9
 ```
 
@@ -262,6 +271,8 @@ sequenceDiagram
     participant DB as Database (MySQL)
 
     Ad->>UI: Klik Approve
+    UI-->>Ad: Modal konfirmasi berisi ringkasan barang dan jumlah
+    Ad->>UI: Klik Approve di modal (tombol menjadi "Saving…")
     UI->>C: POST /admin/item-requests/{id}/approve
     C->>C: Cek permission Approve:ItemRequest
     alt Tidak punya akses
@@ -284,13 +295,14 @@ sequenceDiagram
                 A->>DB: INSERT stock_movements (type = out)
                 A->>DB: UPDATE item_requests SET status = approved
                 A->>DB: COMMIT
+                C->>DB: INSERT notifications (ItemRequestDecided untuk pemohon)
                 C-->>UI: Pesan "Request approved"
             end
         end
     end
 ```
 
-Penguncian baris (`FOR UPDATE`) mencegah dua persetujuan bersamaan mengurangi stok dua kali.
+Penguncian baris (`FOR UPDATE`) mencegah dua persetujuan bersamaan mengurangi stok dua kali. Notifikasi ke pemohon dikirim dari controller setelah keputusan berhasil, tidak dari observer, karena penolakan memakai `UPDATE` bersyarat yang tidak memicu event model. Notifikasi tidak dikirim bila approver memutuskan permintaannya sendiri.
 
 ### 7b. Mencatat barang masuk
 
@@ -353,7 +365,7 @@ flowchart LR
     P0(("0<br/>Sistem<br/>Inventory"))
 
     EM -- "data registrasi, permintaan barang" --> P0
-    P0 -- "status permintaan, daftar barang aktif" --> EM
+    P0 -- "status permintaan, notifikasi keputusan, daftar barang aktif dan stoknya" --> EM
     AD -- "master data, keputusan permintaan, barang masuk, konten" --> P0
     P0 -- "notifikasi permintaan, stok, riwayat, ringkasan dashboard" --> AD
     SA -- "permission role, role user" --> P0
@@ -394,7 +406,10 @@ flowchart TB
     P3 -- "permintaan baru" --> P6
     D1 -- "daftar approver" --> P6
     P6 --> D5
-    D5 -- "notifikasi" --> AD
+    D5 -- "notifikasi permintaan baru" --> AD
+    P4 -- "keputusan" --> P6
+    D5 -- "notifikasi keputusan" --> EM
+    D2 -- "stok saat ini" --> P4
     AD -- "keputusan" --> P4
     D3 -- "baris permintaan" --> P4
     P4 -- "status baru" --> D3
@@ -623,6 +638,19 @@ classDiagram
         +via() array
         +toDatabase() array
     }
+    class ItemRequestDecided {
+        <<notification>>
+        +via() array
+        +toDatabase() array
+    }
+    class ItemRequestController {
+        +index() View
+        +show(ItemRequest r) View
+        +approve(ItemRequest r, ApproveItemRequestAction a) RedirectResponse
+        +reject(RejectItemRequestRequest q, ItemRequest r) RedirectResponse
+        -approvalSummary(ItemRequest r) string
+        -notifyRequester(ItemRequest r) void
+    }
     class ItemRequestPolicy {
         +viewAny(User u) bool
         +view(User u, ItemRequest r) bool
@@ -644,10 +672,16 @@ classDiagram
     ApproveItemRequestAction ..> StockMovement : membuat
     ApproveItemRequestAction ..> Item : mengurangi stok
     ItemRequestObserver ..> NewItemRequestSubmitted : mengirim
+    ItemRequestController ..> ApproveItemRequestAction : memakai
+    ItemRequestController ..> ItemRequestDecided : mengirim ke pemohon
     ItemRequestPolicy ..> ItemRequest : mengotorisasi
 ```
 
 Simbol relasi: `*--` komposisi (baris tidak bisa berdiri tanpa permintaan), `o--` agregasi, `-->` asosiasi, `..>` dependensi.
+
+`ItemRequestController::index()` menerima parameter `status` (`all`, `pending`, `approved`, `rejected`). Defaultnya `pending` bagi user yang punya `Approve:ItemRequest` dan `all` bagi yang lain; nilai lain kembali ke default. Jumlah per status dihitung dengan cakupan yang sama dengan daftar (Employee hanya miliknya, FR-15).
+
+Setiap Form Request mendefinisikan `attributes()` dan `messages()` agar pesan validasi memakai nama field yang dipahami pengguna (`Please select a category.`), bukan nama kolom database.
 
 Setiap entitas punya Policy di `app/Policies` dengan permission berformat `{Ability}:{Entity}` (misalnya `Update:Item`, `Approve:ItemRequest`). Super Admin melewati semua pengecekan lewat `Gate::before`.
 
@@ -670,13 +704,14 @@ flowchart TB
         S2["«component»<br/>Otorisasi<br/>Policies + spatie/laravel-permission"]
         S3["«component»<br/>Validasi<br/>Form Requests"]
         S4["«component»<br/>Logika Stok<br/>ApproveItemRequestAction"]
-        S5["«component»<br/>Notifikasi<br/>Observer + Database Notification"]
-        S6["«component»<br/>Blade Components<br/>layout, tabel, form, chart"]
+        S5["«component»<br/>Notifikasi<br/>Observer + Controller + Database Notification"]
+        S6["«component»<br/>Blade Components<br/>layout, header + breadcrumb, modal, form, chart"]
         S1 --> S2
         S1 --> S3
         S1 --> S4
         S1 --> S6
         S4 --> S5
+        S1 --> S5
     end
 
     subgraph DATA["Penyimpanan"]
@@ -692,11 +727,34 @@ flowchart TB
 | Komponen | Teknologi | Tanggung jawab |
 | --- | --- | --- |
 | Halaman Blade | Blade + Bootstrap 5 | Tampilan semua halaman, render di server |
-| Script & Style | JavaScript dan CSS statis di `public/` | Interaksi kecil (tambah baris permintaan, grafik), gaya tampilan |
+| Script & Style | JavaScript dan CSS statis di `public/` | Interaksi kecil: tambah/hapus baris permintaan (`Remove` tersembunyi bila satu baris), peringatan stok, modal konfirmasi untuk form ber-`data-confirm`, tombol submit `Saving…`. Gaya tampilan dengan warna primary `#1b7423` (kontras 5,88). Tanpa JavaScript form tetap bekerja. |
 | Web Controllers | Laravel Controller | CRUD, alur permintaan, dashboard |
 | Otorisasi | Policy + spatie/laravel-permission | Cek hak akses setiap aksi di server |
-| Validasi | Form Request | Validasi input dan pesan error |
+| Validasi | Form Request | Validasi input; `attributes()` dan `messages()` untuk pesan yang mudah dipahami |
 | Logika Stok | Action class + transaksi database | Persetujuan, pengurangan stok, pencatatan pergerakan |
-| Notifikasi | Model Observer + Laravel Notification (channel database) | Notifikasi permintaan baru ke approver |
-| Blade Components | Komponen di `resources/views/components` | Elemen UI yang dipakai ulang |
+| Notifikasi | Model Observer, controller, Laravel Notification (channel database) | `NewItemRequestSubmitted` ke approver (observer); `ItemRequestDecided` ke pemohon setelah approve atau reject (controller) |
+| Blade Components | Komponen di `resources/views/components` | Elemen UI yang dipakai ulang, termasuk `page-header` dengan breadcrumb dan `confirm-modal` |
 | MySQL | MySQL 8 | Semua data aplikasi |
+
+## 13. Penyesuaian dari Temuan UI/UX
+
+Evaluasi di `docs/uiux.md` menghasilkan 19 temuan; semuanya sudah diperbaiki dan diuji otomatis. Tabel ini memetakan perubahan desain ke URS.
+
+| Temuan | Perubahan | URS |
+| --- | --- | --- |
+| F-01 | Pagination memakai view Bootstrap 5 | FR-12 |
+| F-02, F-03 | Sidebar `offcanvas-lg` dan layout responsif untuk mobile, tablet, TV | NFR-13 (melampaui batas minimum 1366×768) |
+| F-04 | Stok dan satuan di pilihan barang, peringatan bila jumlah melebihi stok; permintaan tetap boleh dikirim | FR-13, FR-17 |
+| F-05, F-06, F-07, F-11 | Warna dengan kontras minimal 4,5:1 (WCAG 2.1 AA); primary `#1b7423`; ring fokus dan checkbox hijau brand | Tidak ada FR khusus; kualitas antarmuka |
+| F-08 | Modal konfirmasi untuk Delete dan Approve; Reject dikonfirmasi lewat panel alasan | FR-11, FR-16, FR-18 |
+| F-09, F-10 | Nama field yang mudah dipahami di pesan validasi; ringkasan error satu kalimat | FR-13, NFR-14 |
+| F-12 | Pesan saat grafik kosong | FR-23 |
+| F-13 | Menu dan judul `Stock Movements`, sesuai istilah "pergerakan stok" | FR-20, FR-21 |
+| F-14 | `Remove` tersembunyi bila hanya ada satu baris | FR-13 |
+| F-15 | Tab status (default Pending bagi approver) dan kolom stok saat ini di detail | FR-15, FR-16, FR-17 |
+| F-16 | Tombol submit nonaktif dan bertuliskan `Saving…` saat form dikirim | FR-19 (mengurangi kiriman ganda) |
+| F-17 | Breadcrumb di halaman detail, create, dan edit | FR-12 |
+| F-18 | `My Recent Requests` diurutkan `requested_at`, lalu `id` menurun | FR-24 |
+| F-19 | Notifikasi keputusan ke pemohon | Tambahan di luar FR-25 (yang hanya mewajibkan notifikasi ke approver); mendukung US-02 |
+
+Bahasa antarmuka tetap Inggris (NFR-14). Pengujian ada di `tests/Feature/ItemRequestQueueTest.php`, `tests/Feature/UiUsabilityFixesTest.php`, dan `tests/Feature/UiBacklogFixesTest.php`.

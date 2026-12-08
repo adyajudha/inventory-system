@@ -5,7 +5,7 @@
 | Atribut | Keterangan |
 |---|---|
 | Nomor dokumen | UIUX-INV-001 |
-| Versi | 1.3 |
+| Versi | 1.4 |
 | Tanggal | 8 Desember 2026 |
 | Penyusun | (nama penyusun) |
 | Status | Draft untuk review |
@@ -20,6 +20,7 @@
 | 1.1 | 8 Desember 2026 | Perbaikan F-01 (pagination), F-02 dan F-03 (layout responsif untuk mobile, tablet, dan TV). Screenshot diambil ulang dari versi terbaru dan screenshot yang tidak lagi sesuai dihapus; screenshot mobile versi 1.0 diganti karena dirender pada lebar sekitar 500px lalu terpotong menjadi 390px. Bagian 6.3, 10, 12, dan 13 diperbarui. | (nama penyusun) |
 | 1.2 | 8 Desember 2026 | Perbaikan F-04 (stok dan satuan tampil di form permintaan, plus peringatan bila Qty melebihi stok), F-05 (warna angka pending), dan F-06 (warna label grup menu). Semua screenshot dan gambar design system diambil ulang. Bagian 3.3, 7.2, 7.7, 11.1, 12, dan 13 diperbarui. | (nama penyusun) |
 | 1.3 | 8 Desember 2026 | Perbaikan F-15 (tab filter status di daftar permintaan dengan default Pending untuk Admin, plus kolom stok dan peringatan stok kurang di detail permintaan) dan F-19 (notifikasi ke pemohon saat permintaan disetujui atau ditolak). Screenshot daftar dan detail permintaan diambil ulang; dua screenshot baru. Bagian 1.3, 3.3, 5.3, 7.2, 7.6, 7.8, 12, 13, dan 16 diperbarui. | (nama penyusun) |
+| 1.4 | 8 Desember 2026 | Perbaikan semua temuan tersisa: F-07 (warna primary `#1b7423`), F-08 (modal konfirmasi), F-09 (nama field yang mudah dipahami di pesan validasi), F-10 (ringkasan error satu kalimat), F-11 (checkbox dan ring fokus hijau), F-12 (pesan grafik kosong), F-13 (menu `Stock Movements`), F-14 (`Remove` disembunyikan bila hanya satu baris), F-16 (tombol `Saving…` saat submit), F-17 (breadcrumb), dan F-18 (urutan `My Recent Requests`). Semua screenshot dan gambar design system diambil ulang; dua screenshot modal ditambahkan. Bagian 4, 5, 6, 7, 8, 9, 11, 12, 13, dan 16 diperbarui. | (nama penyusun) |
 
 ## 1. Pendahuluan
 
@@ -173,7 +174,7 @@ flowchart LR
     MD --> Dept[Departments]
     MD --> Uom[Units of Measure]
     Items --> ItemCRUD[Daftar, Tambah, Detail, Edit]
-    Stock --> SM[Stock Adjustments: daftar]
+    Stock --> SM[Stock Movements: daftar]
     SM --> SMNew[Record Stock In]
     SM --> SMShow[Detail pergerakan]
     CMS --> CB[Content Blocks]
@@ -190,7 +191,7 @@ Menu sidebar dibentuk dari permission. Grup yang semua isinya tidak boleh diakse
 | — | Dashboard | Ya | Ya | Ya |
 | Inventory Requests | Item Requests | Ya | Ya | Ya (milik sendiri) |
 | Master Data | Items, Categories, Departments, Units of Measure | Ya | Ya | Tidak |
-| Stock | Stock Adjustments | Ya | Ya | Tidak |
+| Stock | Stock Movements | Ya | Ya | Tidak |
 | CMS | Content Blocks | Ya | Ya | Tidak |
 | User Management | Users | Ya | Ya | Tidak |
 | User Management | Roles | Ya | Tidak | Tidak |
@@ -243,7 +244,7 @@ flowchart TD
 flowchart TD
     A[Notifikasi atau tab Pending di Item Requests] --> B[Detail permintaan Pending, cek kolom In stock]
     B --> C{Keputusan}
-    C -- Approve --> D[Konfirmasi Approve this request]
+    C -- Approve --> D[Modal Approve request: ringkasan barang dan jumlah]
     D --> E{Stok cukup dan masih Pending?}
     E -- Ya --> F[Status Approved, stok berkurang, flash sukses]
     E -- Tidak --> G[Flash error: stok kurang atau sudah diputuskan]
@@ -258,7 +259,7 @@ flowchart TD
 
 ```mermaid
 flowchart TD
-    A[Stock Adjustments] --> B[Record Stock In]
+    A[Stock Movements] --> B[Record Stock In]
     B --> C[Pilih Item, isi Quantity, Date received, Note]
     C --> D{Valid?}
     D -- Tidak --> E[Pesan error di bawah field] --> C
@@ -271,9 +272,9 @@ flowchart TD
 ```mermaid
 flowchart TD
     A[Detail data] --> B[Klik Delete]
-    B --> C[Konfirmasi browser]
-    C -- Batal --> A
-    C -- OK --> D{Masih dipakai data lain?}
+    B --> C[Modal Delete: This cannot be undone]
+    C -- Cancel --> A
+    C -- Delete --> D{Masih dipakai data lain?}
     D -- Ya --> E[Flash error, data tidak dihapus]
     D -- Tidak --> F[Data terhapus, kembali ke daftar dengan flash sukses]
 ```
@@ -290,10 +291,10 @@ Seluruh token visual didefinisikan di `public/css/app.css` di atas Bootstrap 5.3
 
 | Token | Nilai | Pemakaian |
 |---|---|---|
-| `--brand-600` / `--bs-primary` | `#078c03` | Tombol utama, link, header kolom yang bisa diurutkan |
-| `--brand-700` | `#1b7423` | Hover tombol, teks menu aktif |
+| `--brand-700` / `--bs-primary` | `#1b7423` | Tombol utama, link, header kolom yang bisa diurutkan, pagination aktif, checkbox tercentang, ring fokus (v1.4; sebelumnya `--brand-600`) |
+| `--brand-800` | `#285942` | Hover dan active tombol serta link, logo dan brand mark |
+| `--brand-600` | `#078c03` | Aksen di logo saja; tidak dipakai untuk teks karena kontrasnya 4,41 |
 | `--brand-50` | `#f0f7ec` | Latar menu aktif, notifikasi belum dibaca |
-| `--brand-800` | `#285942` | Logo dan brand mark |
 | Success `#198754` | Bootstrap | Approved, Active, In, stok aman |
 | Danger `#dc3545` | Bootstrap | Rejected, Out, stok rendah, Delete, error |
 | Warning `#ffc107` | Bootstrap | Pending, banner stok rendah, filter Low stock aktif |
@@ -342,15 +343,16 @@ Aturan pemakaian:
 | Button | `components/button.blade.php` | primary, secondary (outline), danger | Satu tombol primary per area aksi. Danger hanya untuk Delete dan Reject. |
 | Link button | `components/link-button.blade.php` | primary, secondary | Navigasi yang tampil seperti tombol, misalnya `+ New Item` dan `Cancel`. |
 | Badge | `components/badge.blade.php` | success, danger, warning, gray | Status dan angka stok. Selalu berisi teks. |
-| Flash messages | `components/flash-messages.blade.php` | success, warning, error, daftar error validasi | Ditampilkan otomatis di atas konten. Bisa ditutup. |
-| Page header | `components/page-header.blade.php` | dengan atau tanpa subtitle dan aksi | Setiap halaman memakai satu header. Aksi diletakkan di kanan. |
+| Flash messages | `components/flash-messages.blade.php` | success, warning, error, ringkasan error validasi | Ditampilkan otomatis di atas konten. Bisa ditutup. Error validasi hanya satu kalimat (`Please fix 3 fields below.`); pesannya tampil di bawah setiap field (v1.4). |
+| Page header | `components/page-header.blade.php` | dengan atau tanpa breadcrumb, subtitle, dan aksi | Setiap halaman memakai satu header. Aksi diletakkan di kanan. Halaman detail, create, dan edit mengisi `breadcrumbs` (label => URL) sehingga muncul jejak kecil di atas judul, misalnya `Items / Desk lamp / Edit` (v1.4). |
+| Modal konfirmasi | `components/confirm-modal.blade.php` + `public/js/app.js` | primary (Approve), danger (Delete) | Satu modal untuk seluruh aplikasi. Form memakai atribut `data-confirm` (isi), `data-confirm-title`, `data-confirm-button`, dan `data-confirm-variant`. Tanpa JavaScript form langsung terkirim (v1.4). |
 | Search form | `components/search-form.blade.php` | — | Mempertahankan filter dan urutan yang sedang aktif. Link `Clear` muncul saat ada kata kunci. |
 | Sort link | `components/sort-link.blade.php` | aktif (dengan ▲ atau ▼), tidak aktif | Kolom yang dipakai harus ada di allow-list `resolveSort()` di controller. |
-| Form controls | `text-input`, `select`, `textarea`, `checkbox`, `input-label`, `input-error` | wajib (tanda `*` merah), opsional | Label selalu di atas field. Error tampil tepat di bawah field. |
+| Form controls | `text-input`, `select`, `textarea`, `checkbox`, `input-label`, `input-error` | wajib (tanda `*` merah), opsional | Label selalu di atas field. Error tampil tepat di bawah field. Ring fokus dan checkbox tercentang berwarna hijau brand (v1.4). Saat form dikirim tombol submit dinonaktifkan dan bertuliskan `Saving…` (v1.4). |
 | Navigasi | `nav-group`, `nav-link`, sidebar `offcanvas-lg` | aktif, normal, hover; tetap (desktop) atau geser (mobile/tablet) | Label grup huruf kapital kecil; item aktif berlatar `brand-50`. Tombol ☰ memiliki `aria-label="Open menu"`. |
 | Pagination | Bootstrap 5 (`Paginator::useBootstrapFive()`) | halaman aktif, normal, nonaktif | Warna hijau brand; teks "Showing x to y of z results" di kiri. |
 | Notifikasi | `components/notifications-dropdown.blade.php` | belum dibaca, sudah dibaca, kosong | Maksimal 10 item; badge merah menunjukkan jumlah belum dibaca (maks. `9+`). |
-| Grafik | `charts/bar-list`, `charts/dual-bars` | — | Grafik CSS sederhana tanpa library JavaScript. |
+| Grafik | `charts/bar-list`, `charts/dual-bars` | berisi data, kosong | Grafik CSS sederhana tanpa library JavaScript. Bila kosong tampil `No stock movements in the last 30 days.` atau `No items issued yet.` (v1.4). |
 | Logo | `brand-logo`, `brand-mark` | lengkap, ikon saja | Logo lengkap di sidebar, topbar mobile, dan halaman login. |
 
 ### 6.5 Pemetaan status
@@ -390,8 +392,8 @@ Aturan pemakaian:
 | Elemen | Spesifikasi |
 |---|---|
 | Kartu statistik | `Total items`, `Low stock items` (merah bila lebih dari 0, hijau bila 0), `Pending requests` (kuning tua `#664d03` bila lebih dari 0) |
-| Grafik kiri | `Stock In/Out (last 30 days)`: batang hijau (In) dan merah (Out) per hari; tooltip berisi tanggal dan jumlah |
-| Grafik kanan | `Quantity Issued by Department`: bar horizontal jumlah barang keluar per departemen |
+| Grafik kiri | `Stock In/Out (last 30 days)`: batang hijau (In) dan merah (Out) per hari; tooltip berisi tanggal dan jumlah. Bila tidak ada pergerakan tampil `No stock movements in the last 30 days.` |
+| Grafik kanan | `Quantity Issued by Department`: bar horizontal jumlah barang keluar per departemen. Bila kosong tampil `No items issued yet.` |
 | Blok konten | Banner dari Content Block `dashboard-banner`, tampil di atas statistik bila diisi |
 
 ![Notifikasi](uiux/screenshots/04-dashboard-notifikasi.png)
@@ -422,7 +424,7 @@ Notifikasi keputusan hanya dikirim bila Approve atau Reject berhasil, dan tidak 
 
 *Gambar 8. Dashboard untuk Employee.*
 
-Employee hanya melihat kartu `My pending requests` dan tabel `My Recent Requests` (5 permintaan terakhir miliknya). Nomor permintaan menjadi link ke detail.
+Employee hanya melihat kartu `My pending requests` dan tabel `My Recent Requests` (5 permintaan terakhir miliknya, terbaru di atas; bila waktunya sama, nomor terbesar di atas). Nomor permintaan menjadi link ke detail.
 
 ### 7.3 Items — daftar
 
@@ -464,7 +466,9 @@ Employee hanya melihat kartu `My pending requests` dan tabel `My Recent Requests
 
 ![Validasi](uiux/screenshots/09-items-validasi-error.png)
 
-*Gambar 12. State error validasi: ringkasan di atas dan pesan di bawah setiap field.*
+*Gambar 12. State error validasi: ringkasan satu kalimat di atas, pesan dengan nama field yang mudah dipahami di bawah setiap field.*
+
+Pesan memakai nama field yang dipahami pengguna, bukan nama kolom database: `Please select a category.`, `Please select a unit of measure.`, `The minimum quantity field is required.` Hal yang sama berlaku di form stok (`Please select an item.`, `date received`), permintaan, penolakan (`Please give a reason for the rejection.`), user, dan registrasi (`Please select a department.`).
 
 ### 7.5 Items — detail
 
@@ -472,13 +476,17 @@ Employee hanya melihat kartu `My pending requests` dan tabel `My Recent Requests
 
 *Gambar 13. Detail barang dengan aksi Edit dan Delete.*
 
-Delete meminta konfirmasi. Bila barang masih dipakai di permintaan atau pergerakan stok, penghapusan ditolak dengan flash error.
+Di atas judul ada breadcrumb `Items / {nama barang}`. Delete membuka modal konfirmasi berwarna merah. Bila barang masih dipakai di permintaan atau pergerakan stok, penghapusan ditolak dengan flash error.
+
+![Modal hapus](uiux/screenshots/37-items-modal-hapus.png)
+
+*Gambar 14. Modal konfirmasi Delete (v1.4). Pola yang sama dipakai di kategori, satuan, departemen, dan blok konten.*
 
 ### 7.6 Item Requests — daftar
 
 ![Daftar permintaan admin](uiux/screenshots/11-requests-index-admin.png)
 
-*Gambar 14. Daftar permintaan untuk Admin, terbuka di tab Pending.*
+*Gambar 15. Daftar permintaan untuk Admin, terbuka di tab Pending.*
 
 | Elemen | Spesifikasi |
 |---|---|
@@ -490,68 +498,73 @@ Delete meminta konfirmasi. Bila barang masih dipakai di permintaan atau pergerak
 
 ![Daftar permintaan employee](uiux/screenshots/12-requests-index-employee.png)
 
-*Gambar 15. Daftar permintaan untuk Employee, terbuka di tab All.*
+*Gambar 16. Daftar permintaan untuk Employee, terbuka di tab All.*
 
 ### 7.7 Item Requests — form permintaan
 
 ![Form permintaan](uiux/screenshots/13-requests-create.png)
 
-*Gambar 16. Form permintaan barang.*
+*Gambar 17. Form permintaan barang.*
 
 ![Peringatan stok](uiux/screenshots/34-requests-peringatan-stok.png)
 
-*Gambar 17. Peringatan stok: baris pertama meminta lebih dari stok, baris kedua barang yang stoknya habis, baris ketiga normal.*
+*Gambar 18. Peringatan stok: baris pertama meminta lebih dari stok, baris kedua barang yang stoknya habis, baris ketiga normal.*
 
 | Elemen | Spesifikasi |
 |---|---|
 | Baris barang | Select barang (hanya barang aktif) dan Qty (minimal 1); minimal satu baris. Setiap pilihan menampilkan stok dan satuan, misalnya `Copy paper — 42 box available`. |
 | Peringatan stok | Bila Qty melebihi stok muncul teks kuning tua di bawah barang: `Only 32 box in stock. The request may be rejected.` atau `This item is out of stock.` Permintaan tetap bisa dikirim; stok dicek ulang saat disetujui. |
 | `+ Add item` | Menambah baris baru di bawah |
-| `Remove` | Menghapus baris; baris terakhir tidak bisa dihapus |
+| `Remove` | Menghapus baris. Disembunyikan bila hanya ada satu baris dan muncul lagi saat baris ditambah (v1.4) |
 | Justification | Opsional, alasan permintaan |
-| Validasi | Barang yang sama tidak boleh dipilih dua kali (pesan khusus) |
+| Validasi | Barang yang sama tidak boleh dipilih dua kali (pesan khusus). Pesan untuk baris barang tampil di bawah daftar baris. |
 | Setelah submit | Status Pending; semua user yang memiliki permission `Approve:ItemRequest` menerima notifikasi |
 
 ### 7.8 Item Requests — detail dan keputusan
 
 ![Detail pending](uiux/screenshots/14-requests-detail-pending.png)
 
-*Gambar 18. Detail permintaan Pending dengan tombol Approve, Reject, dan kolom `In stock`.*
+*Gambar 19. Detail permintaan Pending dengan tombol Approve, Reject, dan kolom `In stock`.*
 
 ![Stok kurang](uiux/screenshots/35-requests-stok-kurang.png)
 
-*Gambar 19. Peringatan di detail bila stok lebih sedikit dari jumlah yang diminta.*
+*Gambar 20. Peringatan di detail bila stok lebih sedikit dari jumlah yang diminta.*
 
 ![Panel tolak](uiux/screenshots/15-requests-panel-tolak.png)
 
-*Gambar 20. Panel `Reason` setelah tombol Reject diklik.*
+*Gambar 21. Panel `Reason` setelah tombol Reject diklik.*
+
+![Modal approve](uiux/screenshots/38-requests-modal-approve.png)
+
+*Gambar 22. Modal konfirmasi Approve dengan ringkasan permintaan (v1.4).*
 
 ![Detail approved](uiux/screenshots/16-requests-detail-approved.png)
 
-*Gambar 21. Detail permintaan yang sudah Approved: tombol aksi tidak tampil lagi.*
+*Gambar 23. Detail permintaan yang sudah Approved: tombol aksi tidak tampil lagi.*
 
 | Elemen | Spesifikasi |
 |---|---|
 | Aksi | `Approve` dan `Reject` hanya tampil bila status Pending dan user berhak |
-| Approve | Konfirmasi browser; stok berkurang dalam satu transaksi; gagal dengan pesan jelas bila stok kurang atau permintaan sudah diputuskan orang lain |
-| Reject | Membuka panel berlatar merah muda; `Reason` wajib diisi; `Confirm rejection` |
+| Approve | Modal konfirmasi berisi ringkasan: pemohon, departemen, serta jumlah, satuan, dan nama setiap barang. Stok berkurang dalam satu transaksi; gagal dengan pesan jelas bila stok kurang atau permintaan sudah diputuskan orang lain |
+| Reject | Membuka panel berlatar merah muda; `Reason` wajib diisi; `Confirm rejection` langsung mengirim tanpa dialog kedua (v1.4) |
 | Data | Requested by, Department, Status, Requested at, Decided by, Decided at, Justification, Decision notes (bila ada) |
 | Barang | Tabel Item dan Quantity. Untuk user yang berhak menyetujui dan status Pending ditambah kolom `In stock` (jumlah dan satuan); badge merah bila stok kurang (v1.3) |
 | Peringatan stok | Kotak kuning di atas tabel: `1 item has less stock than requested. Approving will fail until stock is added.` Tidak tampil untuk Employee (v1.3) |
 | Setelah keputusan | Pemohon menerima notifikasi (Bagian 7.2) |
 
-### 7.9 Stock Adjustments
+### 7.9 Stock Movements
 
 ![Daftar pergerakan stok](uiux/screenshots/17-stock-index.png)
 
-*Gambar 22. Daftar pergerakan stok dengan filter jenis.*
+*Gambar 24. Daftar pergerakan stok dengan filter jenis.*
 
 ![Record stock in](uiux/screenshots/18-stock-create.png)
 
-*Gambar 23. Form `Record Stock In`.*
+*Gambar 25. Form `Record Stock In`.*
 
 | Elemen | Spesifikasi |
 |---|---|
+| Judul dan menu | `Stock Movements` (v1.4; sebelumnya `Stock Adjustments`). Tombol dan form tetap `Record Stock In` karena hanya mencatat barang masuk (FR-20). |
 | Filter | `All types`, `In`, `Out` |
 | Tabel | Item, Type (badge), Quantity, Department, Performed by, Note, Date, `View` |
 | Form | Item, Quantity (minimal 1), Date received (default sekarang), Note |
@@ -561,25 +574,25 @@ Delete meminta konfirmasi. Bila barang masih dipakai di permintaan atau pergerak
 
 ![Kategori](uiux/screenshots/19-categories-index.png)
 
-*Gambar 24. Daftar kategori. Departments dan Units of Measure memakai pola yang sama.*
+*Gambar 26. Daftar kategori. Departments dan Units of Measure memakai pola yang sama.*
 
 ![Content blocks](uiux/screenshots/20-content-blocks-index.png)
 
-*Gambar 25. Daftar blok konten.*
+*Gambar 27. Daftar blok konten.*
 
 ### 7.11 Users dan Roles
 
 ![Users](uiux/screenshots/21-users-index.png)
 
-*Gambar 26. Daftar pengguna.*
+*Gambar 28. Daftar pengguna.*
 
 ![Roles](uiux/screenshots/22-roles-index.png)
 
-*Gambar 27. Daftar role.*
+*Gambar 29. Daftar role.*
 
 ![Edit role](uiux/screenshots/23-roles-edit.png)
 
-*Gambar 28. Edit permission role, dikelompokkan per entitas.*
+*Gambar 30. Edit permission role, dikelompokkan per entitas.*
 
 | Elemen | Spesifikasi |
 |---|---|
@@ -590,15 +603,15 @@ Delete meminta konfirmasi. Bila barang masih dipakai di permintaan atau pergerak
 
 | State | Tampilan | Contoh |
 |---|---|---|
-| Kosong | Teks abu-abu di tengah tabel | `No items found.`, `No item requests found.`, `No notifications yet.` |
-| Memuat | Halaman dirender server; browser menampilkan indikator muat bawaan | Belum ada indikator di tombol (lihat F-16) |
+| Kosong | Teks abu-abu di tengah tabel atau grafik | `No items found.`, `No item requests found.`, `No notifications yet.`, `No stock movements in the last 30 days.` |
+| Memuat | Tombol submit dinonaktifkan dan bertuliskan `Saving…`; halaman dirender server | Semua form POST, termasuk login (v1.4) |
 | Sukses | Flash hijau yang bisa ditutup | Setelah simpan, approve, reject, hapus |
 | Peringatan | Flash atau banner kuning | Banner stok rendah di daftar barang |
-| Error validasi | Ringkasan merah di atas dan pesan merah di bawah field; input lama dipertahankan | Form barang kosong |
+| Error validasi | Ringkasan merah satu kalimat di atas dan pesan merah di bawah field; input lama dipertahankan | `Please fix 3 fields below.` |
 | Error bisnis | Flash merah | Stok tidak cukup; permintaan sudah diputuskan; data masih dipakai |
 | Tidak berhak | Halaman 403 | Employee membuka `/admin/items` |
 | Tidak ditemukan | Halaman 404 | ID yang tidak ada |
-| Destruktif | Konfirmasi browser sebelum dikirim | Delete, Approve, Reject |
+| Destruktif | Modal konfirmasi sebelum dikirim; Reject memakai panel alasan sebagai konfirmasi | Delete, Approve, Reject |
 
 ## 9. Microcopy dan Konten
 
@@ -616,7 +629,7 @@ Delete meminta konfirmasi. Bila barang masih dipakai di permintaan atau pergerak
 | Item Request | Permintaan barang | Menu Inventory Requests |
 | Justification | Alasan permintaan dari Employee | Form permintaan |
 | Reason / Decision notes | Alasan penolakan dari Admin | Panel Reject, detail permintaan |
-| Stock Adjustments | Daftar pergerakan stok masuk dan keluar | Menu Stock |
+| Stock Movements | Daftar pergerakan stok masuk dan keluar | Menu Stock |
 | Record Stock In | Mencatat barang masuk | Tombol dan form stok |
 | Minimum quantity | Batas stok rendah | Form barang |
 | Low stock | Stok sama dengan atau di bawah minimum | Dashboard, daftar barang |
@@ -625,9 +638,9 @@ Delete meminta konfirmasi. Bila barang masih dipakai di permintaan atau pergerak
 
 | Lokasi | Saat ini | Usulan |
 |---|---|---|
-| Menu Stock | `Stock Adjustments`, sedangkan data disebut Stock Movements dan tombolnya `Record Stock In` | Seragamkan menjadi `Stock Movements` |
-| Pesan validasi | `The category id field is required.` | `Please select a category.` |
-| Pesan validasi | `The unit of measure id field is required.` | `Please select a unit of measure.` |
+| Menu Stock | `Stock Adjustments`, sedangkan data disebut Stock Movements dan tombolnya `Record Stock In` | Diseragamkan menjadi `Stock Movements` (v1.4) |
+| Pesan validasi | `The category id field is required.` | Menjadi `Please select a category.` (v1.4) |
+| Pesan validasi | `The unit of measure id field is required.` | Menjadi `Please select a unit of measure.` (v1.4) |
 
 ## 10. Responsif
 
@@ -645,47 +658,47 @@ Sejak versi 1.1 layout menyesuaikan empat kelompok layar. Aturannya ada di bagia
 
 ![Items mobile](uiux/screenshots/24-items-index-mobile.png)
 
-*Gambar 29. Daftar barang di layar 390px: tombol ☰ di kiri topbar, pencarian dan `+ New Item` selebar layar, tabel bisa digeser ke samping.*
+*Gambar 31. Daftar barang di layar 390px: tombol ☰ di kiri topbar, pencarian dan `+ New Item` selebar layar, tabel bisa digeser ke samping.*
 
 ![Menu mobile](uiux/screenshots/27-menu-mobile.png)
 
-*Gambar 30. Menu navigasi terbuka setelah tombol ☰ diketuk.*
+*Gambar 32. Menu navigasi terbuka setelah tombol ☰ diketuk.*
 
 ![Request mobile](uiux/screenshots/25-requests-create-mobile.png)
 
-*Gambar 31. Form permintaan: pilihan barang selebar layar, Qty dan `Remove` di baris berikutnya.*
+*Gambar 33. Form permintaan: pilihan barang dan Qty selebar layar; `Remove` muncul di baris berikutnya setelah barang kedua ditambah.
 
 ![Detail mobile](uiux/screenshots/29-requests-detail-mobile.png)
 
-*Gambar 32. Detail permintaan: tombol `Approve` dan `Reject` berbagi lebar layar.*
+*Gambar 34. Detail permintaan: tombol `Approve` dan `Reject` berbagi lebar layar.*
 
 ![Dashboard mobile](uiux/screenshots/28-dashboard-mobile.png)
 
-*Gambar 33. Dashboard: kartu statistik bertumpuk satu kolom.*
+*Gambar 35. Dashboard: kartu statistik bertumpuk satu kolom.*
 
 ![Login mobile](uiux/screenshots/02-login-mobile.png)
 
-*Gambar 34. Halaman login dengan jarak di sisi kiri dan kanan.*
+*Gambar 36. Halaman login dengan jarak di sisi kiri dan kanan.*
 
 ### 10.2 Tablet (768px)
 
 ![Items tablet](uiux/screenshots/30-items-index-tablet.png)
 
-*Gambar 35. Daftar barang di tablet: header satu baris, tabel digeser ke samping, pagination di bawah.*
+*Gambar 37. Daftar barang di tablet: header satu baris, tabel digeser ke samping, pagination di bawah.*
 
 ![Dashboard tablet](uiux/screenshots/31-dashboard-tablet.png)
 
-*Gambar 36. Dashboard di tablet.*
+*Gambar 38. Dashboard di tablet.*
 
 ### 10.3 TV (1920px)
 
 ![Dashboard TV](uiux/screenshots/32-dashboard-tv.png)
 
-*Gambar 37. Dashboard di layar 1920px: huruf dan elemen lebih besar, konten lebih lebar.*
+*Gambar 39. Dashboard di layar 1920px: huruf dan elemen lebih besar, konten lebih lebar.*
 
 ![Items TV](uiux/screenshots/33-items-index-tv.png)
 
-*Gambar 38. Daftar barang di layar 1920px.*
+*Gambar 40. Daftar barang di layar 1920px.*
 
 ## 11. Aksesibilitas
 
@@ -700,9 +713,10 @@ Batas lulus: 4,5:1 untuk teks normal, 3:1 untuk teks besar (≥ 24px, atau ≥ 1
 | Teks sekunder `#6c757d` di atas latar halaman `#f8f9fa` | 4,45 | Gagal tipis (teks normal) |
 | Teks sekunder di baris stok rendah `#f8d7da` | 3,51 | Gagal (teks normal) |
 | Label grup menu `#6c757d` di atas putih (v1.2; sebelumnya `#adb5bd`, 2,07) | 4,69 | Lulus |
-| Teks putih di tombol primary `#078c03` | 4,41 | Gagal tipis (teks normal) |
-| Teks putih di tombol hover `#1b7423` | 5,88 | Lulus |
-| Link `#078c03` di atas putih | 4,41 | Gagal tipis |
+| Teks putih di tombol primary `#1b7423` (v1.4; sebelumnya `#078c03`, 4,41) | 5,88 | Lulus |
+| Teks putih di tombol hover `#285942` | 8,08 | Lulus |
+| Link `#1b7423` di atas putih (v1.4; sebelumnya 4,41) | 5,88 | Lulus |
+| Link breadcrumb `#1b7423` di atas latar halaman `#f8f9fa` | 5,58 | Lulus |
 | Menu aktif `#1b7423` di atas `#f0f7ec` | 5,39 | Lulus |
 | Angka pending `#664d03` di atas putih (v1.2; sebelumnya `#ffc107`, 1,63) | 7,99 | Lulus |
 | Angka stok rendah `#dc3545` di atas putih | 4,53 | Lulus |
@@ -719,7 +733,7 @@ Batas lulus: 4,5:1 untuk teks normal, 3:1 untuk teks besar (≥ 24px, atau ≥ 1
 | Bahasa halaman | `lang="en"` | Sesuai NFR-14 |
 | Penanda wajib | Tanda `*` merah | Tambahkan teks bantu "required" untuk pembaca layar |
 | Error validasi | Teks merah di bawah field | Hubungkan dengan `aria-describedby` dan `aria-invalid` |
-| Fokus keyboard | Ring fokus bawaan Bootstrap (biru) | Terlihat, tetapi tidak memakai warna brand (F-11) |
+| Fokus keyboard | Ring fokus hijau brand `rgba(27, 116, 35, 0.25)` di field, tombol, link menu, dan pagination (v1.4) | Baik |
 | Ikon tanpa teks | Lonceng notifikasi dan tombol ✓ | Tambahkan `aria-label` (`Notifications`, `Mark as read`) |
 | Grafik | Batang CSS dengan `title` | Sediakan ringkasan teks untuk pembaca layar |
 | Status | Warna selalu disertai teks | Baik |
@@ -730,15 +744,15 @@ Skor 1 (buruk) sampai 5 (sangat baik).
 
 | No | Heuristik Nielsen | Skor | Catatan |
 |---|---|---|---|
-| H1 | Visibilitas status sistem | 4 | Badge status, banner stok rendah, notifikasi (termasuk keputusan untuk pemohon sejak v1.3), dan menu aktif jelas. Belum ada indikator proses saat submit. |
-| H2 | Kesesuaian dengan dunia nyata | 4 | Istilah sesuai proses gudang. Penamaan stok belum seragam. |
-| H3 | Kendali dan kebebasan pengguna | 3 | Ada tombol Cancel dan flash yang bisa ditutup. Tidak ada link kembali di halaman detail. |
-| H4 | Konsistensi dan standar | 4 | Pola index/create/show/edit konsisten. Pagination sudah mengikuti Bootstrap dan warna brand (v1.1); checkbox dan ring fokus masih biru. |
-| H5 | Pencegahan error | 4 | Konfirmasi aksi destruktif, data yang dipakai tidak bisa dihapus, barang duplikat ditolak. Peringatan muncul bila jumlah yang diminta melebihi stok (v1.2). |
+| H1 | Visibilitas status sistem | 5 | Badge status, banner stok rendah, notifikasi (termasuk keputusan untuk pemohon sejak v1.3), dan menu aktif jelas. Tombol submit menampilkan `Saving…` saat form dikirim (v1.4). |
+| H2 | Kesesuaian dengan dunia nyata | 5 | Istilah sesuai proses gudang; penamaan stok seragam `Stock Movements` (v1.4). |
+| H3 | Kendali dan kebebasan pengguna | 4 | Ada tombol Cancel, flash yang bisa ditutup, modal yang bisa dibatalkan, dan breadcrumb kembali ke daftar (v1.4). Belum ada undo setelah hapus. |
+| H4 | Konsistensi dan standar | 5 | Pola index/create/show/edit konsisten. Pagination, checkbox, ring fokus, dan modal memakai warna brand (v1.1, v1.4). |
+| H5 | Pencegahan error | 5 | Konfirmasi aksi destruktif, data yang dipakai tidak bisa dihapus, barang duplikat ditolak. Peringatan muncul bila jumlah yang diminta melebihi stok (v1.2). Modal Approve menampilkan ringkasan dan tombol tidak bisa diklik dua kali (v1.4). |
 | H6 | Mengenali, bukan mengingat | 5 | Form permintaan menampilkan stok dan satuan (v1.2), dan detail permintaan menampilkan stok saat ini bagi Admin (v1.3). |
 | H7 | Fleksibilitas dan efisiensi | 4 | Ada pencarian, urutan, dan tab status permintaan (v1.3). Belum ada aksi massal. |
 | H8 | Desain estetis dan minimalis | 5 | Bersih, ruang putih cukup, hierarki visual jelas. |
-| H9 | Membantu mengenali dan memulihkan error | 3 | Input lama dipertahankan. Pesan memakai istilah teknis dan tampil ganda. |
+| H9 | Membantu mengenali dan memulihkan error | 4 | Input lama dipertahankan. Pesan memakai nama field yang dipahami pengguna dan tampil satu kali di bawah field (v1.4). Daftar baris permintaan belum dipulihkan setelah error. |
 | H10 | Bantuan dan dokumentasi | 3 | Blok konten bisa dipakai untuk petunjuk. Belum ada teks bantu di field. |
 
 ## 13. Temuan dan Rekomendasi
@@ -762,18 +776,18 @@ Skor 1 (buruk) sampai 5 (sangat baik).
 | F-04 | Employee tidak melihat stok tersedia saat memilih barang, sehingga baru tahu stok kurang setelah ditolak. | Sedang | Tampilkan stok dan satuan di opsi (`Pulpen — 42 pcs`) atau di samping field Qty; beri peringatan bila Qty melebihi stok. Sudah diterapkan dengan stok di setiap opsi dan peringatan per baris. | Selesai (v1.2) |
 | F-05 | Angka `Pending requests` berwarna kuning `#ffc107` di atas putih (kontras 1,63). | Sedang | Gunakan `text-warning-emphasis` (`#664d03`) atau badge kuning dengan teks gelap. | Selesai (v1.2) |
 | F-06 | Label grup menu `#adb5bd` kontrasnya 2,07. | Sedang | Gunakan `#6c757d`. | Selesai (v1.2) |
-| F-07 | Teks putih di tombol primary dan link hijau kontrasnya 4,41, sedikit di bawah 4,5. | Rendah | Jadikan `--brand-700` (`#1b7423`) warna dasar tombol dan link, atau tebalkan teks tombol. | Terbuka |
-| F-08 | Approve, Reject, dan Delete memakai dialog `confirm()` bawaan browser. Reject meminta konfirmasi dua kali (panel dan dialog). | Rendah | Ganti dengan modal Bootstrap yang menampilkan ringkasan permintaan. Untuk Reject, panel alasan sudah cukup sebagai konfirmasi. | Terbuka |
-| F-09 | Pesan validasi memakai nama kolom teknis (`category id`, `unit of measure id`). | Rendah | Definisikan `attributes()` atau `messages()` di Form Request. | Terbuka |
-| F-10 | Error validasi tampil dua kali: ringkasan di atas dan di bawah setiap field. | Rendah | Pertahankan pesan per field; ringkasan cukup satu kalimat, misalnya "Please fix 5 fields below.". | Terbuka |
-| F-11 | Checkbox tercentang dan ring fokus berwarna biru Bootstrap, bukan hijau brand. | Rendah | Setel `--bs-focus-ring-color` dan warna `.form-check-input:checked` di `app.css`. | Terbuka |
-| F-12 | Grafik `Stock In/Out` tidak menampilkan pesan apa pun bila tidak ada data 30 hari terakhir; area grafik kosong. | Rendah | Tampilkan `No stock movements in the last 30 days.` | Terbuka |
-| F-13 | Penamaan stok tidak seragam: menu `Stock Adjustments`, data Stock Movements, tombol `Record Stock In`. | Rendah | Seragamkan menjadi `Stock Movements`. | Terbuka |
-| F-14 | Tombol `Remove` pada satu-satunya baris permintaan tidak melakukan apa pun dan tanpa penjelasan. | Rendah | Sembunyikan atau nonaktifkan `Remove` bila hanya ada satu baris. | Terbuka |
+| F-07 | Teks putih di tombol primary dan link hijau kontrasnya 4,41, sedikit di bawah 4,5. | Rendah | Jadikan `--brand-700` (`#1b7423`) warna dasar tombol dan link, atau tebalkan teks tombol. Sudah diterapkan: `--bs-primary`, tombol, link, dan pagination memakai `#1b7423` (kontras 5,88). | Selesai (v1.4) |
+| F-08 | Approve, Reject, dan Delete memakai dialog `confirm()` bawaan browser. Reject meminta konfirmasi dua kali (panel dan dialog). | Rendah | Ganti dengan modal Bootstrap yang menampilkan ringkasan permintaan. Untuk Reject, panel alasan sudah cukup sebagai konfirmasi. Sudah diterapkan dengan satu modal bersama; Approve menampilkan ringkasan barang, Reject cukup dengan panel alasan. | Selesai (v1.4) |
+| F-09 | Pesan validasi memakai nama kolom teknis (`category id`, `unit of measure id`). | Rendah | Definisikan `attributes()` atau `messages()` di Form Request. Sudah diterapkan di semua Form Request dan registrasi. | Selesai (v1.4) |
+| F-10 | Error validasi tampil dua kali: ringkasan di atas dan di bawah setiap field. | Rendah | Pertahankan pesan per field; ringkasan cukup satu kalimat, misalnya "Please fix 5 fields below.". Sudah diterapkan; pesan baris permintaan dan permission tampil di dekat field-nya. | Selesai (v1.4) |
+| F-11 | Checkbox tercentang dan ring fokus berwarna biru Bootstrap, bukan hijau brand. | Rendah | Setel `--bs-focus-ring-color` dan warna `.form-check-input:checked` di `app.css`. Sudah diterapkan. | Selesai (v1.4) |
+| F-12 | Grafik `Stock In/Out` tidak menampilkan pesan apa pun bila tidak ada data 30 hari terakhir; area grafik kosong. | Rendah | Tampilkan `No stock movements in the last 30 days.` Sudah diterapkan, juga untuk grafik per departemen (`No items issued yet.`). | Selesai (v1.4) |
+| F-13 | Penamaan stok tidak seragam: menu `Stock Adjustments`, data Stock Movements, tombol `Record Stock In`. | Rendah | Seragamkan menjadi `Stock Movements`. Sudah diterapkan di menu dan judul halaman; `Record Stock In` tetap sebagai nama aksi. | Selesai (v1.4) |
+| F-14 | Tombol `Remove` pada satu-satunya baris permintaan tidak melakukan apa pun dan tanpa penjelasan. | Rendah | Sembunyikan atau nonaktifkan `Remove` bila hanya ada satu baris. Sudah diterapkan: tombol disembunyikan dan muncul lagi saat baris ditambah. | Selesai (v1.4) |
 | F-15 | Daftar permintaan belum bisa difilter per status, dan detail permintaan tidak menampilkan stok saat ini. Admin harus mencari permintaan Pending dan mengecek stok di halaman lain. | Sedang | Tambahkan tab filter `Pending / Approved / Rejected / All` (default Pending) dan kolom stok tersedia di tabel barang pada detail permintaan. Sudah diterapkan, ditambah peringatan bila stok kurang. | Selesai (v1.3) |
-| F-16 | Tombol submit tidak berubah saat form dikirim, sehingga pengguna bisa mengklik dua kali. | Rendah | Nonaktifkan tombol dan ubah teksnya (`Saving…`) saat submit. | Terbuka |
-| F-17 | Halaman detail tidak punya breadcrumb atau link kembali ke daftar. | Rendah | Tambahkan breadcrumb kecil di atas judul (`Items / eligendi fugit ullam`). | Terbuka |
-| F-18 | `My Recent Requests` diurutkan hanya berdasarkan `requested_at`, sehingga permintaan dengan waktu sama bisa tampil acak. | Rendah | Tambahkan urutan kedua berdasarkan `id` menurun. | Terbuka |
+| F-16 | Tombol submit tidak berubah saat form dikirim, sehingga pengguna bisa mengklik dua kali. | Rendah | Nonaktifkan tombol dan ubah teksnya (`Saving…`) saat submit. Sudah diterapkan untuk semua form POST, termasuk login dan registrasi. | Selesai (v1.4) |
+| F-17 | Halaman detail tidak punya breadcrumb atau link kembali ke daftar. | Rendah | Tambahkan breadcrumb kecil di atas judul (`Items / eligendi fugit ullam`). Sudah diterapkan di semua halaman detail, create, dan edit. | Selesai (v1.4) |
+| F-18 | `My Recent Requests` diurutkan hanya berdasarkan `requested_at`, sehingga permintaan dengan waktu sama bisa tampil acak. | Rendah | Tambahkan urutan kedua berdasarkan `id` menurun. Sudah diterapkan. | Selesai (v1.4) |
 | F-19 | Employee tidak mendapat notifikasi saat permintaannya disetujui atau ditolak; status hanya diketahui dengan membuka aplikasi. | Sedang | Kirim notifikasi ke pemohon saat status berubah, berisi status dan alasan penolakan. Sudah diterapkan sebagai notifikasi database di lonceng. | Selesai (v1.3) |
 
 ### 13.3 Prioritas perbaikan
@@ -783,8 +797,8 @@ Skor 1 (buruk) sampai 5 (sangat baik).
 | Selesai di v1.1 | F-01, F-02, F-03 | Pagination diperbaiki; layout responsif untuk mobile, tablet, dan TV |
 | Selesai di v1.2 | F-04, F-05, F-06 | Stok terlihat di form permintaan; kontras warna angka pending dan label menu lulus WCAG AA |
 | Selesai di v1.3 | F-15, F-19 | Admin langsung melihat antrean Pending dan stok; pemohon mendapat kabar keputusan |
-| Rilis berikutnya | F-07, F-11 | Kontras tombol dan warna fokus; menuntaskan audit aksesibilitas |
-| Backlog | F-08 sampai F-10, F-12 sampai F-14, F-16 sampai F-18 | Penyempurnaan konsistensi dan kenyamanan |
+| Selesai di v1.4 | F-07 sampai F-14, F-16 sampai F-18 | Kontras dan warna brand lulus WCAG AA; konfirmasi, pesan error, dan navigasi lebih jelas |
+| Rilis berikutnya | (belum bernomor) | Semua temuan F-01 sampai F-19 sudah selesai. Kandidat berikutnya diambil dari catatan Bagian 11: `aria-describedby` dan `aria-invalid` untuk error, `aria-label` di ikon, kontras teks sekunder di latar `#f8f9fa` (4,45) dan di baris stok rendah (3,51), serta memulihkan baris permintaan setelah error validasi. |
 
 ## 14. Rencana Uji Kegunaan
 
@@ -844,14 +858,14 @@ Checklist sebelum layar dianggap selesai:
 
 ## 16. Lampiran: Daftar Aset Gambar
 
-Screenshot asli tersimpan di `docs/uiux/screenshots/` (desktop 1440px, mobile 390px dengan kepadatan 2x, tablet 768px, TV 1920px). Diambil dari versi terbaru (1.1 sampai 1.3). Gambar design system tersimpan di `docs/uiux/design-system/`.
+Screenshot asli tersimpan di `docs/uiux/screenshots/` (desktop 1440px, mobile 390px dengan kepadatan 2x, tablet 768px, TV 1920px). Semua diambil ulang dari versi 1.4. Gambar design system tersimpan di `docs/uiux/design-system/`.
 
 | File | Isi |
 |---|---|
 | `01-login.png`, `02-login-mobile.png` | Halaman login desktop dan mobile |
 | `03-dashboard-admin.png`, `04-dashboard-notifikasi.png`, `05-dashboard-employee.png`, `36-dashboard-notifikasi-keputusan.png` | Dashboard per role, dropdown notifikasi, dan notifikasi keputusan |
-| `06-items-index.png` sampai `10-items-detail.png` | Daftar, filter, form, validasi, dan detail barang |
-| `11-requests-index-admin.png` sampai `16-requests-detail-approved.png`, `34-requests-peringatan-stok.png`, `35-requests-stok-kurang.png` | Daftar dengan tab status, form, peringatan stok, dan detail permintaan |
+| `06-items-index.png` sampai `10-items-detail.png`, `37-items-modal-hapus.png` | Daftar, filter, form, validasi, detail barang, dan modal Delete |
+| `11-requests-index-admin.png` sampai `16-requests-detail-approved.png`, `34-requests-peringatan-stok.png`, `35-requests-stok-kurang.png`, `38-requests-modal-approve.png` | Daftar dengan tab status, form, peringatan stok, detail permintaan, dan modal Approve |
 | `17-stock-index.png`, `18-stock-create.png` | Pergerakan stok |
 | `19-categories-index.png`, `20-content-blocks-index.png` | Master data dan CMS |
 | `21-users-index.png` sampai `23-roles-edit.png` | Pengguna dan role |
