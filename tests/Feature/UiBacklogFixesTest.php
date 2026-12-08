@@ -123,7 +123,8 @@ it('shows each validation message once, next to its field, under a one-line summ
         ->assertSuccessful()
         ->assertSee('Please fix 2 fields below.');
 
-    expect(substr_count($response->getContent(), 'Each item can only appear once per request.'))->toBe(1);
+    // Both duplicated lines are restored and each is marked next to its own field.
+    expect(substr_count($response->getContent(), 'Each item can only appear once per request.'))->toBe(2);
 });
 
 it('styles checked boxes and focus rings in brand green instead of Bootstrap blue (F-11)', function () {

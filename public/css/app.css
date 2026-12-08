@@ -13,6 +13,10 @@
     --bs-link-color-rgb: 27, 116, 35;
     --bs-link-hover-color-rgb: 40, 89, 66;
 
+    /* Secondary text: #565e64 keeps 4.5:1 on white, the page background and low-stock rows (Bootstrap's #6c757d does not). */
+    --bs-secondary-rgb: 86, 94, 100;
+    --bs-secondary-color: #565e64;
+
     /* Focus ring in brand green instead of Bootstrap blue (F-11). */
     --bs-focus-ring-color: rgba(27, 116, 35, 0.25);
 

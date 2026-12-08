@@ -80,7 +80,11 @@ document.addEventListener('click', (event) => {
     }
 });
 
-document.addEventListener('DOMContentLoaded', syncRemoveButtons);
+document.addEventListener('DOMContentLoaded', () => {
+    syncRemoveButtons();
+    // Lines restored after a validation error get their stock warning back.
+    document.querySelectorAll('[data-request-line]').forEach(updateStockWarning);
+});
 
 /**
  * Confirmation dialog for forms with data-confirm (F-08). Uses the shared #confirm-modal
