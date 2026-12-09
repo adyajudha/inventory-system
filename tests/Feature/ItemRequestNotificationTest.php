@@ -10,6 +10,10 @@ use Spatie\Permission\Models\Role;
 
 uses(RefreshDatabase::class);
 
+beforeEach(function () {
+    config(['features.notifications' => true]);
+});
+
 it('notifies users who can approve item requests, and no one else, when a request is submitted', function () {
     Permission::firstOrCreate(['name' => 'Approve:ItemRequest', 'guard_name' => 'web']);
     Role::firstOrCreate(['name' => 'admin'])->givePermissionTo('Approve:ItemRequest');

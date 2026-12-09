@@ -68,6 +68,8 @@ it('announces required fields as text, not only with a red asterisk', function (
 });
 
 it('labels the icon-only notification buttons', function () {
+    config(['features.notifications' => true]);
+
     ItemRequest::factory()->count(2)->create(['user_id' => $this->employee->id]);
 
     $this->actingAs($this->admin)

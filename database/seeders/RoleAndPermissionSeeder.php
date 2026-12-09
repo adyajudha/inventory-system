@@ -47,6 +47,7 @@ class RoleAndPermissionSeeder extends Seeder
 
         // Custom ability beyond the standard CRUD permissions.
         Permission::firstOrCreate(['name' => 'Approve:ItemRequest', 'guard_name' => 'web']);
+        Permission::firstOrCreate(['name' => 'View:Report', 'guard_name' => 'web']);
 
         // User management (assign role/department) is Admin/Super Admin only.
         Permission::firstOrCreate(['name' => 'ViewAny:User', 'guard_name' => 'web']);

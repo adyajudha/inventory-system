@@ -15,6 +15,10 @@ class ItemRequestObserver
      */
     public function created(ItemRequest $itemRequest): void
     {
+        if (! config('features.notifications')) {
+            return;
+        }
+
         if (! Permission::where('name', 'Approve:ItemRequest')->exists()) {
             return;
         }

@@ -4,6 +4,12 @@
             <x-content-block block-key="dashboard-banner" />
         @endif
 
+        @if ($canViewReports)
+            <div class="d-flex justify-content-end">
+                <x-link-button variant="secondary" :href="route('admin.reports.index')">View request report</x-link-button>
+            </div>
+        @endif
+
         <div class="row g-3">
             @if (! $isEmployee)
                 <div class="col-12 col-sm-4">

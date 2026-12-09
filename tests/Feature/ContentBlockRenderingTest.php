@@ -9,6 +9,8 @@ use Illuminate\Foundation\Testing\RefreshDatabase;
 uses(RefreshDatabase::class);
 
 beforeEach(function () {
+    config(['features.content_blocks' => true]);
+
     $this->seed(DatabaseSeeder::class);
 
     $this->admin = User::factory()->create(['department_id' => Department::query()->firstOrFail()->id]);

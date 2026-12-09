@@ -9,6 +9,7 @@ use App\Http\Controllers\DepartmentController;
 use App\Http\Controllers\ItemController;
 use App\Http\Controllers\ItemRequestController;
 use App\Http\Controllers\NotificationController;
+use App\Http\Controllers\ReportController;
 use App\Http\Controllers\RoleController;
 use App\Http\Controllers\StockMovementController;
 use App\Http\Controllers\UnitOfMeasureController;
@@ -35,7 +36,7 @@ Route::middleware('auth')->group(function () {
         Route::resource('categories', CategoryController::class);
         Route::resource('departments', DepartmentController::class);
         Route::resource('unit-of-measures', UnitOfMeasureController::class);
-        Route::resource('content-blocks', ContentBlockController::class);
+        Route::resource('content-blocks', ContentBlockController::class)->middleware('feature:content_blocks');
         Route::resource('items', ItemController::class);
 
         Route::resource('stock-movements', StockMovementController::class)->only(['index', 'create', 'store', 'show']);
@@ -52,7 +53,11 @@ Route::middleware('auth')->group(function () {
         Route::get('roles/{role}/edit', [RoleController::class, 'edit'])->name('roles.edit');
         Route::put('roles/{role}', [RoleController::class, 'update'])->name('roles.update');
 
-        Route::post('notifications/{notification}/read', [NotificationController::class, 'read'])->name('notifications.read');
-        Route::post('notifications/read-all', [NotificationController::class, 'readAll'])->name('notifications.read-all');
+        Route::middleware('feature:notifications')->group(function () {
+            Route::post('notifications/{notification}/read', [NotificationController::class, 'read'])->name('notifications.read');
+            Route::post('notifications/read-all', [NotificationController::class, 'readAll'])->name('notifications.read-all');
+        });
+
+        Route::get('reports', ReportController::class)->name('reports.index');
     });
 });

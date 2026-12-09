@@ -66,13 +66,21 @@
                     </x-nav-group>
                 @endcan
 
-                @can('viewAny', App\Models\ContentBlock::class)
+                @can('View:Report')
+                    <x-nav-group label="Reports">
+                        <x-nav-link :href="route('admin.reports.index')" :active="request()->routeIs('admin.reports.*')">
+                            Request Report
+                        </x-nav-link>
+                    </x-nav-group>
+                @endcan
+
+                @if (config('features.content_blocks') && auth()->user()->can('viewAny', App\Models\ContentBlock::class))
                     <x-nav-group label="CMS">
                         <x-nav-link :href="route('admin.content-blocks.index')" :active="request()->routeIs('admin.content-blocks.*')">
                             Content Blocks
                         </x-nav-link>
                     </x-nav-group>
-                @endcan
+                @endif
 
                 @if (auth()->user()->can('viewAny', App\Models\User::class)
                         || auth()->user()->can('viewAny', Spatie\Permission\Models\Role::class))
@@ -99,7 +107,9 @@
                 </a>
 
                 <div class="ms-auto d-flex align-items-center gap-2 gap-sm-3">
-                    <x-notifications-dropdown />
+                    @if (config('features.notifications'))
+                        <x-notifications-dropdown />
+                    @endif
 
                     <div class="dropdown">
                         <button type="button" class="btn btn-light d-flex align-items-center gap-2" data-bs-toggle="dropdown" aria-expanded="false" aria-label="User menu">

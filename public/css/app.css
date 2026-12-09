@@ -327,3 +327,12 @@ body {
     --bs-nav-pills-link-active-bg: var(--brand-700);
     --bs-nav-pills-link-active-color: #fff;
 }
+
+/* Reports: print only the report content. */
+@media print {
+    .app-sidebar,
+    .app-topbar,
+    .no-print {
+        display: none !important;
+    }
+}

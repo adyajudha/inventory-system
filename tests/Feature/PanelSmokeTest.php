@@ -14,6 +14,8 @@ use Spatie\Permission\Models\Role;
 uses(RefreshDatabase::class);
 
 beforeEach(function () {
+    config(['features.notifications' => true, 'features.content_blocks' => true]);
+
     $this->seed(DatabaseSeeder::class);
 });
 
@@ -75,6 +77,7 @@ it('renders every admin index, create, show and edit page for a super admin', fu
         route('admin.content-blocks.index'), route('admin.content-blocks.create'),
         route('admin.content-blocks.show', ContentBlock::query()->firstOrFail()),
         route('admin.content-blocks.edit', ContentBlock::query()->firstOrFail()),
+        route('admin.reports.index'),
         route('admin.users.index'), route('admin.users.edit', $employee),
         route('admin.roles.index'), route('admin.roles.edit', Role::findByName('employee')),
     ];

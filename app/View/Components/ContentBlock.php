@@ -18,7 +18,9 @@ class ContentBlock extends Component
      */
     public function __construct(public string $blockKey)
     {
-        $this->block = ContentBlockModel::findByKey($blockKey);
+        $this->block = config('features.content_blocks')
+            ? ContentBlockModel::findByKey($blockKey)
+            : null;
     }
 
     public function render(): View|Closure|string

@@ -14,6 +14,8 @@ use Illuminate\Support\Facades\Notification;
 uses(RefreshDatabase::class);
 
 beforeEach(function () {
+    config(['features.notifications' => true]);
+
     $this->seed(RoleAndPermissionSeeder::class);
 
     $this->admin = User::factory()->create(['department_id' => Department::factory()->create()->id]);

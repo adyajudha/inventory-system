@@ -8,6 +8,8 @@ use Spatie\Permission\Models\Role;
 uses(RefreshDatabase::class);
 
 beforeEach(function () {
+    config(['features.content_blocks' => true]);
+
     Role::firstOrCreate(['name' => 'super_admin']);
 
     $this->user = User::factory()->create();

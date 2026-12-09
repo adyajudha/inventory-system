@@ -36,7 +36,8 @@ class DashboardController extends Controller
         }
 
         return view('dashboard', [
-            'bannerBlock' => ContentBlock::findByKey('dashboard-banner'),
+            'bannerBlock' => config('features.content_blocks') ? ContentBlock::findByKey('dashboard-banner') : null,
+            'canViewReports' => $user->can('View:Report'),
             'isEmployee' => $isEmployee,
             'canViewStockMovements' => $canViewStockMovements,
             'stats' => $stats,

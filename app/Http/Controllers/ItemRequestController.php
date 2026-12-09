@@ -166,10 +166,15 @@ class ItemRequestController extends Controller
     }
 
     /**
-     * Tell the requester about the decision, unless they decided their own request.
+     * Tell the requester about the decision, unless they decided their own request
+     * or notifications are switched off (config/features.php).
      */
     private function notifyRequester(ItemRequest $itemRequest): void
     {
+        if (! config('features.notifications')) {
+            return;
+        }
+
         $itemRequest->refresh()->load(['user', 'decidedBy']);
 
         if ($itemRequest->decided_by === $itemRequest->user_id) {
