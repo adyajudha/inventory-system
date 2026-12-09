@@ -97,6 +97,7 @@ it('names fields in plain words in validation messages (F-09)', function () {
         ->post(route('admin.item-requests.reject', ItemRequest::factory()->create()), ['decision_notes' => ''])
         ->assertSessionHasErrors(['decision_notes' => 'Please give a reason for the rejection.']);
 
+    config(['features.registration' => true]);
     $this->post(route('logout'));
     $this->post(route('register'), ['name' => 'New Person', 'email' => 'new@example.com', 'password' => 'password', 'password_confirmation' => 'password'])
         ->assertSessionHasErrors(['department_id' => 'Please select a department.']);

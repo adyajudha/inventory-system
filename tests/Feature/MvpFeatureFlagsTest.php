@@ -24,7 +24,8 @@ beforeEach(function () {
 });
 
 it('keeps notifications and content blocks off by default for MVP 1', function () {
-    expect(config('features.notifications'))->toBeFalse()
+    expect(config('features.registration'))->toBeFalse()
+        ->and(config('features.notifications'))->toBeFalse()
         ->and(config('features.content_blocks'))->toBeFalse();
 });
 
@@ -64,6 +65,23 @@ it('sends no notifications when a request is submitted, approved or rejected', f
     Notification::assertSentTimes(NewItemRequestSubmitted::class, 0);
     Notification::assertSentTimes(ItemRequestDecided::class, 0);
     expect($item->fresh()->quantity)->toBe(8);
+});
+
+it('hides self-registration from guests', function () {
+    $this->get(route('login'))
+        ->assertSuccessful()
+        ->assertDontSee(route('register'));
+
+    $this->get(route('register'))->assertNotFound();
+    $this->post(route('register'), [
+        'name' => 'New Person',
+        'email' => 'new@example.com',
+        'password' => 'password',
+        'password_confirmation' => 'password',
+    ])->assertNotFound();
+
+    $this->assertGuest();
+    expect(User::query()->where('email', 'new@example.com')->exists())->toBeFalse();
 });
 
 it('does not render content block banners', function () {

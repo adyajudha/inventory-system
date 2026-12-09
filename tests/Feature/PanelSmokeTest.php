@@ -14,7 +14,7 @@ use Spatie\Permission\Models\Role;
 uses(RefreshDatabase::class);
 
 beforeEach(function () {
-    config(['features.notifications' => true, 'features.content_blocks' => true]);
+    config(['features.notifications' => true, 'features.content_blocks' => true, 'features.registration' => true]);
 
     $this->seed(DatabaseSeeder::class);
 });

@@ -24,8 +24,10 @@
         <x-button type="submit" class="w-100">Log in</x-button>
     </form>
 
-    <p class="mt-4 text-center small text-secondary">
-        Don't have an account?
-        <a href="{{ route('register') }}" class="fw-medium text-decoration-none">Register</a>
-    </p>
+    @if (config('features.registration'))
+        <p class="mt-4 text-center small text-secondary">
+            Don't have an account?
+            <a href="{{ route('register') }}" class="fw-medium text-decoration-none">Register</a>
+        </p>
+    @endif
 </x-layouts.guest>

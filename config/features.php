@@ -13,6 +13,8 @@ return [
     |
     */
 
+    'registration' => (bool) env('FEATURE_REGISTRATION', false),
+
     'notifications' => (bool) env('FEATURE_NOTIFICATIONS', false),
 
     'content_blocks' => (bool) env('FEATURE_CONTENT_BLOCKS', false),
